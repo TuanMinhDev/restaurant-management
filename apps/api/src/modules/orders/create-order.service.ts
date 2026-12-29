@@ -123,7 +123,7 @@ async function createOrder(options: CreateOrderOptions) {
   for (let attempt = 1; ; attempt += 1) {
     try {
       const { order, recipients } = await persistOrder(options);
-      publishOrder(order, recipients, true);
+      await publishOrder(order, recipients);
       return toCreatedOrder(order);
     } catch (error) {
       if (!isUniqueViolation(error)) throw error;

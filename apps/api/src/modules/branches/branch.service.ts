@@ -5,7 +5,7 @@ import type { Branch as BranchRecord } from '../../generated/prisma/client';
 import { invalidField, notFound } from '../../lib/app-error';
 import { type AuthContext, assertBranchAccess, getBranchFilter } from '../../lib/auth-context';
 import { isUniqueViolation } from '../../lib/prisma-error';
-import { emitMenuChanged } from '../../realtime/gateway';
+import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 import { createSalesWarehouse } from '../inventory/warehouse.service';
 
@@ -69,7 +69,7 @@ async function saveBranch(
     await recordAudit(tx, auth, { action, entity: 'branch', entityId: id, before: toBranch(before), after });
     return after;
   });
-  emitMenuChanged({ branchId: id });
+  await signalMenuChanged();
   return branch;
 }
 

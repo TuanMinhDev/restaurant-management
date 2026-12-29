@@ -2,10 +2,8 @@ import { z } from 'zod';
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().default(4000),
-  WEB_ORIGIN: z.url().default('http://localhost:3100'),
+  VERCEL: z.string().optional(),
   DATABASE_URL: z.string().startsWith('mysql://'),
-  TRUSTED_PROXIES: z.string().default('loopback'),
   CLOUDINARY_URL: z
     .string()
     .regex(/^cloudinary:\/\/[^:]+:[^@]+@[^/?]+$/, 'Phải có dạng cloudinary://API_KEY:API_SECRET@CLOUD_NAME')

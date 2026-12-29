@@ -12,7 +12,7 @@ Cần Node.js 22.9 trở lên và Docker (có `docker-compose`).
 4. `npm run db:seed` nếu database còn trống và cần dữ liệu mẫu
 5. `npm run dev`
 
-Web: http://localhost:3100. API: http://localhost:4000. MySQL trên máy: cổng 3307.
+Web và API cùng chạy ở http://localhost:3100. MySQL trên máy: cổng 3307.
 
 ## Database
 
@@ -32,7 +32,7 @@ Web: http://localhost:3100. API: http://localhost:4000. MySQL trên máy: cổng
 
 ## Ảnh món
 
-Ảnh lưu trên Cloudinary. Vào Dashboard của Cloudinary, mục API Keys, chép dòng `CLOUDINARY_URL` vào `.env` rồi chạy lại API. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món dùng hình vẽ có sẵn.
+Ảnh lưu trên Cloudinary. Vào Dashboard của Cloudinary, mục API Keys, chép dòng `CLOUDINARY_URL` vào `.env` rồi chạy lại. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món dùng hình vẽ có sẵn.
 
 ## Tài khoản mẫu
 
@@ -58,27 +58,20 @@ Dữ liệu mẫu không được tạo khi `NODE_ENV=production`.
 
 Vào Chấm công, mục Mạng và quy định, thêm địa chỉ mạng của cửa hàng. Khi chưa có địa chỉ nào, mọi lượt chấm công đều chờ quản lý duyệt.
 
-## Đưa lên máy chủ
+## Đưa lên Vercel
 
-- Chạy `npm run db:migrate` trước khi chạy code mới.
-- Chạy `npm run build` rồi `npm run start`. Muốn chạy riêng thì dùng `npm run start:api` và `npm run start:web`.
-- Web phải chạy bằng `npm run start:web`. File `apps/web/server.mjs` ghi lại địa chỉ mạng thật của người dùng; chạy thẳng `next start` thì địa chỉ này có thể bị giả.
-- Web và API có thể chạy ở hai nơi. Biến cần khai báo:
+Web và API chạy chung một dự án Vercel. Cấu hình build nằm trong `vercel.json`, máy chủ đặt ở Singapore cho gần TiDB.
 
-| Nơi chạy | Biến | Giá trị |
-|---|---|---|
-| Web | `API_URL` | Địa chỉ API, phải có trước khi build |
-| API | `DATABASE_URL`, `CLOUDINARY_URL` | Như trong `.env` |
-| API | `WEB_ORIGIN` | Địa chỉ web, không có dấu `/` ở cuối |
-| API | `TRUSTED_PROXIES` | Địa chỉ proxy đứng trước API, chỉ cần khi có proxy ngoài máy |
-
-- API chạy việc nhắc tự động mỗi phút trong cùng tiến trình.
+1. Để trống Root Directory.
+2. Thêm hai biến môi trường, chép từ `.env`: `DATABASE_URL` và `CLOUDINARY_URL`. Thiếu `DATABASE_URL` thì build vẫn xong nhưng web báo không tải được dữ liệu. Thêm hoặc sửa biến xong phải deploy lại.
+3. Chạy `npm run db:migrate` ở máy trước khi đẩy code có migration mới.
+4. Đẩy code lên nhánh `main`, Vercel tự build.
 
 ## Lệnh
 
 | Lệnh | Việc |
 |---|---|
-| `npm run dev` | Chạy API và web |
+| `npm run dev` | Chạy web và API |
 | `npm run start` | Chạy bản đã build |
 | `npm run format` | Định dạng code |
 | `npm run db:migrate` | Chạy các migration chưa chạy và tạo lại Prisma Client |
@@ -86,13 +79,13 @@ Vào Chấm công, mục Mạng và quy định, thêm địa chỉ mạng của
 | `npm run test` | Test API trên database `restaurant_management_test` |
 | `npm run typecheck` | Kiểm tra kiểu |
 | `npm run lint` | Kiểm tra quy tắc code |
-| `npm run build` | Build cả hai ứng dụng |
+| `npm run build` | Build web và API |
 
 ## Cấu trúc
 
 Cả dự án dùng chung một `package.json`, một `node_modules` và một `.env` ở thư mục gốc. Cài thêm thư viện thì chạy `npm install` ở gốc.
 
-- `apps/api`: Express, Prisma, Socket.IO. Mỗi nghiệp vụ một thư mục trong `src/modules`.
+- `apps/api`: Express, Prisma. Web gọi qua `apps/web/src/pages/api/[...path].ts`. Mỗi nghiệp vụ một thư mục trong `src/modules`.
 - `apps/web`: Next.js, Mantine, React Query. Mỗi nghiệp vụ một thư mục trong `src/features`; phần dùng chung ở `src/components`.
 - `packages/shared`: quyền, luồng trạng thái đơn, schema kiểm tra dữ liệu và kiểu dùng chung.
 

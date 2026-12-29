@@ -72,7 +72,7 @@ async function changeItems(auth: AuthContext, orderId: number, where: Prisma.Ord
     const result = await transitionOrder(tx, current, status, { actorId: auth.userId });
     return { ...result, recipients: [...result.recipients, ...notified] };
   });
-  publishOrder(order, recipients);
+  await publishOrder(order, recipients);
 }
 
 const itemChanged = () => conflict('Món vừa được cập nhật, hãy xem lại', 'ORDER_CHANGED');

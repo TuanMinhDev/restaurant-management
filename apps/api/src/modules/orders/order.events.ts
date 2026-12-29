@@ -7,9 +7,9 @@ import {
 } from '@restaurant/shared';
 import type { DbClient } from '../../config/database';
 import type { Order } from '../../generated/prisma/client';
-import { emitNotification, emitOrderChanged } from '../../realtime/gateway';
 import { findBranchUserIds } from '../auth/auth.repository';
 import { createNotifications } from '../notifications/notification.service';
+import { signalOrderChanged } from '../sync/signal.service';
 
 const CUSTOMER_MESSAGES: Partial<Record<OrderStatus, string>> = {
   CONFIRMED: 'Cửa hàng đã xác nhận đơn của bạn',
@@ -53,7 +53,5 @@ export async function notifyOrderStatus(db: DbClient, order: Order, actorId: num
   return recipients;
 }
 
-export function publishOrder(order: Order, recipients: number[] = [], isNew = false) {
-  emitOrderChanged({ orderId: order.id, branchId: order.branchId, isNew }, order.customerId);
-  emitNotification(recipients);
-}
+export const publishOrder = (order: Order, recipients: number[] = []) =>
+  signalOrderChanged(order.branchId, order.customerId, recipients);

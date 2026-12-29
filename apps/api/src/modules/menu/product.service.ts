@@ -4,7 +4,7 @@ import { type DbClient, prisma } from '../../config/database';
 import { invalidField, notFound } from '../../lib/app-error';
 import type { AuthContext } from '../../lib/auth-context';
 import { toPageArgs, toPaginated } from '../../lib/pagination';
-import { emitMenuChanged } from '../../realtime/gateway';
+import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 import { productInclude, toProduct } from './menu.mapper';
 
@@ -60,7 +60,7 @@ export async function createProduct(auth: AuthContext, { optionGroups, ...input 
     await recordAudit(tx, auth, { action: 'product.create', entity: 'product', entityId: created.id, after: created });
     return created;
   });
-  emitMenuChanged({ branchId: null });
+  await signalMenuChanged();
   return product;
 }
 
@@ -88,7 +88,7 @@ export async function updateProduct(auth: AuthContext, id: number, { optionGroup
     await recordAudit(tx, auth, { action: 'product.update', entity: 'product', entityId: id, before, after });
     return after;
   });
-  emitMenuChanged({ branchId: null });
+  await signalMenuChanged();
   return product;
 }
 

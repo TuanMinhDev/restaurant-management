@@ -2,7 +2,7 @@ import type { BranchProduct, MenuCategory } from '@restaurant/shared';
 import { type DbClient, prisma } from '../../config/database';
 import { notFound } from '../../lib/app-error';
 import { type AuthContext, assertBranchAccess } from '../../lib/auth-context';
-import { emitMenuChanged } from '../../realtime/gateway';
+import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 import { getActiveBranch } from '../branches/branch.service';
 import { optionGroupInclude, toBranchProduct, toMenuItem } from './menu.mapper';
@@ -69,7 +69,7 @@ export async function setBranchPrice(auth: AuthContext, branchId: number, produc
       after: { branchId, price },
     });
   });
-  emitMenuChanged({ branchId });
+  await signalMenuChanged();
 }
 
 export async function setAvailability(auth: AuthContext, branchId: number, productId: number, isAvailable: boolean) {
@@ -90,5 +90,5 @@ export async function setAvailability(auth: AuthContext, branchId: number, produ
       after: { branchId, isAvailable },
     });
   });
-  emitMenuChanged({ branchId });
+  await signalMenuChanged();
 }

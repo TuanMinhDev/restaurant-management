@@ -1,5 +1,5 @@
 import { prisma } from '../../config/database';
-import { emitNotification } from '../../realtime/gateway';
+import { signalNotifications } from '../sync/signal.service';
 import { createNotifications } from '../notifications/notification.service';
 import { findChecklistReminders, findContractReminders, findRegistrationReminders } from './operation.reminders';
 import { findLateOrderReminders, findStockReminders } from './inventory.reminders';
@@ -37,7 +37,7 @@ async function sendOnce({ key, userIds, ...content }: Reminder) {
     if (count) await createNotifications(tx, { userIds: recipients, ...content });
     return count > 0;
   });
-  if (isNew) emitNotification(recipients);
+  if (isNew) await signalNotifications(recipients);
   return isNew;
 }
 

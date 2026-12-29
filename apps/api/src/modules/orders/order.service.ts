@@ -63,7 +63,7 @@ export async function setDeliveryPartner(auth: AuthContext, id: number, partner:
     }
     return tx.order.update({ where: { id }, data: { deliveryPartner: partner } });
   });
-  publishOrder(order);
+  await publishOrder(order);
 }
 
 export async function updateOrderStatus(auth: AuthContext, id: number, status: OrderStatus) {
@@ -79,7 +79,7 @@ export async function updateOrderStatus(auth: AuthContext, id: number, status: O
     }
     return transitionOrder(tx, current, status, { actorId: auth.userId });
   });
-  publishOrder(order, recipients);
+  await publishOrder(order, recipients);
 }
 
 function assertCanCancel(auth: AuthContext, order: Order) {
@@ -112,5 +112,5 @@ export async function cancelOrder(auth: AuthContext, id: number, reason: string)
     });
     return result;
   });
-  publishOrder(order, recipients);
+  await publishOrder(order, recipients);
 }

@@ -16,7 +16,6 @@ export default defineConfig({
     env: {
       NODE_ENV: 'test',
       DATABASE_URL: TEST_DATABASE_URL,
-      WEB_ORIGIN: 'http://localhost:3100',
       CLOUDINARY_URL: 'cloudinary://test-key:test-secret@demo',
     },
   },

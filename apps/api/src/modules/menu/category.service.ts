@@ -4,7 +4,7 @@ import { prisma } from '../../config/database';
 import { badRequest, invalidField, notFound } from '../../lib/app-error';
 import type { AuthContext } from '../../lib/auth-context';
 import { isUniqueViolation } from '../../lib/prisma-error';
-import { emitMenuChanged } from '../../realtime/gateway';
+import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 
 type CategoryInput = z.output<typeof categorySchema>;
@@ -41,7 +41,7 @@ export async function createCategory(auth: AuthContext, input: CategoryInput) {
   try {
     const { id } = await prisma.category.create({ data: input });
     await recordAudit(prisma, auth, { action: 'category.create', entity: 'category', entityId: id, after: input });
-    emitMenuChanged({ branchId: null });
+    await signalMenuChanged();
     return { id };
   } catch (error) {
     rethrowDuplicate(error);
@@ -62,7 +62,7 @@ export async function updateCategory(auth: AuthContext, id: number, input: Categ
     before: { name, sortOrder, isActive },
     after: input,
   });
-  emitMenuChanged({ branchId: null });
+  await signalMenuChanged();
 }
 
 export async function deleteCategory(auth: AuthContext, id: number) {
@@ -70,5 +70,5 @@ export async function deleteCategory(auth: AuthContext, id: number) {
   if (_count.products) throw badRequest('Danh mục còn món, hãy chuyển món sang danh mục khác trước');
   await prisma.category.delete({ where: { id } });
   await recordAudit(prisma, auth, { action: 'category.delete', entity: 'category', entityId: id, before: { name } });
-  emitMenuChanged({ branchId: null });
+  await signalMenuChanged();
 }

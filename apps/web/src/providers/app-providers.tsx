@@ -8,7 +8,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { type ReactNode, useState } from 'react';
 import { theme } from '@/config/theme';
 import { createQueryClient } from '@/lib/query-client';
-import { RealtimeProvider } from './realtime-provider';
+import { LiveUpdates } from './live-updates';
 import { StoreHydrator } from './store-hydrator';
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -19,7 +19,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <ModalsProvider>
           <Notifications position="top-right" />
           <StoreHydrator />
-          <RealtimeProvider>{children}</RealtimeProvider>
+          <LiveUpdates />
+          {children}
         </ModalsProvider>
       </MantineProvider>
       <ReactQueryDevtools buttonPosition="bottom-left" />

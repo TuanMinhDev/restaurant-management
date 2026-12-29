@@ -37,6 +37,7 @@ import { taskRouter } from './modules/tasks/task.routes';
 import { incidentRouter } from './modules/incidents/incident.routes';
 import { assetRouter } from './modules/assets/asset.routes';
 import { expenseRouter } from './modules/expenses/expense.routes';
+import { syncRouter } from './modules/sync/sync.routes';
 import { insightRouter } from './modules/insights/insight.routes';
 
 export const apiRouter = Router();
@@ -79,4 +80,5 @@ apiRouter.use('/tasks', taskRouter);
 apiRouter.use('/incidents', incidentRouter);
 apiRouter.use('/assets', assetRouter);
 apiRouter.use('/expenses', expenseRouter);
+apiRouter.use('/sync', syncRouter);
 apiRouter.use('/insights', insightRouter);

@@ -2,7 +2,7 @@
 
 import { AppShell, Burger, Group, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { usePathname } from 'next/navigation';
+import { useCurrentPath } from '@/hooks/use-route';
 import type { ReactNode } from 'react';
 import { canOpenPage, getNavigation } from '@/config/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -17,7 +17,7 @@ const HEADER_HEIGHT = 60;
 const NAVBAR_WIDTH = 220;
 
 export function DashboardShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const { data: user } = useCurrentUser();
   const { can } = usePermissions();
   const [isOpen, { toggle, close }] = useDisclosure();

@@ -1,6 +1,6 @@
 import type { NotificationList } from '@restaurant/shared';
 import { type DbClient, prisma } from '../../config/database';
-import { emitNotification } from '../../realtime/gateway';
+import { signalNotifications } from '../sync/signal.service';
 
 export interface NotificationInput {
   userIds: number[];
@@ -21,7 +21,7 @@ export async function createNotifications(db: DbClient, { userIds, ...content }:
 export async function notify({ userIds, ...content }: NotificationInput) {
   const recipients = [...new Set(userIds)];
   await createNotifications(prisma, { userIds: recipients, ...content });
-  emitNotification(recipients);
+  await signalNotifications(recipients);
 }
 
 export async function listNotifications(userId: number): Promise<NotificationList> {

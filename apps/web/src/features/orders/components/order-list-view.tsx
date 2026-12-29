@@ -4,7 +4,8 @@ import { Button, Stack, Text } from '@mantine/core';
 import { ORDER_STATUSES, type OrderSummary, PERMISSIONS, formatCurrency, getServiceLabel } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useQueryParams } from '@/hooks/use-route';
 import { PageHeader } from '@/components/layout/page-header';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { ROUTES } from '@/config/routes';
@@ -62,7 +63,7 @@ const columns: Column<OrderSummary>[] = [
 
 export function OrderListView() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useQueryParams();
   const { can } = usePermissions();
   const { selectedId } = useWorkBranch();
   const { params, filters, updateFilters, setPage } = useListParams<OrderFilterValues>({

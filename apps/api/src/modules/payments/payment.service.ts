@@ -51,7 +51,7 @@ export async function confirmPayment(auth: AuthContext, orderId: number, input: 
     }
     return chargeOrder(tx, auth, current, input);
   });
-  publishOrder(order);
+  await publishOrder(order);
 }
 
 export async function refundPayment(auth: AuthContext, orderId: number, reason: string) {
@@ -82,5 +82,5 @@ export async function refundPayment(auth: AuthContext, orderId: number, reason: 
     await revokeOrderPoints(tx, current);
     return tx.order.update({ where: { id: orderId }, data: { paymentStatus: 'REFUNDED' } });
   });
-  publishOrder(order);
+  await publishOrder(order);
 }

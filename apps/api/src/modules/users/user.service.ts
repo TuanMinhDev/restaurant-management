@@ -6,7 +6,7 @@ import type { AuthContext } from '../../lib/auth-context';
 import { toPaginated } from '../../lib/pagination';
 import { hashPassword } from '../../lib/password';
 import { isUniqueViolation, isUniqueViolationOn } from '../../lib/prisma-error';
-import { disconnectUsers } from '../../realtime/gateway';
+import { signalAccessChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 import { assertCanAssign, assertCanManageUser, assertKeepsAdmin } from './user.policy';
 import { findUser, findUsers, toUserSummary } from './user.repository';
@@ -74,7 +74,7 @@ export async function updateUser(auth: AuthContext, id: number, input: z.output<
       });
       return after;
     });
-    disconnectUsers([id]);
+    await signalAccessChanged([id]);
     return updated;
   } catch (error) {
     rethrowDuplicate(error);
@@ -98,7 +98,7 @@ export async function updateUserStatus(auth: AuthContext, id: number, status: 'A
       after: { status },
     });
   });
-  if (status === 'LOCKED') disconnectUsers([id]);
+  if (status === 'LOCKED') await signalAccessChanged([id]);
 }
 
 export async function resetPassword(auth: AuthContext, id: number, password: string) {
@@ -109,5 +109,5 @@ export async function resetPassword(auth: AuthContext, id: number, password: str
     await tx.session.deleteMany({ where: { userId: id, id: { not: auth.sessionId } } });
     await recordAudit(tx, auth, { action: 'user.reset_password', entity: 'user', entityId: id });
   });
-  if (id !== auth.userId) disconnectUsers([id]);
+  if (id !== auth.userId) await signalAccessChanged([id]);
 }

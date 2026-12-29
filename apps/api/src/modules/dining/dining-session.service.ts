@@ -177,7 +177,7 @@ export async function payTable(
     for (const order of orders) results.push(await chargeOrder(tx, auth, order, { method, reference }));
     return results;
   });
-  paid.forEach((order) => publishOrder(order));
+  for (const order of paid) await publishOrder(order);
 }
 
 async function getSessionCustomer(tx: DbClient, id: number) {
@@ -205,5 +205,5 @@ export async function closeTable(auth: AuthContext, id: number) {
     });
     return results;
   });
-  completed.forEach(({ order, recipients }) => publishOrder(order, recipients));
+  for (const { order, recipients } of completed) await publishOrder(order, recipients);
 }

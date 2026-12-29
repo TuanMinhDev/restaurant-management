@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "lib": ["DOM", "DOM.Iterable", "ES2024"],
     "jsx": "react-jsx",
     "allowJs": true,
     "incremental": true,
@@ -13,11 +13,19 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
+      "@restaurant/api": ["../api/src/app.ts"],
       "@restaurant/shared": ["../../packages/shared/src/index.ts"]
     },
     "noUnusedLocals": false,
     "noUnusedParameters": false
   },
-  "include": ["next-env.d.ts", "src", "*.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+  "include": [
+    "next-env.d.ts",
+    "src",
+    "../api/src/types.d.ts",
+    "*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
   "exclude": []
 }

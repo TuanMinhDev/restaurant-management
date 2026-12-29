@@ -1,7 +1,7 @@
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { type Prisma, PrismaClient } from '../generated/prisma/client';
 import { retryOnLockConflict } from '../lib/retry-transaction';
-import { env } from './env';
+import { env, isProduction } from './env';
 
 const CONNECT_TIMEOUT_MS = 10_000;
 const TRANSACTION_OPTIONS = { isolationLevel: 'ReadCommitted', maxWait: 10_000, timeout: 20_000 } as const;
@@ -33,6 +33,10 @@ function createClient() {
   });
 }
 
-export const prisma = createClient();
+const globalStore = globalThis as typeof globalThis & { prisma?: ReturnType<typeof createClient> };
+
+export const prisma = globalStore.prisma ?? createClient();
+
+if (!isProduction) globalStore.prisma = prisma;
 
 export type DbClient = PrismaClient | Prisma.TransactionClient;

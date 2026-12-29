@@ -40,3 +40,19 @@ model ReminderLog {
   @@index([sentAt])
   @@map("reminder_logs")
 }
+
+model ChangeSignal {
+  scope   String @id @db.VarChar(40)
+  version Int    @db.UnsignedInt
+
+  @@map("change_signals")
+}
+
+model RateLimit {
+  keyHash String   @id @map("key_hash") @db.Char(64)
+  hits    Int      @db.UnsignedInt
+  resetAt DateTime @map("reset_at")
+
+  @@index([resetAt])
+  @@map("rate_limits")
+}

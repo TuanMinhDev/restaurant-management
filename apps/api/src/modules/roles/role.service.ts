@@ -5,7 +5,7 @@ import { type DbClient, prisma } from '../../config/database';
 import type { Prisma } from '../../generated/prisma/client';
 import { badRequest, forbidden, notFound } from '../../lib/app-error';
 import { type AuthContext, can } from '../../lib/auth-context';
-import { disconnectUsers } from '../../realtime/gateway';
+import { signalAccessChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 
 type RoleInput = z.output<typeof roleSchema>;
@@ -91,7 +91,7 @@ export async function updateRole(auth: AuthContext, id: number, { name, descript
     });
     return { updated: toRoleDetail(after), userIds: role.users.map(({ userId }) => userId) };
   });
-  disconnectUsers(userIds);
+  await signalAccessChanged(userIds);
   return updated;
 }
 

@@ -3,7 +3,7 @@ import type { z } from 'zod';
 import { type DbClient, prisma } from '../../config/database';
 import { notFound } from '../../lib/app-error';
 import { type AuthContext, assertBranchAccess } from '../../lib/auth-context';
-import { emitMenuChanged } from '../../realtime/gateway';
+import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
 
 export async function findSoldOutOptions(db: DbClient, branchId: number) {
@@ -48,5 +48,5 @@ export async function setOptionAvailability(
       after: { name, isAvailable },
     });
   });
-  emitMenuChanged({ branchId });
+  await signalMenuChanged();
 }

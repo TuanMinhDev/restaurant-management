@@ -1,7 +1,8 @@
 'use client';
 
 import { ScrollArea, Tabs } from '@mantine/core';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useCurrentPath, useQueryParams } from '@/hooks/use-route';
 import type { ReactNode } from 'react';
 
 export interface RouteTab {
@@ -13,8 +14,8 @@ export interface RouteTab {
 
 export function RouteTabs({ tabs }: { tabs: RouteTab[] }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const requested = useSearchParams().get('tab');
+  const pathname = useCurrentPath();
+  const requested = useQueryParams().get('tab');
   const visible = tabs.filter(({ isHidden }) => !isHidden);
   const active = visible.find(({ value }) => value === requested) ?? visible[0];
   return (

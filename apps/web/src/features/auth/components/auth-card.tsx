@@ -2,7 +2,7 @@
 
 import { Anchor, Center, Paper, Stack, Text, Title } from '@mantine/core';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useQueryParams } from '@/hooks/use-route';
 import type { ReactNode } from 'react';
 import { BrandLink } from '@/components/layout/brand-link';
 import { ROUTES } from '@/config/routes';
@@ -16,7 +16,7 @@ interface AuthCardProps {
 }
 
 export function AuthCard({ title, prompt, linkLabel, linkHref, children }: AuthCardProps) {
-  const next = useSearchParams().get('next');
+  const next = useQueryParams().get('next');
   const href = next ? `${linkHref}?next=${encodeURIComponent(next)}` : linkHref;
   return (
     <Center mih="100dvh" p="md">

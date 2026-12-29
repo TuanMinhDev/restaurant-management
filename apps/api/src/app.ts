@@ -1,5 +1,4 @@
 import cookieParser from 'cookie-parser';
-import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
@@ -12,7 +11,7 @@ import { apiRouter } from './routes';
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', env.TRUSTED_PROXIES);
+  app.set('trust proxy', env.VERCEL ? 1 : 'loopback');
   app.use(
     pinoHttp({
       logger,
@@ -20,8 +19,7 @@ export function createApp() {
     }),
   );
   app.use(helmet());
-  app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
-  app.get('/health', (_req, res) => {
+  app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
   app.use('/api', verifyOrigin, express.json({ limit: '200kb' }), cookieParser(), authenticate, apiRouter);

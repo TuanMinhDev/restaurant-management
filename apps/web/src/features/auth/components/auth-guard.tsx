@@ -2,7 +2,8 @@
 
 import { Center, Loader } from '@mantine/core';
 import type { CurrentUser, PermissionCode } from '@restaurant/shared';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useCurrentPath } from '@/hooks/use-route';
 import { type ReactNode, useEffect } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { QueryState } from '@/components/ui/query-state';
@@ -22,7 +23,7 @@ const isAllowed = (user: CurrentUser, { permissions, requireStaff }: Omit<AuthGu
 export function AuthGuard({ children, ...rules }: AuthGuardProps) {
   const query = useCurrentUser();
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const isSignedOut = query.data === null;
 
   useEffect(() => {

@@ -10,7 +10,7 @@ export * from './constants/orders';
 export * from './constants/payroll';
 export * from './constants/performance';
 export * from './constants/permissions';
-export * from './constants/realtime';
+export * from './constants/signals';
 export * from './constants/roles';
 export * from './constants/workforce';
 export * from './schemas/attendance';

@@ -37,7 +37,14 @@
 - Thông báo nội bộ có xác nhận đã đọc.
 - Checklist mở ca, giữa ca và đóng ca.
 
-### Chưa làm
+### Chạy trên Vercel (29/12/2026)
+
+- Web và API chung một dự án, một địa chỉ. Vercel không giữ tiến trình chạy liên tục nên bỏ Socket.IO.
+- Khi đơn, thực đơn, thông báo hoặc quyền thay đổi, API tăng số phiên bản trong bảng `change_signals`. Người đã đăng nhập hỏi `/api/sync` mỗi 5 giây, khách chưa đăng nhập mỗi 60 giây, chỉ tải lại phần có thay đổi. Tab bị ẩn thì không hỏi.
+- Việc nhắc tự động chạy tối đa một lần mỗi phút, khi có nhân viên đang mở trang. Không ai mở trang thì không tạo lời nhắc.
+- Số lần đăng nhập sai lưu ở bảng `rate_limits` để mọi máy chủ dùng chung.
+
+## Chưa làm
 
 - GPS, mã QR và đăng ký thiết bị khi chấm công.
 - Tệp đính kèm cho đơn nghỉ, ảnh minh chứng cho checklist.
@@ -98,7 +105,7 @@
 ## Database trên TiDB Cloud (29/12/2026)
 
 - Giao dịch chạy ở mức `READ COMMITTED`. TiDB lấy dữ liệu từ lúc mở giao dịch, nên ở mức mặc định thì đọc sau khi khóa vẫn có thể ra số cũ.
-- Giao dịch bị kẹt khóa được chạy lại tối đa 5 lần. Vì vậy code trong giao dịch không được gửi thông báo realtime hoặc gọi dịch vụ ngoài; làm việc đó sau khi giao dịch xong.
+- Giao dịch bị kẹt khóa được chạy lại tối đa 5 lần. Vì vậy code trong giao dịch không được gửi tín hiệu thay đổi hoặc gọi dịch vụ ngoài; làm việc đó sau khi giao dịch xong.
 - Mỗi câu lệnh tới TiDB mất khoảng 45 ms từ Việt Nam. Tránh chạy câu lệnh trong vòng lặp; khi đưa lên máy chủ nên đặt API ở Singapore, cùng nơi với database.
 
 ## Chưa làm
