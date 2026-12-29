@@ -14,7 +14,9 @@ const envSchema = z.object({
 const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
-  throw new Error(`Cấu hình môi trường không hợp lệ:\n${z.prettifyError(result.error)}`);
+  throw Object.assign(new Error(`Cấu hình môi trường không hợp lệ:\n${z.prettifyError(result.error)}`), {
+    code: 'INVALID_ENV',
+  });
 }
 
 export const env = result.data;
