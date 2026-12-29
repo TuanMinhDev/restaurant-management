@@ -1,0 +1,97 @@
+enum KpiMetric {
+  ORDERS_HANDLED
+  ITEMS_COOKED
+  AVERAGE_COOK_MINUTES
+  REMAKE_RATE
+  ATTENDANCE_RATE
+  ON_TIME_RATE
+  WORKED_HOURS
+  CHECKLIST_DONE
+  STOCKTAKE_ACCURACY
+  BRANCH_REVENUE
+  CUSTOMER_RATING
+  MANUAL_SCORE
+}
+
+enum KpiReviewStatus {
+  DRAFT
+  PUBLISHED
+  LOCKED
+}
+
+model KpiTemplate {
+  id          Int            @id @default(autoincrement())
+  positionId  Int            @map("position_id")
+  version     Int
+  isCurrent   Boolean        @default(true) @map("is_current")
+  bonusAmount Int            @default(0) @map("bonus_amount")
+  createdById Int            @map("created_by_id")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  position    Position       @relation(fields: [positionId], references: [id])
+  createdBy   User           @relation(fields: [createdById], references: [id])
+  criteria    KpiCriterion[]
+  reviews     KpiReview[]
+
+  @@unique([positionId, version])
+  @@map("kpi_templates")
+}
+
+model KpiCriterion {
+  id         Int         @id @default(autoincrement())
+  templateId Int         @map("template_id")
+  metric     KpiMetric
+  label      String      @db.VarChar(120)
+  weight     Int
+  target     Decimal     @db.Decimal(14, 2)
+  template   KpiTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@index([templateId])
+  @@map("kpi_criteria")
+}
+
+model KpiReview {
+  id             Int             @id @default(autoincrement())
+  branchId       Int             @map("branch_id")
+  userId         Int             @map("user_id")
+  month          String          @db.Char(7)
+  templateId     Int             @map("template_id")
+  status         KpiReviewStatus @default(DRAFT)
+  score          Decimal?        @db.Decimal(5, 2)
+  bonusAmount    Int             @default(0) @map("bonus_amount")
+  comment        String?         @db.VarChar(1000)
+  goals          String?         @db.VarChar(1000)
+  reviewedById   Int?            @map("reviewed_by_id")
+  publishedAt    DateTime?       @map("published_at")
+  acknowledgedAt DateTime?       @map("acknowledged_at")
+  employeeReply  String?         @map("employee_reply") @db.VarChar(1000)
+  appealReason   String?         @map("appeal_reason") @db.VarChar(500)
+  appealStatus   ReviewStatus?   @map("appeal_status")
+  appealResponse String?         @map("appeal_response") @db.VarChar(500)
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+  branch         Branch          @relation(fields: [branchId], references: [id])
+  user           User            @relation("KpiReviewee", fields: [userId], references: [id])
+  reviewedBy     User?           @relation("KpiReviewer", fields: [reviewedById], references: [id])
+  template       KpiTemplate     @relation(fields: [templateId], references: [id])
+  items          KpiReviewItem[]
+
+  @@unique([branchId, userId, month])
+  @@index([userId, month])
+  @@map("kpi_reviews")
+}
+
+model KpiReviewItem {
+  id       Int       @id @default(autoincrement())
+  reviewId Int       @map("review_id")
+  metric   KpiMetric
+  label    String    @db.VarChar(120)
+  weight   Int
+  target   Decimal   @db.Decimal(14, 2)
+  actual   Decimal?  @db.Decimal(14, 2)
+  score    Decimal?  @db.Decimal(5, 2)
+  note     String?   @db.VarChar(255)
+  review   KpiReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([reviewId])
+  @@map("kpi_review_items")
+}

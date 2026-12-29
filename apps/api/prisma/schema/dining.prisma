@@ -1,0 +1,94 @@
+enum DiningSessionStatus {
+  OPEN
+  CLOSED
+  MERGED
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  SEATED
+  CANCELLED
+  NO_SHOW
+}
+
+model DiningArea {
+  id        Int           @id @default(autoincrement())
+  branchId  Int           @map("branch_id")
+  name      String        @db.VarChar(80)
+  sortOrder Int           @default(0) @map("sort_order")
+  branch    Branch        @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  tables    DiningTable[]
+
+  @@unique([branchId, name])
+  @@map("dining_areas")
+}
+
+model DiningTable {
+  id            Int             @id @default(autoincrement())
+  areaId        Int             @map("area_id")
+  branchId      Int             @map("branch_id")
+  name          String          @db.VarChar(40)
+  seats         Int
+  isActive      Boolean         @default(true) @map("is_active")
+  area          DiningArea      @relation(fields: [areaId], references: [id])
+  branch        Branch          @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  sessions      DiningSession[]
+  activeSession DiningSession?  @relation("ActiveSession")
+  reservations  Reservation[]
+
+  @@unique([branchId, name])
+  @@map("dining_tables")
+}
+
+model DiningSession {
+  id            Int                 @id @default(autoincrement())
+  branchId      Int                 @map("branch_id")
+  tableId       Int                 @map("table_id")
+  activeTableId Int?                @unique @map("active_table_id")
+  customerId    Int?                @map("customer_id")
+  guests        Int
+  status        DiningSessionStatus @default(OPEN)
+  openedById    Int                 @map("opened_by_id")
+  openedAt      DateTime            @default(now()) @map("opened_at")
+  closedAt      DateTime?           @map("closed_at")
+  branch        Branch              @relation(fields: [branchId], references: [id])
+  table         DiningTable         @relation(fields: [tableId], references: [id])
+  activeTable   DiningTable?        @relation("ActiveSession", fields: [activeTableId], references: [id])
+  customer      User?               @relation("DiningCustomer", fields: [customerId], references: [id])
+  openedBy      User                @relation("DiningOpener", fields: [openedById], references: [id])
+  orders        Order[]
+  reservation   Reservation?
+
+  @@index([branchId, status])
+  @@map("dining_sessions")
+}
+
+model Reservation {
+  id            Int               @id @default(autoincrement())
+  branchId      Int               @map("branch_id")
+  tableId       Int?              @map("table_id")
+  customerId    Int?              @map("customer_id")
+  sessionId     Int?              @unique @map("session_id")
+  customerName  String            @map("customer_name") @db.VarChar(120)
+  customerPhone String            @map("customer_phone") @db.VarChar(15)
+  guests        Int
+  isWaitlist    Boolean           @default(false) @map("is_waitlist")
+  startsAt      DateTime          @map("starts_at")
+  endsAt        DateTime          @map("ends_at")
+  status        ReservationStatus @default(PENDING)
+  note          String?           @db.VarChar(255)
+  cancelReason  String?           @map("cancel_reason") @db.VarChar(255)
+  createdById   Int               @map("created_by_id")
+  createdAt     DateTime          @default(now()) @map("created_at")
+  branch        Branch            @relation(fields: [branchId], references: [id])
+  table         DiningTable?      @relation(fields: [tableId], references: [id])
+  customer      User?             @relation("ReservationCustomer", fields: [customerId], references: [id])
+  session       DiningSession?    @relation(fields: [sessionId], references: [id])
+  createdBy     User              @relation("ReservationCreator", fields: [createdById], references: [id])
+
+  @@index([branchId, startsAt])
+  @@index([tableId, startsAt])
+  @@index([customerId])
+  @@map("reservations")
+}

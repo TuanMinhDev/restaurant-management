@@ -1,0 +1,11 @@
+.line {
+  padding-block: 12px;
+}
+
+.line + .line {
+  border-top: 1px solid var(--mantine-color-gray-2);
+}
+
+.amount {
+  white-space: nowrap;
+}

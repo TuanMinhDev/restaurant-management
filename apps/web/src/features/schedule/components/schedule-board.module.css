@@ -1,0 +1,7 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  gap: var(--mantine-spacing-sm);
+  align-items: start;
+  padding-bottom: var(--mantine-spacing-sm);
+}

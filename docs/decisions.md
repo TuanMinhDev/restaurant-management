@@ -1,0 +1,115 @@
+# Quyết định và phạm vi
+
+## Đã chốt ngày 26/12/2026
+
+| Điểm | Quyết định |
+|---|---|
+| Quy mô | Một chuỗi, nhiều chi nhánh |
+| Kênh bán | Mang đi, giao hàng, tại quầy, tại bàn |
+| Giao hàng | Grab hoặc Xanh SM (đổi ngày 29/12/2026) |
+| Thanh toán | Tiền mặt, chuyển khoản do nhân viên xác nhận |
+| Trạng thái đơn | Cố định theo loại đơn trong `packages/shared/src/constants/orders.ts` |
+
+## Luật đang áp dụng
+
+- Giá luôn tính ở API. Tổng tiền khách thấy khác giá hiện tại thì đơn bị từ chối để khách xem lại.
+- Khách chỉ hủy được đơn chờ xác nhận. Đơn đã pha chế cần quyền "Hủy đơn đã chế biến".
+- Đơn phải thu tiền rồi mới hoàn thành được.
+- Hoàn tiền chỉ áp dụng cho đơn đã hủy hoặc đã hoàn thành, và hoàn toàn bộ.
+- Doanh thu tính theo ngày hoàn thành, giờ Việt Nam, không gồm đơn đã hoàn tiền.
+- Quản lý chỉ tạo và sửa tài khoản cấp dưới trong chi nhánh của mình.
+
+## Giai đoạn 2: nhân sự và ca làm (27/12/2026)
+
+- Chấm công đúng mạng cửa hàng và đúng ca thì tự ghi nhận. Trường hợp khác tạo yêu cầu chờ quản lý duyệt.
+- Được vào ca sớm nhất 30 phút trước giờ. Trễ hoặc về sớm trong 5 phút không bị tính. Hai số này sửa được theo chi nhánh.
+- Giờ công chỉ tính trong khung giờ ca, trừ giờ nghỉ giữa ca. Làm thêm phải xin và được duyệt.
+- Nghỉ phép tính theo ngày. Duyệt nghỉ thì các ca trùng ngày được gỡ.
+- Đổi ca cần đồng nghiệp đồng ý, sau đó quản lý duyệt.
+- Không ai tự duyệt yêu cầu của mình.
+- Ngày làm việc bắt đầu lúc 04:00, ca qua đêm thuộc ngày bắt đầu ca.
+
+### Tính năng thêm ngoài đặc tả
+
+- Tự xếp ca từ đăng ký: ưu tiên vị trí ít người làm được, chia đều giờ, tối đa 48 giờ mỗi tuần, tránh giờ bận, ngày nghỉ và ca trùng.
+- Nhắc tự động: sắp vào ca, chưa vào ca, quên ra ca, sắp hết hạn đăng ký, hợp đồng sắp hết hạn, checklist quá giờ.
+- Xuất bảng công ra Excel.
+- Thông báo nội bộ có xác nhận đã đọc.
+- Checklist mở ca, giữa ca và đóng ca.
+
+### Chưa làm
+
+- GPS, mã QR và đăng ký thiết bị khi chấm công.
+- Tệp đính kèm cho đơn nghỉ, ảnh minh chứng cho checklist.
+- Nghỉ nửa ngày.
+
+## Giai đoạn 3: kho và mua hàng (27/12/2026)
+
+- Trừ kho theo công thức khi pha chế bấm bắt đầu làm món. Làm lại thì trừ thêm và ghi riêng. Kho thiếu hàng vẫn cho pha, tồn chuyển âm và báo người phụ trách.
+- Có kho tổng và kho chi nhánh. Hàng chuyển kho đi qua trạng thái đang vận chuyển, nhận thiếu phải ghi lý do.
+- Giá vốn tính bình quân, gồm chi phí nhập. Lô hết hạn sớm được xuất trước.
+- Người đếm kiểm kê không thấy tồn hệ thống. Chênh lệch phải có lý do và chỉ áp dụng khi quản lý duyệt.
+- Sửa công thức tạo phiên bản mới, đơn cũ giữ công thức cũ.
+- Đặt hàng phải có đề xuất đã duyệt. Nhận đủ hàng thì đơn đóng và sinh công nợ, trả được nhiều lần.
+
+## Giai đoạn 4: làm thêm, KPI, tiền lương (27/12/2026)
+
+- Lương theo giờ, theo ca hoặc theo tháng. Một ca chuẩn là 8 giờ. Hệ số làm thêm đặt theo từng người.
+- Bảng lương chỉ lập từ bảng công đã chốt, qua các bước: nháp, chờ duyệt, đã duyệt, đã trả. Nhân viên xác nhận đã nhận.
+- KPI: A từ 90 điểm được 100% thưởng, B từ 75 được 70%, C từ 60 và D không có thưởng. Tiêu chí thiếu số liệu thì bỏ qua, không tính 0 điểm.
+- Không ai tự chấm, tự duyệt hoặc tự đổi lương của mình. Riêng admin được duyệt mục của mình vì không có cấp trên.
+
+## Giai đoạn 5: vận hành và khách hàng (27/12/2026)
+
+- Muốn thu tiền mặt phải mở ca tiền. Mỗi người một ca. Chốt ca lệch phải ghi lý do và chờ người khác duyệt.
+- Một bàn chỉ có một lượt khách. Mỗi lượt gọi món là một đơn, trả chung hoặc trả riêng. Trả đủ mới đóng bàn.
+- Giữ bàn mặc định 90 phút. Khách đặt trước tối đa 60 ngày, cùng lúc tối đa 3 lượt.
+- 20.000đ tiền thực trả được 1 điểm, nhân theo hạng. 1 điểm trừ 1.000đ. Hạng tính theo chi tiêu 365 ngày: Bạc 2 triệu, Vàng 5 triệu, Kim cương 15 triệu.
+- Mỗi đơn dùng một mã giảm giá. Hủy đơn thì trả lại lượt dùng mã và điểm.
+- Đánh giá trong 30 ngày sau khi đơn hoàn thành. Đánh giá từ 2 sao trở xuống báo quản lý.
+- Tiền bồi thường khiếu nại trả bằng mã giảm giá riêng, hạn 30 ngày.
+- Sự cố có chọn thiết bị thì thiết bị chuyển sang hỏng. Chi phí sửa tự tạo khoản chi chờ duyệt.
+
+## Giai đoạn 6: báo cáo và gợi ý (27/12/2026)
+
+- Lãi ròng = doanh thu trừ nguyên liệu đã dùng, hao hụt kho, lương đã duyệt và chi phí đã duyệt. Trang Lãi lỗ báo khi tháng còn thiếu bảng lương hoặc còn khoản chi chờ duyệt.
+- Dự báo dùng công thức thống kê, không dùng dịch vụ AI: lấy số bán cùng thứ của 4 tuần gần nhất, tuần gần tính nặng hơn. Trang có ghi độ đúng khi thử lại với 7 ngày vừa rồi.
+- Gợi ý xếp ca lấy giờ đông nhất của ca chia cho số đơn một người phục vụ được, mặc định 15 đơn mỗi giờ.
+- Các ngưỡng cảnh báo bất thường nằm ở `apps/api/src/modules/insights/anomaly.service.ts`.
+
+## Chuyển sang cửa hàng nước (28/12/2026)
+
+- Khách đặt trên web mặc định là giao tận nơi, đổi được sang đến lấy. Nhân viên bán tại quầy theo ba kiểu: tại quán, mang đi, giao hàng.
+- Mỗi đơn có số gọi khách, đếm lại từ 1 mỗi ngày theo từng chi nhánh.
+- Phí giao cố định theo chi nhánh. Chi nhánh đặt được giá trị đơn giao tối thiểu và mức miễn phí giao, tính trên tiền món trước khi giảm giá.
+- Size, độ ngọt, đá và topping là lựa chọn của món. Kho trừ nguyên liệu, ly và nắp theo đúng lựa chọn.
+- Hết topping hoặc size thì báo một lần theo tên, áp dụng cho mọi món của chi nhánh đó.
+- Bán tại quầy thu tiền ngay khi tạo đơn, có tính tiền thối. Đơn giao thu tiền khi giao hoặc thu trước.
+- Ảnh món lưu trên Cloudinary, API ký rồi mới tải lên. Đổi hoặc bỏ ảnh không xóa ảnh cũ trên Cloudinary.
+- Tính năng bàn và đặt bàn được giữ lại cho chi nhánh có chỗ ngồi.
+
+## Giao hàng qua Grab, Xanh SM (29/12/2026)
+
+- Bỏ phần người giao của quán: chia đơn, tiền thu hộ, vai trò Giao hàng.
+- Nhân viên chọn Grab hoặc Xanh SM cho từng đơn giao, phải chọn trước khi bấm bắt đầu giao. Khách không chọn.
+- Hệ thống chỉ ghi nhận bên giao, chưa gọi tài xế tự động. Phí giao khách trả vẫn theo mức của chi nhánh.
+- Đơn chọn chuyển khoản phải trả tiền trước khi giao. Đơn tiền mặt phải bấm thu tiền trước khi hoàn thành.
+
+## Database trên TiDB Cloud (29/12/2026)
+
+- Giao dịch chạy ở mức `READ COMMITTED`. TiDB lấy dữ liệu từ lúc mở giao dịch, nên ở mức mặc định thì đọc sau khi khóa vẫn có thể ra số cũ.
+- Giao dịch bị kẹt khóa được chạy lại tối đa 5 lần. Vì vậy code trong giao dịch không được gửi thông báo realtime hoặc gọi dịch vụ ngoài; làm việc đó sau khi giao dịch xong.
+- Mỗi câu lệnh tới TiDB mất khoảng 45 ms từ Việt Nam. Tránh chạy câu lệnh trong vòng lặp; khi đưa lên máy chủ nên đặt API ở Singapore, cùng nơi với database.
+
+## Chưa làm
+
+- Cần tài khoản hoặc khóa của chủ dự án: cổng thanh toán, hóa đơn điện tử, đơn vị giao hàng ngoài, bản đồ và phí giao theo khoảng cách, SMS, email, đặt lại mật khẩu khi quên.
+- Combo và mua kèm, đơn đặt trước, đơn nhóm, lên lịch đổi giá.
+- Thuế thu nhập và bảo hiểm trong bảng lương.
+- Khách tự gọi món bằng mã QR tại bàn. Dùng điểm khi trả tiền tại bàn.
+- Ứng dụng điện thoại riêng. Web hiện dùng được trên điện thoại.
+
+## Nên xem lại theo thực tế quán
+
+- Hệ số làm thêm, thang thưởng KPI, tỷ lệ tích điểm và mức hạng khách.
+- Ngưỡng cảnh báo bất thường và số đơn một người phục vụ được mỗi giờ.

@@ -1,0 +1,355 @@
+enum InventoryKind {
+  INGREDIENT
+  PACKAGING
+  RETAIL
+  SUPPLY
+  TOOL
+}
+
+enum StockMovement {
+  RECEIPT
+  SALE
+  REMAKE
+  INTERNAL
+  DAMAGED
+  EXPIRED
+  SUPPLIER_RETURN
+  TRANSFER_OUT
+  TRANSFER_IN
+  STOCKTAKE
+}
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum StockIssueKind {
+  INTERNAL
+  DAMAGED
+  EXPIRED
+  SUPPLIER_RETURN
+}
+
+enum TransferStatus {
+  REQUESTED
+  IN_TRANSIT
+  RECEIVED
+  REJECTED
+  CANCELLED
+}
+
+enum StocktakeStatus {
+  COUNTING
+  SUBMITTED
+  APPROVED
+  CANCELLED
+}
+
+model InventoryCategory {
+  id         Int             @id @default(autoincrement())
+  name       String          @unique @db.VarChar(80)
+  items      InventoryItem[]
+  stocktakes Stocktake[]
+
+  @@map("inventory_categories")
+}
+
+model InventoryItem {
+  id                Int                    @id @default(autoincrement())
+  code              String                 @unique @db.VarChar(20)
+  name              String                 @db.VarChar(120)
+  categoryId        Int                    @map("category_id")
+  kind              InventoryKind          @default(INGREDIENT)
+  unit              String                 @db.VarChar(20)
+  referenceCost     Decimal                @default(0) @map("reference_cost") @db.Decimal(14, 4)
+  tracksExpiry      Boolean                @default(false) @map("tracks_expiry")
+  defaultSupplierId Int?                   @map("default_supplier_id")
+  isActive          Boolean                @default(true) @map("is_active")
+  createdAt         DateTime               @default(now()) @map("created_at")
+  updatedAt         DateTime               @updatedAt @map("updated_at")
+  category          InventoryCategory      @relation(fields: [categoryId], references: [id])
+  defaultSupplier   Supplier?              @relation(fields: [defaultSupplierId], references: [id], onDelete: SetNull)
+  units             InventoryItemUnit[]
+  balances          StockBalance[]
+  lots              StockLot[]
+  transactions      StockTransaction[]
+  receiptItems      StockReceiptItem[]
+  issueItems        StockIssueItem[]
+  transferItems     StockTransferItem[]
+  stocktakeItems    StocktakeItem[]
+  recipeItems       RecipeItem[]
+  supplierItems     SupplierItem[]
+  priceHistory      SupplierPriceHistory[]
+  requestItems      PurchaseRequestItem[]
+  orderItems        PurchaseOrderItem[]
+
+  @@index([categoryId])
+  @@map("inventory_items")
+}
+
+model InventoryItemUnit {
+  id     Int           @id @default(autoincrement())
+  itemId Int           @map("item_id")
+  name   String        @db.VarChar(20)
+  factor Decimal       @db.Decimal(14, 3)
+  item   InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, name])
+  @@map("inventory_item_units")
+}
+
+model Warehouse {
+  id               Int                @id @default(autoincrement())
+  code             String             @unique @db.VarChar(20)
+  name             String             @db.VarChar(120)
+  branchId         Int?               @map("branch_id")
+  isSalesDefault   Boolean            @default(false) @map("is_sales_default")
+  isActive         Boolean            @default(true) @map("is_active")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  branch           Branch?            @relation(fields: [branchId], references: [id])
+  keepers          WarehouseKeeper[]
+  balances         StockBalance[]
+  lots             StockLot[]
+  transactions     StockTransaction[]
+  receipts         StockReceipt[]
+  issues           StockIssue[]
+  transfersOut     StockTransfer[]    @relation("TransferSource")
+  transfersIn      StockTransfer[]    @relation("TransferTarget")
+  stocktakes       Stocktake[]
+  purchaseRequests PurchaseRequest[]
+  purchaseOrders   PurchaseOrder[]
+
+  @@index([branchId])
+  @@map("warehouses")
+}
+
+model WarehouseKeeper {
+  warehouseId Int       @map("warehouse_id")
+  userId      Int       @map("user_id")
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([warehouseId, userId])
+  @@map("warehouse_keepers")
+}
+
+model StockBalance {
+  warehouseId Int           @map("warehouse_id")
+  itemId      Int           @map("item_id")
+  quantity    Decimal       @default(0) @db.Decimal(14, 3)
+  averageCost Decimal       @default(0) @map("average_cost") @db.Decimal(14, 4)
+  minQuantity Decimal       @default(0) @map("min_quantity") @db.Decimal(14, 3)
+  maxQuantity Decimal       @default(0) @map("max_quantity") @db.Decimal(14, 3)
+  location    String?       @db.VarChar(80)
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  warehouse   Warehouse     @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  item        InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([warehouseId, itemId])
+  @@map("stock_balances")
+}
+
+model StockLot {
+  id          Int           @id @default(autoincrement())
+  warehouseId Int           @map("warehouse_id")
+  itemId      Int           @map("item_id")
+  code        String?       @db.VarChar(40)
+  expiresOn   String?       @map("expires_on") @db.Char(10)
+  quantity    Decimal       @db.Decimal(14, 3)
+  receivedAt  DateTime      @default(now()) @map("received_at")
+  warehouse   Warehouse     @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  item        InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([warehouseId, itemId])
+  @@index([expiresOn])
+  @@map("stock_lots")
+}
+
+model StockTransaction {
+  id           Int           @id @default(autoincrement())
+  warehouseId  Int           @map("warehouse_id")
+  itemId       Int           @map("item_id")
+  movement     StockMovement
+  quantity     Decimal       @db.Decimal(14, 3)
+  unitCost     Decimal       @map("unit_cost") @db.Decimal(14, 4)
+  value        Int
+  balanceAfter Decimal       @map("balance_after") @db.Decimal(14, 3)
+  reference    String        @db.VarChar(40)
+  note         String?       @db.VarChar(255)
+  actorId      Int           @map("actor_id")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  warehouse    Warehouse     @relation(fields: [warehouseId], references: [id])
+  item         InventoryItem @relation(fields: [itemId], references: [id])
+  actor        User          @relation(fields: [actorId], references: [id])
+
+  @@index([warehouseId, itemId, id])
+  @@index([warehouseId, createdAt])
+  @@index([movement, createdAt])
+  @@map("stock_transactions")
+}
+
+model StockReceipt {
+  id              Int                @id @default(autoincrement())
+  code            String             @unique @db.VarChar(20)
+  warehouseId     Int                @map("warehouse_id")
+  supplierId      Int?               @map("supplier_id")
+  purchaseOrderId Int?               @map("purchase_order_id")
+  status          DocumentStatus     @default(PENDING)
+  documentNo      String?            @map("document_no") @db.VarChar(60)
+  extraCost       Int                @default(0) @map("extra_cost")
+  total           Int
+  note            String?            @db.VarChar(255)
+  createdById     Int                @map("created_by_id")
+  reviewedById    Int?               @map("reviewed_by_id")
+  reviewNote      String?            @map("review_note") @db.VarChar(255)
+  reviewedAt      DateTime?          @map("reviewed_at")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  warehouse       Warehouse          @relation(fields: [warehouseId], references: [id])
+  supplier        Supplier?          @relation(fields: [supplierId], references: [id])
+  purchaseOrder   PurchaseOrder?     @relation(fields: [purchaseOrderId], references: [id])
+  createdBy       User               @relation("ReceiptCreator", fields: [createdById], references: [id])
+  reviewedBy      User?              @relation("ReceiptReviewer", fields: [reviewedById], references: [id])
+  items           StockReceiptItem[]
+  invoice         SupplierInvoice?
+
+  @@index([warehouseId, status])
+  @@map("stock_receipts")
+}
+
+model StockReceiptItem {
+  id               Int           @id @default(autoincrement())
+  receiptId        Int           @map("receipt_id")
+  itemId           Int           @map("item_id")
+  unitName         String        @map("unit_name") @db.VarChar(20)
+  factor           Decimal       @db.Decimal(14, 3)
+  receivedQuantity Decimal       @map("received_quantity") @db.Decimal(14, 3)
+  acceptedQuantity Decimal       @map("accepted_quantity") @db.Decimal(14, 3)
+  unitPrice        Int           @map("unit_price")
+  lotCode          String?       @map("lot_code") @db.VarChar(40)
+  expiresOn        String?       @map("expires_on") @db.Char(10)
+  note             String?       @db.VarChar(255)
+  receipt          StockReceipt  @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  item             InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@map("stock_receipt_items")
+}
+
+model StockIssue {
+  id           Int              @id @default(autoincrement())
+  code         String           @unique @db.VarChar(20)
+  warehouseId  Int              @map("warehouse_id")
+  kind         StockIssueKind
+  status       DocumentStatus   @default(PENDING)
+  supplierId   Int?             @map("supplier_id")
+  recipient    String?          @db.VarChar(120)
+  reason       String           @db.VarChar(255)
+  createdById  Int              @map("created_by_id")
+  reviewedById Int?             @map("reviewed_by_id")
+  reviewNote   String?          @map("review_note") @db.VarChar(255)
+  reviewedAt   DateTime?        @map("reviewed_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  warehouse    Warehouse        @relation(fields: [warehouseId], references: [id])
+  supplier     Supplier?        @relation(fields: [supplierId], references: [id])
+  createdBy    User             @relation("IssueCreator", fields: [createdById], references: [id])
+  reviewedBy   User?            @relation("IssueReviewer", fields: [reviewedById], references: [id])
+  items        StockIssueItem[]
+
+  @@index([warehouseId, status])
+  @@map("stock_issues")
+}
+
+model StockIssueItem {
+  id       Int           @id @default(autoincrement())
+  issueId  Int           @map("issue_id")
+  itemId   Int           @map("item_id")
+  lotId    Int?          @map("lot_id")
+  quantity Decimal       @db.Decimal(14, 3)
+  issue    StockIssue    @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  item     InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@map("stock_issue_items")
+}
+
+model StockTransfer {
+  id              Int                 @id @default(autoincrement())
+  code            String              @unique @db.VarChar(20)
+  fromWarehouseId Int                 @map("from_warehouse_id")
+  toWarehouseId   Int                 @map("to_warehouse_id")
+  status          TransferStatus      @default(REQUESTED)
+  reason          String              @db.VarChar(255)
+  closeNote       String?             @map("close_note") @db.VarChar(255)
+  requestedById   Int                 @map("requested_by_id")
+  shippedById     Int?                @map("shipped_by_id")
+  receivedById    Int?                @map("received_by_id")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  shippedAt       DateTime?           @map("shipped_at")
+  receivedAt      DateTime?           @map("received_at")
+  fromWarehouse   Warehouse           @relation("TransferSource", fields: [fromWarehouseId], references: [id])
+  toWarehouse     Warehouse           @relation("TransferTarget", fields: [toWarehouseId], references: [id])
+  requestedBy     User                @relation("TransferRequester", fields: [requestedById], references: [id])
+  shippedBy       User?               @relation("TransferShipper", fields: [shippedById], references: [id])
+  receivedBy      User?               @relation("TransferReceiver", fields: [receivedById], references: [id])
+  items           StockTransferItem[]
+
+  @@index([fromWarehouseId, status])
+  @@index([toWarehouseId, status])
+  @@map("stock_transfers")
+}
+
+model StockTransferItem {
+  id                Int           @id @default(autoincrement())
+  transferId        Int           @map("transfer_id")
+  itemId            Int           @map("item_id")
+  requestedQuantity Decimal       @map("requested_quantity") @db.Decimal(14, 3)
+  shippedQuantity   Decimal?      @map("shipped_quantity") @db.Decimal(14, 3)
+  receivedQuantity  Decimal?      @map("received_quantity") @db.Decimal(14, 3)
+  unitCost          Decimal       @default(0) @map("unit_cost") @db.Decimal(14, 4)
+  lots              Json?
+  transfer          StockTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  item              InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@unique([transferId, itemId])
+  @@map("stock_transfer_items")
+}
+
+model Stocktake {
+  id           Int                @id @default(autoincrement())
+  code         String             @unique @db.VarChar(20)
+  warehouseId  Int                @map("warehouse_id")
+  categoryId   Int?               @map("category_id")
+  status       StocktakeStatus    @default(COUNTING)
+  assigneeId   Int                @map("assignee_id")
+  createdById  Int                @map("created_by_id")
+  reviewedById Int?               @map("reviewed_by_id")
+  note         String?            @db.VarChar(255)
+  reviewNote   String?            @map("review_note") @db.VarChar(255)
+  submittedAt  DateTime?          @map("submitted_at")
+  reviewedAt   DateTime?          @map("reviewed_at")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  warehouse    Warehouse          @relation(fields: [warehouseId], references: [id])
+  category     InventoryCategory? @relation(fields: [categoryId], references: [id])
+  assignee     User               @relation("StocktakeAssignee", fields: [assigneeId], references: [id])
+  createdBy    User               @relation("StocktakeCreator", fields: [createdById], references: [id])
+  reviewedBy   User?              @relation("StocktakeReviewer", fields: [reviewedById], references: [id])
+  items        StocktakeItem[]
+
+  @@index([warehouseId, status])
+  @@map("stocktakes")
+}
+
+model StocktakeItem {
+  id              Int           @id @default(autoincrement())
+  stocktakeId     Int           @map("stocktake_id")
+  itemId          Int           @map("item_id")
+  systemQuantity  Decimal?      @map("system_quantity") @db.Decimal(14, 3)
+  countedQuantity Decimal?      @map("counted_quantity") @db.Decimal(14, 3)
+  unitCost        Decimal       @default(0) @map("unit_cost") @db.Decimal(14, 4)
+  reason          String?       @db.VarChar(255)
+  stocktake       Stocktake     @relation(fields: [stocktakeId], references: [id], onDelete: Cascade)
+  item            InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@unique([stocktakeId, itemId])
+  @@map("stocktake_items")
+}

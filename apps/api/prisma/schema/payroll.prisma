@@ -1,0 +1,152 @@
+enum PayType {
+  HOURLY
+  SHIFT
+  MONTHLY
+}
+
+enum AllowanceKind {
+  MONTHLY
+  PER_SHIFT
+}
+
+enum AdjustmentKind {
+  BONUS
+  REIMBURSEMENT
+  DEDUCTION
+  ADVANCE
+}
+
+enum PayrollStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  PAID
+}
+
+model OvertimeRequest {
+  id           Int             @id @default(autoincrement())
+  assignmentId Int             @map("assignment_id")
+  userId       Int             @map("user_id")
+  minutes      Int
+  reason       String          @db.VarChar(255)
+  status       ReviewStatus    @default(PENDING)
+  reviewedById Int?            @map("reviewed_by_id")
+  reviewNote   String?         @map("review_note") @db.VarChar(255)
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  assignment   ShiftAssignment @relation(fields: [assignmentId], references: [id])
+  user         User            @relation("OvertimeRequester", fields: [userId], references: [id])
+  reviewedBy   User?           @relation("OvertimeReviewer", fields: [reviewedById], references: [id])
+
+  @@index([assignmentId, status])
+  @@index([userId])
+  @@index([status])
+  @@map("overtime_requests")
+}
+
+model SalaryProfile {
+  id              Int               @id @default(autoincrement())
+  userId          Int               @map("user_id")
+  branchId        Int               @map("branch_id")
+  effectiveFrom   String            @map("effective_from") @db.Char(7)
+  payType         PayType           @map("pay_type")
+  baseRate        Int               @map("base_rate")
+  standardShifts  Int               @default(26) @map("standard_shifts")
+  overtimePercent Int               @default(150) @map("overtime_percent")
+  createdById     Int               @map("created_by_id")
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+  user            User              @relation("SalaryOwner", fields: [userId], references: [id])
+  branch          Branch            @relation(fields: [branchId], references: [id])
+  createdBy       User              @relation("SalaryCreator", fields: [createdById], references: [id])
+  allowances      SalaryAllowance[]
+
+  @@unique([userId, effectiveFrom])
+  @@map("salary_profiles")
+}
+
+model SalaryAllowance {
+  id        Int           @id @default(autoincrement())
+  profileId Int           @map("profile_id")
+  name      String        @db.VarChar(80)
+  kind      AllowanceKind
+  amount    Int
+  profile   SalaryProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId])
+  @@map("salary_allowances")
+}
+
+model PayrollAdjustment {
+  id           Int            @id @default(autoincrement())
+  branchId     Int            @map("branch_id")
+  userId       Int            @map("user_id")
+  month        String         @db.Char(7)
+  kind         AdjustmentKind
+  amount       Int
+  reason       String         @db.VarChar(255)
+  status       ReviewStatus   @default(PENDING)
+  createdById  Int            @map("created_by_id")
+  reviewedById Int?           @map("reviewed_by_id")
+  reviewNote   String?        @map("review_note") @db.VarChar(255)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  branch       Branch         @relation(fields: [branchId], references: [id])
+  user         User           @relation("AdjustmentOwner", fields: [userId], references: [id])
+  createdBy    User           @relation("AdjustmentCreator", fields: [createdById], references: [id])
+  reviewedBy   User?          @relation("AdjustmentReviewer", fields: [reviewedById], references: [id])
+
+  @@index([branchId, month, status])
+  @@index([userId, month])
+  @@map("payroll_adjustments")
+}
+
+model Payroll {
+  id           Int           @id @default(autoincrement())
+  branchId     Int           @map("branch_id")
+  month        String        @db.Char(7)
+  status       PayrollStatus @default(DRAFT)
+  total        Int           @default(0)
+  note         String?       @db.VarChar(255)
+  createdById  Int           @map("created_by_id")
+  approvedById Int?          @map("approved_by_id")
+  calculatedAt DateTime      @map("calculated_at")
+  approvedAt   DateTime?     @map("approved_at")
+  paidAt       DateTime?     @map("paid_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  branch       Branch        @relation(fields: [branchId], references: [id])
+  createdBy    User          @relation("PayrollCreator", fields: [createdById], references: [id])
+  approvedBy   User?         @relation("PayrollApprover", fields: [approvedById], references: [id])
+  payslips     Payslip[]
+
+  @@unique([branchId, month])
+  @@map("payrolls")
+}
+
+model Payslip {
+  id              Int       @id @default(autoincrement())
+  payrollId       Int       @map("payroll_id")
+  userId          Int       @map("user_id")
+  payType         PayType?  @map("pay_type")
+  baseRate        Int       @map("base_rate")
+  workedShifts    Int       @map("worked_shifts")
+  workedMinutes   Int       @map("worked_minutes")
+  paidLeaveDays   Int       @map("paid_leave_days")
+  overtimeMinutes Int       @map("overtime_minutes")
+  basePay         Int       @map("base_pay")
+  overtimePay     Int       @map("overtime_pay")
+  allowancePay    Int       @map("allowance_pay")
+  kpiBonus        Int       @map("kpi_bonus")
+  additions       Int
+  deductions      Int
+  netPay          Int       @map("net_pay")
+  lines           Json
+  acknowledgedAt  DateTime? @map("acknowledged_at")
+  payroll         Payroll   @relation(fields: [payrollId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id])
+
+  @@unique([payrollId, userId])
+  @@index([userId])
+  @@map("payslips")
+}

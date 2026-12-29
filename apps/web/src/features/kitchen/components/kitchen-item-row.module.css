@@ -1,0 +1,12 @@
+.row {
+  padding: 12px 16px;
+  border-top: 1px solid var(--mantine-color-gray-2);
+
+  &[data-status='COOKING'] {
+    background: var(--mantine-color-leaf-0);
+  }
+
+  &[data-status='DONE'] {
+    color: var(--mantine-color-dimmed);
+  }
+}

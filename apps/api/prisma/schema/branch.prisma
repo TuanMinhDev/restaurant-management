@@ -1,0 +1,91 @@
+enum BranchStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Branch {
+  id                   Int                   @id @default(autoincrement())
+  code                 String                @unique @db.VarChar(20)
+  name                 String                @db.VarChar(120)
+  address              String                @db.VarChar(255)
+  phone                String                @db.VarChar(15)
+  openTime             String                @map("open_time") @db.Char(5)
+  closeTime            String                @map("close_time") @db.Char(5)
+  deliveryFee          Int                   @default(0) @map("delivery_fee")
+  deliveryArea         String?               @map("delivery_area") @db.VarChar(255)
+  minDeliverySubtotal  Int                   @default(0) @map("min_delivery_subtotal")
+  freeDeliverySubtotal Int?                  @map("free_delivery_subtotal")
+  bankName             String?               @map("bank_name") @db.VarChar(80)
+  bankAccountNumber    String?               @map("bank_account_number") @db.VarChar(40)
+  bankAccountName      String?               @map("bank_account_name") @db.VarChar(120)
+  isAcceptingOrders    Boolean               @default(true) @map("is_accepting_orders")
+  status               BranchStatus          @default(ACTIVE)
+  createdAt            DateTime              @default(now()) @map("created_at")
+  updatedAt            DateTime              @updatedAt @map("updated_at")
+  members              BranchMember[]
+  products             BranchProduct[]
+  orders               Order[]
+  priceHistory         PriceHistory[]
+  shiftTemplates       ShiftTemplate[]
+  schedules            Schedule[]
+  attendancePolicy     AttendancePolicy?
+  networks             BranchNetwork[]
+  timesheets           Timesheet[]
+  handovers            Handover[]
+  announcements        Announcement[]
+  checklistTemplates   ChecklistTemplate[]
+  warehouses           Warehouse[]
+  supplierInvoices     SupplierInvoice[]
+  kpiReviews           KpiReview[]
+  salaryProfiles       SalaryProfile[]
+  adjustments          PayrollAdjustment[]
+  payrolls             Payroll[]
+  cashSessions         CashSession[]
+  diningAreas          DiningArea[]
+  diningTables         DiningTable[]
+  diningSessions       DiningSession[]
+  reservations         Reservation[]
+  vouchers             Voucher[]
+  reviews              OrderReview[]
+  complaints           Complaint[]
+  tasks                Task[]
+  incidents            Incident[]
+  assets               Asset[]
+  expenses             Expense[]
+  queues               BranchQueue[]
+  soldOutOptions       BranchSoldOutOption[]
+
+  @@map("branches")
+}
+
+model BranchMember {
+  branchId  Int      @map("branch_id")
+  userId    Int      @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([branchId, userId])
+  @@index([userId])
+  @@map("branch_members")
+}
+
+model BranchQueue {
+  branchId    Int    @map("branch_id")
+  serviceDate String @map("service_date") @db.Char(10)
+  lastNumber  Int    @map("last_number")
+  branch      Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@id([branchId, serviceDate])
+  @@map("branch_queues")
+}
+
+model BranchSoldOutOption {
+  branchId   Int      @map("branch_id")
+  optionName String   @map("option_name") @db.VarChar(80)
+  createdAt  DateTime @default(now()) @map("created_at")
+  branch     Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@id([branchId, optionName])
+  @@map("branch_sold_out_options")
+}

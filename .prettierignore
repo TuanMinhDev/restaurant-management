@@ -1,0 +1,9 @@
+node_modules
+.next
+dist
+build
+apps/api/src/generated
+apps/web/next-env.d.ts
+*.css
+*.md
+package-lock.json

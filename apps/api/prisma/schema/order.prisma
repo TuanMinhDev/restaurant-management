@@ -1,0 +1,169 @@
+enum OrderType {
+  PICKUP
+  DELIVERY
+  COUNTER
+  DINE_IN
+}
+
+enum DeliveryPartner {
+  GRAB
+  XANH_SM
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  PREPARED
+  PACKING
+  READY
+  DELIVERING
+  COMPLETED
+  CANCELLED
+}
+
+enum KitchenStatus {
+  QUEUED
+  COOKING
+  DONE
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum PaymentKind {
+  CHARGE
+  REFUND
+}
+
+model Order {
+  id              Int                  @id @default(autoincrement())
+  code            String               @unique @db.VarChar(20)
+  clientRequestId String               @unique @map("client_request_id") @db.VarChar(64)
+  branchId        Int                  @map("branch_id")
+  customerId      Int?                 @map("customer_id")
+  createdById     Int                  @map("created_by_id")
+  diningSessionId Int?                 @map("dining_session_id")
+  queueNumber     Int?                 @map("queue_number")
+  isTakeaway      Boolean              @default(false) @map("is_takeaway")
+  type            OrderType
+  deliveryPartner DeliveryPartner?     @map("delivery_partner")
+  status          OrderStatus          @default(PENDING)
+  paymentMethod   PaymentMethod        @map("payment_method")
+  paymentStatus   PaymentStatus        @default(UNPAID) @map("payment_status")
+  customerName    String               @map("customer_name") @db.VarChar(120)
+  customerPhone   String?              @map("customer_phone") @db.VarChar(15)
+  deliveryAddress String?              @map("delivery_address") @db.VarChar(255)
+  note            String?              @db.VarChar(500)
+  subtotal        Int
+  deliveryFee     Int                  @default(0) @map("delivery_fee")
+  discountAmount  Int                  @default(0) @map("discount_amount")
+  pointsUsed      Int                  @default(0) @map("points_used")
+  total           Int
+  cancelReason    String?              @map("cancel_reason") @db.VarChar(255)
+  confirmedAt     DateTime?            @map("confirmed_at")
+  completedAt     DateTime?            @map("completed_at")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+  branch          Branch               @relation(fields: [branchId], references: [id])
+  customer        User?                @relation("CustomerOrders", fields: [customerId], references: [id])
+  createdBy       User                 @relation("CreatedOrders", fields: [createdById], references: [id])
+  items           OrderItem[]
+  statusLogs      OrderStatusLog[]
+  payments        Payment[]
+  notifications   Notification[]
+  diningSession   DiningSession?       @relation(fields: [diningSessionId], references: [id])
+  loyalty         LoyaltyTransaction[]
+  redemption      VoucherRedemption?
+  review          OrderReview?
+  complaints      Complaint[]
+
+  @@index([branchId, status, createdAt])
+  @@index([branchId, createdAt])
+  @@index([customerId, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             Int               @id @default(autoincrement())
+  orderId        Int               @map("order_id")
+  productId      Int               @map("product_id")
+  productName    String            @map("product_name") @db.VarChar(120)
+  unitPrice      Int               @map("unit_price")
+  quantity       Int
+  lineTotal      Int               @map("line_total")
+  note           String?           @db.VarChar(255)
+  kitchenStatus  KitchenStatus     @default(QUEUED) @map("kitchen_status")
+  preparedById   Int?              @map("prepared_by_id")
+  startedAt      DateTime?         @map("started_at")
+  finishedAt     DateTime?         @map("finished_at")
+  remakeCount    Int               @default(0) @map("remake_count")
+  remakeReason   String?           @map("remake_reason") @db.VarChar(255)
+  ingredientCost Int               @default(0) @map("ingredient_cost")
+  order          Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product           @relation(fields: [productId], references: [id])
+  preparedBy     User?             @relation(fields: [preparedById], references: [id])
+  options        OrderItemOption[]
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model OrderItemOption {
+  id          Int       @id @default(autoincrement())
+  orderItemId Int       @map("order_item_id")
+  groupName   String    @map("group_name") @db.VarChar(80)
+  optionName  String    @map("option_name") @db.VarChar(80)
+  extraPrice  Int       @map("extra_price")
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@index([orderItemId])
+  @@map("order_item_options")
+}
+
+model OrderStatusLog {
+  id          Int          @id @default(autoincrement())
+  orderId     Int          @map("order_id")
+  fromStatus  OrderStatus? @map("from_status")
+  toStatus    OrderStatus  @map("to_status")
+  note        String?      @db.VarChar(255)
+  changedById Int          @map("changed_by_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy   User         @relation(fields: [changedById], references: [id])
+
+  @@index([orderId, createdAt])
+  @@map("order_status_logs")
+}
+
+model Payment {
+  id             Int           @id @default(autoincrement())
+  orderId        Int           @map("order_id")
+  kind           PaymentKind
+  method         PaymentMethod
+  amount         Int
+  reference      String?       @db.VarChar(120)
+  reason         String?       @db.VarChar(255)
+  createdById    Int           @map("created_by_id")
+  cashSessionId  Int?          @map("cash_session_id")
+  reconciledById Int?          @map("reconciled_by_id")
+  reconciledAt   DateTime?     @map("reconciled_at")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  order          Order         @relation(fields: [orderId], references: [id])
+  createdBy      User          @relation("PaymentCreator", fields: [createdById], references: [id])
+  cashSession    CashSession?  @relation(fields: [cashSessionId], references: [id])
+  reconciledBy   User?         @relation("PaymentReconciler", fields: [reconciledById], references: [id])
+
+  @@index([orderId])
+  @@index([createdAt])
+  @@map("payments")
+}

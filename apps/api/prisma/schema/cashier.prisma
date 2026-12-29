@@ -1,0 +1,51 @@
+enum CashSessionStatus {
+  OPEN
+  CLOSED
+  REVIEWED
+}
+
+enum CashMovementKind {
+  CASH_IN
+  CASH_OUT
+}
+
+model CashSession {
+  id           Int               @id @default(autoincrement())
+  branchId     Int               @map("branch_id")
+  cashierId    Int               @map("cashier_id")
+  openKey      String?           @unique @map("open_key") @db.VarChar(40)
+  status       CashSessionStatus @default(OPEN)
+  openingFloat Int               @map("opening_float")
+  expectedCash Int?              @map("expected_cash")
+  countedCash  Int?              @map("counted_cash")
+  note         String?           @db.VarChar(255)
+  reviewedById Int?              @map("reviewed_by_id")
+  reviewNote   String?           @map("review_note") @db.VarChar(255)
+  openedAt     DateTime          @default(now()) @map("opened_at")
+  closedAt     DateTime?         @map("closed_at")
+  reviewedAt   DateTime?         @map("reviewed_at")
+  branch       Branch            @relation(fields: [branchId], references: [id])
+  cashier      User              @relation("CashSessionCashier", fields: [cashierId], references: [id])
+  reviewedBy   User?             @relation("CashSessionReviewer", fields: [reviewedById], references: [id])
+  movements    CashMovement[]
+  payments     Payment[]
+
+  @@index([branchId, openedAt])
+  @@map("cash_sessions")
+}
+
+model CashMovement {
+  id          Int              @id @default(autoincrement())
+  sessionId   Int              @map("session_id")
+  kind        CashMovementKind
+  amount      Int
+  reason      String           @db.VarChar(255)
+  createdById Int              @map("created_by_id")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  session     CashSession      @relation(fields: [sessionId], references: [id])
+  createdBy   User             @relation(fields: [createdById], references: [id])
+  expense     Expense?
+
+  @@index([sessionId])
+  @@map("cash_movements")
+}

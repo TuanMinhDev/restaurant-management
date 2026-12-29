@@ -1,0 +1,91 @@
+import { Badge, Button, Group, Select } from '@mantine/core';
+import { PRODUCT_LABEL_NAMES, type Product, formatCurrency } from '@restaurant/shared';
+import { IconPlus } from '@tabler/icons-react';
+import { useState } from 'react';
+import { type Column, DataTable } from '@/components/ui/data-table';
+import { SearchInput } from '@/components/ui/search-input';
+import { useListParams } from '@/hooks/use-list-params';
+import { useCategories, useProducts } from '../hooks/use-menu';
+import { PriceHistoryModal } from './price-history-modal';
+import { ProductFormModal } from './product-form-modal';
+
+interface ProductFilters {
+  search?: string;
+  categoryId?: number;
+}
+
+const INITIAL_FILTERS: ProductFilters = {};
+
+export function ProductPanel({ canManage }: { canManage: boolean }) {
+  const { params, filters, updateFilters, setPage } = useListParams(INITIAL_FILTERS);
+  const query = useProducts(params);
+  const { data: categories = [] } = useCategories();
+  const [editing, setEditing] = useState<Product | 'new' | null>(null);
+  const [historyOf, setHistoryOf] = useState<Product | null>(null);
+
+  const columns: Column<Product>[] = [
+    { header: 'Món', render: ({ name }) => name },
+    { header: 'Danh mục', render: ({ categoryName }) => categoryName },
+    { header: 'Giá chung', align: 'right', render: ({ basePrice }) => formatCurrency(basePrice) },
+    {
+      header: 'Nhãn',
+      render: ({ label }) =>
+        label && (
+          <Badge color="turmeric" c="turmeric.9">
+            {PRODUCT_LABEL_NAMES[label]}
+          </Badge>
+        ),
+    },
+    {
+      header: 'Trạng thái',
+      render: ({ status }) => (status === 'ACTIVE' ? <Badge>Đang bán</Badge> : <Badge color="gray">Đang ẩn</Badge>),
+    },
+    {
+      header: '',
+      align: 'right',
+      render: (product) => (
+        <Button
+          size="compact-sm"
+          variant="subtle"
+          onClick={(event) => {
+            event.stopPropagation();
+            setHistoryOf(product);
+          }}
+        >
+          Lịch sử giá
+        </Button>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <Group mb="md">
+        <SearchInput placeholder="Tìm món" onSearch={(search) => updateFilters({ search })} />
+        <Select
+          aria-label="Danh mục"
+          placeholder="Tất cả danh mục"
+          clearable
+          data={categories.map(({ id, name }) => ({ value: String(id), label: name }))}
+          value={filters.categoryId ? String(filters.categoryId) : null}
+          onChange={(value) => updateFilters({ categoryId: value ? Number(value) : undefined })}
+        />
+        {canManage && (
+          <Button ml="auto" leftSection={<IconPlus size={16} />} onClick={() => setEditing('new')}>
+            Thêm món
+          </Button>
+        )}
+      </Group>
+      <DataTable
+        query={query}
+        columns={columns}
+        getRowId={({ id }) => id}
+        emptyText="Không có món phù hợp"
+        onRowClick={canManage ? setEditing : undefined}
+        onPageChange={setPage}
+      />
+      {editing && <ProductFormModal product={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
+      {historyOf && <PriceHistoryModal product={historyOf} onClose={() => setHistoryOf(null)} />}
+    </>
+  );
+}

@@ -1,0 +1,10 @@
+.step {
+  flex: 1;
+  height: 6px;
+  background: var(--mantine-color-gray-3);
+  border-radius: 3px;
+
+  &[data-done] {
+    background: var(--mantine-color-leaf-7);
+  }
+}

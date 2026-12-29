@@ -1,0 +1,141 @@
+enum AttendanceRequestKind {
+  CHECK_IN
+  CHECK_OUT
+  CORRECTION
+}
+
+enum TimesheetStatus {
+  OPEN
+  LOCKED
+}
+
+enum HandoverStatus {
+  PENDING
+  ACCEPTED
+  DISPUTED
+}
+
+model AttendancePolicy {
+  branchId            Int      @id @map("branch_id")
+  earlyCheckInMinutes Int      @default(30) @map("early_check_in_minutes")
+  lateGraceMinutes    Int      @default(5) @map("late_grace_minutes")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  branch              Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@map("attendance_policies")
+}
+
+model BranchNetwork {
+  id        Int      @id @default(autoincrement())
+  branchId  Int      @map("branch_id")
+  address   String   @db.VarChar(50)
+  label     String   @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([branchId, address])
+  @@map("branch_networks")
+}
+
+model AttendanceRecord {
+  assignmentId  Int             @id @map("assignment_id")
+  checkInAt     DateTime?       @map("check_in_at")
+  checkOutAt    DateTime?       @map("check_out_at")
+  checkInIp     String?         @map("check_in_ip") @db.VarChar(45)
+  checkOutIp    String?         @map("check_out_ip") @db.VarChar(45)
+  isAdjusted    Boolean         @default(false) @map("is_adjusted")
+  workedMinutes Int             @default(0) @map("worked_minutes")
+  lateMinutes   Int             @default(0) @map("late_minutes")
+  earlyMinutes  Int             @default(0) @map("early_minutes")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+  assignment    ShiftAssignment @relation(fields: [assignmentId], references: [id])
+
+  @@map("attendance_records")
+}
+
+model AttendanceRequest {
+  id           Int                   @id @default(autoincrement())
+  assignmentId Int                   @map("assignment_id")
+  userId       Int                   @map("user_id")
+  kind         AttendanceRequestKind
+  checkInAt    DateTime?             @map("check_in_at")
+  checkOutAt   DateTime?             @map("check_out_at")
+  ipAddress    String?               @map("ip_address") @db.VarChar(45)
+  reason       String                @db.VarChar(255)
+  status       ReviewStatus          @default(PENDING)
+  reviewedById Int?                  @map("reviewed_by_id")
+  reviewNote   String?               @map("review_note") @db.VarChar(255)
+  createdAt    DateTime              @default(now()) @map("created_at")
+  updatedAt    DateTime              @updatedAt @map("updated_at")
+  assignment   ShiftAssignment       @relation(fields: [assignmentId], references: [id])
+  user         User                  @relation("AttendanceRequester", fields: [userId], references: [id])
+  reviewedBy   User?                 @relation("AttendanceReviewer", fields: [reviewedById], references: [id])
+
+  @@index([status])
+  @@index([assignmentId])
+  @@index([userId])
+  @@map("attendance_requests")
+}
+
+model Timesheet {
+  id         Int              @id @default(autoincrement())
+  branchId   Int              @map("branch_id")
+  month      String           @db.Char(7)
+  status     TimesheetStatus  @default(OPEN)
+  lockedAt   DateTime?        @map("locked_at")
+  lockedById Int?             @map("locked_by_id")
+  updatedAt  DateTime         @updatedAt @map("updated_at")
+  branch     Branch           @relation(fields: [branchId], references: [id])
+  lockedBy   User?            @relation(fields: [lockedById], references: [id])
+  entries    TimesheetEntry[]
+
+  @@unique([branchId, month])
+  @@map("timesheets")
+}
+
+model TimesheetEntry {
+  timesheetId     Int       @map("timesheet_id")
+  userId          Int       @map("user_id")
+  scheduledShifts Int       @map("scheduled_shifts")
+  workedShifts    Int       @map("worked_shifts")
+  workedMinutes   Int       @map("worked_minutes")
+  lateCount       Int       @map("late_count")
+  earlyCount      Int       @map("early_count")
+  missingCount    Int       @map("missing_count")
+  leaveDays       Int       @map("leave_days")
+  timesheet       Timesheet @relation(fields: [timesheetId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id])
+
+  @@id([timesheetId, userId])
+  @@index([userId])
+  @@map("timesheet_entries")
+}
+
+model Handover {
+  id             Int            @id @default(autoincrement())
+  branchId       Int            @map("branch_id")
+  fromUserId     Int            @map("from_user_id")
+  toUserId       Int            @map("to_user_id")
+  shiftName      String         @map("shift_name") @db.VarChar(80)
+  openingCash    Int            @map("opening_cash")
+  closingCash    Int            @map("closing_cash")
+  openOrderCodes Json           @map("open_order_codes")
+  inventoryNote  String?        @map("inventory_note") @db.VarChar(500)
+  equipmentNote  String?        @map("equipment_note") @db.VarChar(500)
+  issueNote      String?        @map("issue_note") @db.VarChar(500)
+  status         HandoverStatus @default(PENDING)
+  responseNote   String?        @map("response_note") @db.VarChar(255)
+  respondedAt    DateTime?      @map("responded_at")
+  reviewedById   Int?           @map("reviewed_by_id")
+  reviewNote     String?        @map("review_note") @db.VarChar(255)
+  reviewedAt     DateTime?      @map("reviewed_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  branch         Branch         @relation(fields: [branchId], references: [id])
+  fromUser       User           @relation("HandoverFrom", fields: [fromUserId], references: [id])
+  toUser         User           @relation("HandoverTo", fields: [toUserId], references: [id])
+  reviewedBy     User?          @relation("HandoverReviewer", fields: [reviewedById], references: [id])
+
+  @@index([branchId, createdAt])
+  @@map("handovers")
+}

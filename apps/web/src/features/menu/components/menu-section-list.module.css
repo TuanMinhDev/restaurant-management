@@ -1,0 +1,30 @@
+.toolbar {
+  position: sticky;
+  z-index: 10;
+  padding-block: 12px;
+  background: #f7f9f7;
+}
+
+.nav {
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navItem {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: 999px;
+
+  @mixin hover {
+    border-color: var(--mantine-color-leaf-5);
+  }
+}
+
+.section {
+  margin-bottom: 32px;
+}

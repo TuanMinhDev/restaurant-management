@@ -1,0 +1,54 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  color: #fff;
+  background: var(--mantine-color-leaf-9);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 24px 32px;
+}
+
+.board {
+  display: grid;
+  flex: 1;
+  gap: 16px;
+  padding: 0 16px 16px;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.column {
+  padding: 24px;
+  background: var(--mantine-color-leaf-8);
+  border-radius: var(--mantine-radius-md);
+
+  &[data-ready] {
+    color: var(--mantine-color-leaf-9);
+    background: var(--mantine-color-turmeric-3);
+  }
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-size: clamp(24px, 3vw, 40px);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+
+.number {
+  font-size: clamp(48px, 7vw, 104px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.1;
+}

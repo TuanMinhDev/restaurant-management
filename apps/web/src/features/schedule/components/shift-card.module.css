@@ -1,0 +1,17 @@
+.card {
+  display: block;
+  width: 100%;
+  padding: var(--mantine-spacing-xs);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-body);
+  text-align: left;
+}
+
+.card:hover {
+  border-color: var(--mantine-color-leaf-7);
+}
+
+.card[data-short] {
+  background: var(--mantine-color-turmeric-0);
+}

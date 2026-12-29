@@ -1,0 +1,185 @@
+enum UserStatus {
+  ACTIVE
+  LOCKED
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  fullName     String     @map("full_name") @db.VarChar(120)
+  phone        String     @unique @db.VarChar(15)
+  email        String?    @unique @db.VarChar(190)
+  passwordHash String     @map("password_hash") @db.VarChar(255)
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  roles         UserRole[]
+  branches      BranchMember[]
+  sessions      Session[]
+  addresses     CustomerAddress[]
+  notifications Notification[]
+  orders        Order[]           @relation("CustomerOrders")
+  createdOrders Order[]           @relation("CreatedOrders")
+  statusLogs    OrderStatusLog[]
+  kitchenItems  OrderItem[]
+  payments      Payment[]         @relation("PaymentCreator")
+  priceChanges  PriceHistory[]
+  auditLogs     AuditLog[]
+
+  employee           Employee?
+  positions          EmployeePosition[]
+  registrations      ShiftRegistration[]
+  unavailabilities   Unavailability[]
+  assignments        ShiftAssignment[]
+  swapsRequested     ShiftSwap[]         @relation("SwapRequester")
+  swapsReceived      ShiftSwap[]         @relation("SwapCoworker")
+  swapsReviewed      ShiftSwap[]         @relation("SwapReviewer")
+  leaveRequests      LeaveRequest[]      @relation("LeaveOwner")
+  leaveReviews       LeaveRequest[]      @relation("LeaveReviewer")
+  attendanceRequests AttendanceRequest[] @relation("AttendanceRequester")
+  attendanceReviews  AttendanceRequest[] @relation("AttendanceReviewer")
+  lockedTimesheets   Timesheet[]
+  timesheetEntries   TimesheetEntry[]
+  handoversGiven     Handover[]          @relation("HandoverFrom")
+  handoversReceived  Handover[]          @relation("HandoverTo")
+  handoversReviewed  Handover[]          @relation("HandoverReviewer")
+  announcements      Announcement[]      @relation("AnnouncementAuthor")
+  announcementReads  AnnouncementRead[]
+  checklistChecks    ChecklistCheck[]
+
+  warehousesKept     WarehouseKeeper[]
+  stockTransactions  StockTransaction[]
+  receiptsCreated    StockReceipt[]     @relation("ReceiptCreator")
+  receiptsReviewed   StockReceipt[]     @relation("ReceiptReviewer")
+  issuesCreated      StockIssue[]       @relation("IssueCreator")
+  issuesReviewed     StockIssue[]       @relation("IssueReviewer")
+  transfersRequested StockTransfer[]    @relation("TransferRequester")
+  transfersShipped   StockTransfer[]    @relation("TransferShipper")
+  transfersReceived  StockTransfer[]    @relation("TransferReceiver")
+  stocktakesAssigned Stocktake[]        @relation("StocktakeAssignee")
+  stocktakesCreated  Stocktake[]        @relation("StocktakeCreator")
+  stocktakesReviewed Stocktake[]        @relation("StocktakeReviewer")
+  recipes            Recipe[]
+  purchaseRequests   PurchaseRequest[]  @relation("PurchaseRequester")
+  purchaseReviews    PurchaseRequest[]  @relation("PurchaseReviewer")
+  purchaseOrders     PurchaseOrder[]
+  supplierPayments   SupplierPayment[]
+
+  kpiTemplates        KpiTemplate[]
+  kpiReviews          KpiReview[]         @relation("KpiReviewee")
+  kpiReviewed         KpiReview[]         @relation("KpiReviewer")
+  overtimeRequests    OvertimeRequest[]   @relation("OvertimeRequester")
+  overtimeReviews     OvertimeRequest[]   @relation("OvertimeReviewer")
+  salaryProfiles      SalaryProfile[]     @relation("SalaryOwner")
+  salaryChanges       SalaryProfile[]     @relation("SalaryCreator")
+  adjustments         PayrollAdjustment[] @relation("AdjustmentOwner")
+  adjustmentsCreated  PayrollAdjustment[] @relation("AdjustmentCreator")
+  adjustmentsReviewed PayrollAdjustment[] @relation("AdjustmentReviewer")
+  payrollsCreated     Payroll[]           @relation("PayrollCreator")
+  payrollsApproved    Payroll[]           @relation("PayrollApprover")
+  payslips            Payslip[]
+
+  cashSessions         CashSession[]        @relation("CashSessionCashier")
+  cashSessionsReviewed CashSession[]        @relation("CashSessionReviewer")
+  cashMovements        CashMovement[]
+  paymentsReconciled   Payment[]            @relation("PaymentReconciler")
+  diningVisits         DiningSession[]      @relation("DiningCustomer")
+  diningOpened         DiningSession[]      @relation("DiningOpener")
+  reservations         Reservation[]        @relation("ReservationCustomer")
+  reservationsCreated  Reservation[]        @relation("ReservationCreator")
+  customerProfile      CustomerProfile?
+  loyaltyTransactions  LoyaltyTransaction[] @relation("LoyaltyOwner")
+  loyaltyCreated       LoyaltyTransaction[] @relation("LoyaltyCreator")
+  personalVouchers     Voucher[]            @relation("PersonalVouchers")
+  vouchersCreated      Voucher[]            @relation("VoucherCreator")
+  voucherRedemptions   VoucherRedemption[]
+  reviews              OrderReview[]        @relation("ReviewAuthor")
+  reviewReplies        OrderReview[]        @relation("ReviewReplier")
+  complaints           Complaint[]          @relation("ComplaintCustomer")
+  complaintsAssigned   Complaint[]          @relation("ComplaintAssignee")
+  complaintsCreated    Complaint[]          @relation("ComplaintCreator")
+
+  tasks             Task[]           @relation("TaskAssignee")
+  tasksCreated      Task[]           @relation("TaskCreator")
+  incidentsReported Incident[]       @relation("IncidentReporter")
+  incidentsAssigned Incident[]       @relation("IncidentAssignee")
+  maintenances      MaintenanceLog[]
+  expensesCreated   Expense[]        @relation("ExpenseCreator")
+  expensesReviewed  Expense[]        @relation("ExpenseReviewer")
+
+  @@index([status])
+  @@map("users")
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  code        String           @unique @db.VarChar(40)
+  name        String           @db.VarChar(80)
+  description String?          @db.VarChar(255)
+  isSystem    Boolean          @default(false) @map("is_system")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id    Int              @id @default(autoincrement())
+  code  String           @unique @db.VarChar(60)
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int        @map("role_id")
+  permissionId Int        @map("permission_id")
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  userId Int  @map("user_id")
+  roleId Int  @map("role_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id])
+
+  @@id([userId, roleId])
+  @@map("user_roles")
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique @map("token_hash") @db.Char(64)
+  userId    Int      @map("user_id")
+  ipAddress String?  @map("ip_address") @db.VarChar(45)
+  userAgent String?  @map("user_agent") @db.VarChar(255)
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model CustomerAddress {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  label         String   @db.VarChar(60)
+  recipientName String   @map("recipient_name") @db.VarChar(120)
+  phone         String   @db.VarChar(15)
+  address       String   @db.VarChar(255)
+  isDefault     Boolean  @default(false) @map("is_default")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("customer_addresses")
+}

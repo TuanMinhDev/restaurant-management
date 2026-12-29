@@ -1,0 +1,14 @@
+.item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border-top: 1px solid var(--mantine-color-gray-2);
+
+  &[data-unread] {
+    background: var(--mantine-color-leaf-0);
+  }
+
+  @mixin hover {
+    background: var(--mantine-color-gray-0);
+  }
+}

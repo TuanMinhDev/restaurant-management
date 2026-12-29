@@ -1,0 +1,55 @@
+.plot {
+  position: relative;
+  height: 220px;
+  margin: 12px 0 28px 52px;
+}
+
+.gridline {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--mantine-color-gray-2);
+
+  span {
+    position: absolute;
+    top: -9px;
+    right: calc(100% + 8px);
+    color: var(--mantine-color-dimmed);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-inline: 1px;
+
+  @mixin hover {
+    background: var(--mantine-color-gray-1);
+  }
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  background: var(--mantine-color-leaf-7);
+  border-radius: 4px 4px 0 0;
+}
+
+.label {
+  position: absolute;
+  top: calc(100% + 8px);
+  color: var(--mantine-color-dimmed);
+  font-size: 11px;
+  white-space: nowrap;
+}

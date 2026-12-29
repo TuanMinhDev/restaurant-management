@@ -1,0 +1,104 @@
+@page labels {
+  size: 50mm 30mm;
+  margin: 0;
+}
+
+@page receipt {
+  size: 80mm auto;
+  margin: 0;
+}
+
+.label {
+  page: labels;
+  display: flex;
+  flex-direction: column;
+  width: 50mm;
+  height: 30mm;
+  padding: 2mm;
+  overflow: hidden;
+  font-size: 9pt;
+  line-height: 1.2;
+  color: #000;
+  background: #fff;
+  break-after: page;
+
+  @media screen {
+    margin: 12px;
+    border: 1px solid var(--mantine-color-gray-4);
+  }
+}
+
+.labelTop,
+.labelBottom,
+.receiptRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.labelTop {
+  font-size: 7pt;
+}
+
+.labelNumber {
+  font-size: 13pt;
+}
+
+.labelOptions {
+  overflow: hidden;
+  font-size: 7.5pt;
+}
+
+.labelBottom {
+  margin-top: auto;
+  font-size: 7pt;
+}
+
+.receipt {
+  page: receipt;
+  width: 80mm;
+  padding: 5mm;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #000;
+  background: #fff;
+
+  @media screen {
+    margin: 12px auto;
+    border: 1px solid var(--mantine-color-gray-4);
+  }
+}
+
+.receiptBrand {
+  margin: 0;
+  font-size: 16pt;
+  text-align: center;
+}
+
+.center {
+  margin-block: 4px;
+  text-align: center;
+}
+
+.receiptNumber {
+  margin-block: 6px;
+  font-size: 20pt;
+  font-weight: 800;
+  text-align: center;
+}
+
+.receiptItem {
+  padding-block: 4px;
+  border-top: 1px dashed #000;
+}
+
+.receiptTotal {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  margin-top: 6px;
+  font-size: 13pt;
+  font-weight: 800;
+  border-top: 1px solid #000;
+}

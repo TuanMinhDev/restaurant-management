@@ -1,0 +1,28 @@
+model Recipe {
+  id          Int          @id @default(autoincrement())
+  productId   Int          @map("product_id")
+  version     Int
+  isCurrent   Boolean      @default(true) @map("is_current")
+  note        String?      @db.VarChar(255)
+  createdById Int          @map("created_by_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  product     Product      @relation(fields: [productId], references: [id])
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  items       RecipeItem[]
+
+  @@unique([productId, version])
+  @@map("recipes")
+}
+
+model RecipeItem {
+  id           Int           @id @default(autoincrement())
+  recipeId     Int           @map("recipe_id")
+  itemId       Int           @map("item_id")
+  optionName   String?       @map("option_name") @db.VarChar(80)
+  quantity     Decimal       @db.Decimal(14, 3)
+  wastePercent Decimal       @default(0) @map("waste_percent") @db.Decimal(5, 2)
+  recipe       Recipe        @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  item         InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@map("recipe_items")
+}

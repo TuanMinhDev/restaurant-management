@@ -1,0 +1,43 @@
+.banner {
+  padding-block: 36px 28px;
+  color: #fff;
+  background: var(--mantine-color-leaf-9);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.title {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.details {
+  color: var(--mantine-color-leaf-1);
+}
+
+.showcase {
+  display: none;
+  gap: 12px;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+  }
+}
+
+.drink {
+  width: 104px;
+  height: 136px;
+  overflow: hidden;
+  border-radius: 52px;
+
+  &:nth-child(2) {
+    margin-top: 20px;
+  }
+}

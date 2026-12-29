@@ -1,0 +1,183 @@
+enum PurchaseRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ORDERED
+}
+
+enum PurchaseOrderStatus {
+  ORDERED
+  CONFIRMED
+  PARTIAL
+  RECEIVED
+  CANCELLED
+}
+
+model Supplier {
+  id              Int                    @id @default(autoincrement())
+  code            String                 @unique @db.VarChar(20)
+  name            String                 @db.VarChar(120)
+  contactName     String?                @map("contact_name") @db.VarChar(120)
+  phone           String?                @db.VarChar(15)
+  email           String?                @db.VarChar(190)
+  address         String?                @db.VarChar(255)
+  taxCode         String?                @map("tax_code") @db.VarChar(20)
+  paymentTermDays Int                    @default(0) @map("payment_term_days")
+  note            String?                @db.VarChar(500)
+  isActive        Boolean                @default(true) @map("is_active")
+  createdAt       DateTime               @default(now()) @map("created_at")
+  updatedAt       DateTime               @updatedAt @map("updated_at")
+  defaultItems    InventoryItem[]
+  items           SupplierItem[]
+  priceHistory    SupplierPriceHistory[]
+  orders          PurchaseOrder[]
+  receipts        StockReceipt[]
+  issues          StockIssue[]
+  invoices        SupplierInvoice[]
+
+  @@map("suppliers")
+}
+
+model SupplierItem {
+  supplierId Int           @map("supplier_id")
+  itemId     Int           @map("item_id")
+  unitName   String        @map("unit_name") @db.VarChar(20)
+  factor     Decimal       @db.Decimal(14, 3)
+  price      Int
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+  supplier   Supplier      @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  item       InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([supplierId, itemId])
+  @@map("supplier_items")
+}
+
+model SupplierPriceHistory {
+  id         Int           @id @default(autoincrement())
+  supplierId Int           @map("supplier_id")
+  itemId     Int           @map("item_id")
+  unitName   String        @map("unit_name") @db.VarChar(20)
+  factor     Decimal       @db.Decimal(14, 3)
+  price      Int
+  reference  String?       @db.VarChar(40)
+  createdAt  DateTime      @default(now()) @map("created_at")
+  supplier   Supplier      @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  item       InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, createdAt])
+  @@map("supplier_price_history")
+}
+
+model PurchaseRequest {
+  id           Int                   @id @default(autoincrement())
+  code         String                @unique @db.VarChar(20)
+  warehouseId  Int                   @map("warehouse_id")
+  status       PurchaseRequestStatus @default(PENDING)
+  neededOn     String?               @map("needed_on") @db.Char(10)
+  reason       String                @db.VarChar(255)
+  createdById  Int                   @map("created_by_id")
+  reviewedById Int?                  @map("reviewed_by_id")
+  reviewNote   String?               @map("review_note") @db.VarChar(255)
+  reviewedAt   DateTime?             @map("reviewed_at")
+  createdAt    DateTime              @default(now()) @map("created_at")
+  warehouse    Warehouse             @relation(fields: [warehouseId], references: [id])
+  createdBy    User                  @relation("PurchaseRequester", fields: [createdById], references: [id])
+  reviewedBy   User?                 @relation("PurchaseReviewer", fields: [reviewedById], references: [id])
+  items        PurchaseRequestItem[]
+  orders       PurchaseOrder[]
+
+  @@index([warehouseId, status])
+  @@map("purchase_requests")
+}
+
+model PurchaseRequestItem {
+  id        Int             @id @default(autoincrement())
+  requestId Int             @map("request_id")
+  itemId    Int             @map("item_id")
+  quantity  Decimal         @db.Decimal(14, 3)
+  request   PurchaseRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  item      InventoryItem   @relation(fields: [itemId], references: [id])
+
+  @@unique([requestId, itemId])
+  @@map("purchase_request_items")
+}
+
+model PurchaseOrder {
+  id           Int                 @id @default(autoincrement())
+  code         String              @unique @db.VarChar(20)
+  supplierId   Int                 @map("supplier_id")
+  warehouseId  Int                 @map("warehouse_id")
+  requestId    Int?                @map("request_id")
+  status       PurchaseOrderStatus @default(ORDERED)
+  expectedOn   String?             @map("expected_on") @db.Char(10)
+  total        Int
+  note         String?             @db.VarChar(255)
+  cancelReason String?             @map("cancel_reason") @db.VarChar(255)
+  createdById  Int                 @map("created_by_id")
+  receivedAt   DateTime?           @map("received_at")
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+  supplier     Supplier            @relation(fields: [supplierId], references: [id])
+  warehouse    Warehouse           @relation(fields: [warehouseId], references: [id])
+  request      PurchaseRequest?    @relation(fields: [requestId], references: [id])
+  createdBy    User                @relation(fields: [createdById], references: [id])
+  items        PurchaseOrderItem[]
+  receipts     StockReceipt[]
+
+  @@index([warehouseId, status])
+  @@index([supplierId])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id               Int           @id @default(autoincrement())
+  orderId          Int           @map("order_id")
+  itemId           Int           @map("item_id")
+  unitName         String        @map("unit_name") @db.VarChar(20)
+  factor           Decimal       @db.Decimal(14, 3)
+  quantity         Decimal       @db.Decimal(14, 3)
+  receivedQuantity Decimal       @default(0) @map("received_quantity") @db.Decimal(14, 3)
+  unitPrice        Int           @map("unit_price")
+  order            PurchaseOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  item             InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@unique([orderId, itemId])
+  @@map("purchase_order_items")
+}
+
+model SupplierInvoice {
+  id         Int               @id @default(autoincrement())
+  supplierId Int               @map("supplier_id")
+  receiptId  Int               @unique @map("receipt_id")
+  branchId   Int?              @map("branch_id")
+  invoiceNo  String?           @map("invoice_no") @db.VarChar(60)
+  amount     Int
+  paidAmount Int               @default(0) @map("paid_amount")
+  issuedOn   String            @map("issued_on") @db.Char(10)
+  dueOn      String            @map("due_on") @db.Char(10)
+  createdAt  DateTime          @default(now()) @map("created_at")
+  supplier   Supplier          @relation(fields: [supplierId], references: [id])
+  receipt    StockReceipt      @relation(fields: [receiptId], references: [id])
+  branch     Branch?           @relation(fields: [branchId], references: [id])
+  payments   SupplierPayment[]
+
+  @@index([supplierId])
+  @@index([dueOn])
+  @@map("supplier_invoices")
+}
+
+model SupplierPayment {
+  id          Int             @id @default(autoincrement())
+  invoiceId   Int             @map("invoice_id")
+  amount      Int
+  method      PaymentMethod
+  paidOn      String          @map("paid_on") @db.Char(10)
+  note        String?         @db.VarChar(255)
+  createdById Int             @map("created_by_id")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  invoice     SupplierInvoice @relation(fields: [invoiceId], references: [id])
+  createdBy   User            @relation(fields: [createdById], references: [id])
+
+  @@index([paidOn])
+  @@map("supplier_payments")
+}

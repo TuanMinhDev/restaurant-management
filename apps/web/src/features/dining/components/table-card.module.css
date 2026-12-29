@@ -1,0 +1,25 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 116px;
+  padding: 12px 14px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-body);
+  text-align: left;
+
+  &:hover {
+    border-color: var(--mantine-primary-color-filled);
+  }
+
+  &[data-state='occupied'] {
+    border-color: var(--mantine-color-leaf-3);
+    background: var(--mantine-color-leaf-0);
+  }
+
+  &[data-state='reserved'] {
+    border-color: var(--mantine-color-orange-3);
+    background: var(--mantine-color-orange-0);
+  }
+}

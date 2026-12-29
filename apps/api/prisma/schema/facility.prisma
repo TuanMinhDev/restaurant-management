@@ -1,0 +1,172 @@
+enum TaskPriority {
+  LOW
+  NORMAL
+  HIGH
+}
+
+enum TaskStatus {
+  TODO
+  DOING
+  DONE
+  CANCELLED
+}
+
+enum IncidentKind {
+  EQUIPMENT
+  FOOD_SAFETY
+  CUSTOMER
+  SECURITY
+  INJURY
+  OTHER
+}
+
+enum IncidentSeverity {
+  MINOR
+  MAJOR
+  CRITICAL
+}
+
+enum IncidentStatus {
+  OPEN
+  PROCESSING
+  RESOLVED
+}
+
+enum AssetStatus {
+  ACTIVE
+  BROKEN
+  REPAIRING
+  RETIRED
+}
+
+enum MaintenanceKind {
+  PERIODIC
+  REPAIR
+}
+
+enum ExpenseCategory {
+  RENT
+  UTILITIES
+  MARKETING
+  MAINTENANCE
+  SUPPLIES
+  TAX_FEE
+  DELIVERY
+  OTHER
+}
+
+model Task {
+  id             Int          @id @default(autoincrement())
+  branchId       Int          @map("branch_id")
+  title          String       @db.VarChar(160)
+  description    String?      @db.VarChar(1000)
+  priority       TaskPriority @default(NORMAL)
+  status         TaskStatus   @default(TODO)
+  assigneeId     Int?         @map("assignee_id")
+  dueAt          DateTime?    @map("due_at")
+  completionNote String?      @map("completion_note") @db.VarChar(500)
+  createdById    Int          @map("created_by_id")
+  completedAt    DateTime?    @map("completed_at")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  branch         Branch       @relation(fields: [branchId], references: [id])
+  assignee       User?        @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  createdBy      User         @relation("TaskCreator", fields: [createdById], references: [id])
+
+  @@index([branchId, status, dueAt])
+  @@index([assigneeId, status])
+  @@map("tasks")
+}
+
+model Incident {
+  id          Int              @id @default(autoincrement())
+  branchId    Int              @map("branch_id")
+  assetId     Int?             @map("asset_id")
+  kind        IncidentKind
+  severity    IncidentSeverity
+  title       String           @db.VarChar(160)
+  description String           @db.VarChar(1000)
+  occurredAt  DateTime         @map("occurred_at")
+  status      IncidentStatus   @default(OPEN)
+  reporterId  Int              @map("reporter_id")
+  assigneeId  Int?             @map("assignee_id")
+  resolution  String?          @db.VarChar(1000)
+  resolvedAt  DateTime?        @map("resolved_at")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  branch      Branch           @relation(fields: [branchId], references: [id])
+  asset       Asset?           @relation(fields: [assetId], references: [id])
+  reporter    User             @relation("IncidentReporter", fields: [reporterId], references: [id])
+  assignee    User?            @relation("IncidentAssignee", fields: [assigneeId], references: [id])
+
+  @@index([branchId, status])
+  @@map("incidents")
+}
+
+model Asset {
+  id                Int              @id @default(autoincrement())
+  branchId          Int              @map("branch_id")
+  code              String           @unique @db.VarChar(30)
+  name              String           @db.VarChar(120)
+  groupName         String           @map("group_name") @db.VarChar(80)
+  serialNumber      String?          @map("serial_number") @db.VarChar(80)
+  purchasedOn       String?          @map("purchased_on") @db.Char(10)
+  purchasePrice     Int              @default(0) @map("purchase_price")
+  warrantyUntil     String?          @map("warranty_until") @db.Char(10)
+  status            AssetStatus      @default(ACTIVE)
+  maintenanceDays   Int?             @map("maintenance_days")
+  nextMaintenanceOn String?          @map("next_maintenance_on") @db.Char(10)
+  note              String?          @db.VarChar(500)
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+  branch            Branch           @relation(fields: [branchId], references: [id])
+  maintenances      MaintenanceLog[]
+  incidents         Incident[]
+
+  @@index([branchId, status])
+  @@index([nextMaintenanceOn])
+  @@map("assets")
+}
+
+model MaintenanceLog {
+  id          Int             @id @default(autoincrement())
+  assetId     Int             @map("asset_id")
+  kind        MaintenanceKind
+  performedOn String          @map("performed_on") @db.Char(10)
+  vendor      String?         @db.VarChar(120)
+  cost        Int             @default(0)
+  note        String          @db.VarChar(500)
+  createdById Int             @map("created_by_id")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  asset       Asset           @relation(fields: [assetId], references: [id])
+  createdBy   User            @relation(fields: [createdById], references: [id])
+  expense     Expense?
+
+  @@index([assetId, performedOn])
+  @@map("maintenance_logs")
+}
+
+model Expense {
+  id             Int             @id @default(autoincrement())
+  branchId       Int             @map("branch_id")
+  category       ExpenseCategory
+  amount         Int
+  spentOn        String          @map("spent_on") @db.Char(10)
+  description    String          @db.VarChar(255)
+  vendor         String?         @db.VarChar(120)
+  method         PaymentMethod
+  status         ReviewStatus    @default(PENDING)
+  cashMovementId Int?            @unique @map("cash_movement_id")
+  maintenanceId  Int?            @unique @map("maintenance_id")
+  createdById    Int             @map("created_by_id")
+  reviewedById   Int?            @map("reviewed_by_id")
+  reviewNote     String?         @map("review_note") @db.VarChar(255)
+  createdAt      DateTime        @default(now()) @map("created_at")
+  branch         Branch          @relation(fields: [branchId], references: [id])
+  cashMovement   CashMovement?   @relation(fields: [cashMovementId], references: [id])
+  maintenance    MaintenanceLog? @relation(fields: [maintenanceId], references: [id])
+  createdBy      User            @relation("ExpenseCreator", fields: [createdById], references: [id])
+  reviewedBy     User?           @relation("ExpenseReviewer", fields: [reviewedById], references: [id])
+
+  @@index([branchId, spentOn])
+  @@index([branchId, status])
+  @@map("expenses")
+}
