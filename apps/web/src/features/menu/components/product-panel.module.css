@@ -1,0 +1,6 @@
+.thumbnail {
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--app-photo-background);
+  border-radius: 10px;
+}

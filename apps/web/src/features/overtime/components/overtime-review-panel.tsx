@@ -1,4 +1,3 @@
-import { Group } from '@mantine/core';
 import { type OvertimeRequest, PERMISSIONS, type ReviewInput } from '@restaurant/shared';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { PendingFilter } from '@/components/ui/pending-filter';
@@ -8,6 +7,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useWorkforceMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { overtimeApi } from '../api/overtime.api';
 import { useOvertime } from '../hooks/use-overtime';
 import { overtimeColumns } from './overtime-columns';
@@ -36,10 +36,10 @@ export function OvertimeReviewPanel() {
   ];
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <PendingFilter isPending={filters.isPending} onChange={(isPending) => updateFilters({ isPending })} />
         <WorkBranchSelect allowAll />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

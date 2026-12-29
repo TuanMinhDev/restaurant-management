@@ -63,7 +63,7 @@ export function ExpenseFormModal({ branch, onClose }: { branch: Reference; onClo
           {...form.getInputProps('category')}
         />
         <MoneyInput label="Số tiền" {...form.getInputProps('amount')} />
-        <DateInput label="Ngày chi" max={getStoreDate()} {...form.getInputProps('spentOn')} />
+        <DateInput label="Ngày chi" maxDate={getStoreDate()} {...form.getInputProps('spentOn')} />
         <TextInput label="Trả cho" {...form.getInputProps('vendor')} />
       </SimpleGrid>
       <Textarea label="Nội dung" autosize minRows={2} {...form.getInputProps('description')} />

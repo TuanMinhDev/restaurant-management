@@ -1,4 +1,4 @@
-import { Group, Text } from '@mantine/core';
+import { Text } from '@mantine/core';
 import {
   STOCK_MOVEMENT_LABELS,
   type StockTransaction,
@@ -14,6 +14,7 @@ import { FilterSelect } from '@/components/ui/filter-select';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useStockTransactions } from '../hooks/use-inventory';
 import { ItemSelect } from './item-select';
 
@@ -55,7 +56,7 @@ export function TransactionPanel({ warehouseId }: { warehouseId: number }) {
   const query = useStockTransactions({ ...params, warehouseId });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <ItemSelect
           aria-label="Mặt hàng"
           placeholder="Mọi mặt hàng"
@@ -70,7 +71,7 @@ export function TransactionPanel({ warehouseId }: { warehouseId: number }) {
           onChange={(movement) => updateFilters({ movement })}
         />
         <DateRangeInput from={filters.from} to={filters.to} onChange={updateFilters} />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

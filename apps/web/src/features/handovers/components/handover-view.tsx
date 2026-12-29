@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Group } from '@mantine/core';
+import { Button } from '@mantine/core';
 import { type Handover, formatCurrency } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { HandoverStatusBadge } from '@/features/workforce/components/status-badges';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useHandovers } from '../hooks/use-handovers';
 import { HandoverDetailModal } from './handover-detail-modal';
 import { HandoverFormModal } from './handover-form-modal';
@@ -50,9 +51,9 @@ export function HandoverView() {
           )
         }
       />
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

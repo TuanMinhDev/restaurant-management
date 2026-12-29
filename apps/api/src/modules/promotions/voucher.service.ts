@@ -16,6 +16,7 @@ import { toPageArgs, toPaginated } from '../../lib/pagination';
 import { personSelect, toPerson } from '../../lib/person';
 import { isUniqueViolation } from '../../lib/prisma-error';
 import { recordAudit } from '../audit/audit.service';
+import { ensureBirthdayGift } from './gift.service';
 import { getYearlySpend } from './loyalty.service';
 
 type VoucherInput = z.output<typeof voucherSchema>;
@@ -67,6 +68,7 @@ export async function listVouchers(query: z.output<typeof voucherQuerySchema>) {
 }
 
 export async function listMyVouchers(auth: AuthContext): Promise<Voucher[]> {
+  await ensureBirthdayGift(auth.userId);
   const today = getStoreDate();
   const [vouchers, spend, orderCount] = await Promise.all([
     prisma.voucher.findMany({

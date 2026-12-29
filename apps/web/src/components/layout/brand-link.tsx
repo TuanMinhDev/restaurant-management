@@ -9,14 +9,14 @@ interface BrandLinkProps {
   isCompact?: boolean;
 }
 
-export function BrandLink({ href, c = 'pea.8', isCompact }: BrandLinkProps) {
+export function BrandLink({ href, c = 'brand.8', isCompact }: BrandLinkProps) {
   return (
     <Anchor component={Link} href={href} c={c} underline="never" aria-label={BRAND.name}>
       <Group
         component="span"
         gap={10}
         wrap="nowrap"
-        ff="heading"
+        ff="var(--font-paytone)"
         fw={800}
         fz={24}
         lh={1}

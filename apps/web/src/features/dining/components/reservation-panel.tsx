@@ -17,6 +17,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { useServiceMutation } from '@/features/service/hooks/use-service-mutation';
 import { useNow } from '@/hooks/use-now';
 import { formatTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { diningApi } from '../api/dining.api';
 import { useReservations } from '../hooks/use-dining';
 import { ReservationFormModal } from './reservation-form-modal';
@@ -103,16 +104,12 @@ export function ReservationPanel({ branchId }: { branchId: number }) {
 
   return (
     <>
-      <Group mb="md">
-        <DateInput
-          aria-label="Ngày"
-          value={date}
-          onChange={({ currentTarget }) => currentTarget.value && setDate(currentTarget.value)}
-        />
+      <FilterBar>
+        <DateInput aria-label="Ngày" value={date} onChange={(value) => value && setDate(value)} />
         <AddButton ml="auto" onClick={() => setIsCreating(true)}>
           Thêm lượt đặt
         </AddButton>
-      </Group>
+      </FilterBar>
       <Paper>
         <QueryState query={query}>
           {(reservations) => (

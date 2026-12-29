@@ -88,6 +88,7 @@ model User {
   reservations         Reservation[]        @relation("ReservationCustomer")
   reservationsCreated  Reservation[]        @relation("ReservationCreator")
   customerProfile      CustomerProfile?
+  stampEntries         StampEntry[]
   loyaltyTransactions  LoyaltyTransaction[] @relation("LoyaltyOwner")
   loyaltyCreated       LoyaltyTransaction[] @relation("LoyaltyCreator")
   personalVouchers     Voucher[]            @relation("PersonalVouchers")

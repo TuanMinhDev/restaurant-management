@@ -48,6 +48,7 @@ export interface LoyaltyEntry {
 
 export interface LoyaltySummary {
   points: number;
+  stamps: number;
   tier: LoyaltyTier;
   yearlySpend: number;
   nextTier: LoyaltyTier | null;

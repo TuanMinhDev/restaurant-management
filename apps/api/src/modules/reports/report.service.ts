@@ -34,8 +34,9 @@ export async function getOverview(
     prisma.$queryRaw<({ day: string } & NumericRow<'revenue'>)[]>`
       SELECT ${storeDay(Prisma.sql`o.completed_at`)} AS day, SUM(o.total) AS revenue
       FROM orders o WHERE ${isSold} GROUP BY day`,
-    prisma.$queryRaw<({ name: string } & NumericRow<'quantity' | 'revenue'>)[]>`
-      SELECT MAX(i.product_name) AS name, SUM(i.quantity) AS quantity, SUM(i.line_total) AS revenue
+    prisma.$queryRaw<({ name: string; imageUrl: string | null } & NumericRow<'quantity' | 'revenue'>)[]>`
+      SELECT MAX(i.product_name) AS name,
+        (SELECT p.image_url FROM products p WHERE p.id = i.product_id) AS imageUrl, SUM(i.quantity) AS quantity, SUM(i.line_total) AS revenue
       FROM order_items i JOIN orders o ON o.id = i.order_id
       WHERE ${isSold} GROUP BY i.product_id ORDER BY quantity DESC LIMIT ${TOP_PRODUCT_LIMIT}`,
     prisma.$queryRaw<({ name: string } & NumericRow<'orders' | 'revenue'>)[]>`
@@ -55,6 +56,7 @@ export async function getOverview(
     dailyRevenue: fillDays(from, to, new Map(daily.map((row) => [row.day, Number(row.revenue)]))),
     topProducts: products.map((row) => ({
       productName: row.name,
+      imageUrl: row.imageUrl,
       quantity: Number(row.quantity),
       revenue: Number(row.revenue),
     })),

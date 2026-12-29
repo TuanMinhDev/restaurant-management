@@ -1,4 +1,3 @@
-import { Group } from '@mantine/core';
 import {
   COMPLAINT_KIND_LABELS,
   COMPLAINT_STATUS_LABELS,
@@ -13,6 +12,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useComplaints } from '../hooks/use-feedback';
 import { ComplaintDetailModal } from './complaint-detail-modal';
 import { ComplaintFormModal } from './complaint-form-modal';
@@ -42,7 +42,7 @@ export function ComplaintPanel({ branchId }: { branchId?: number }) {
   const [selected, setSelected] = useState<Complaint | null>(null);
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <FilterSelect
           label="Mọi trạng thái"
           labels={COMPLAINT_STATUS_LABELS}
@@ -52,7 +52,7 @@ export function ComplaintPanel({ branchId }: { branchId?: number }) {
         <AddButton ml="auto" onClick={() => setIsCreating(true)}>
           Ghi khiếu nại
         </AddButton>
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

@@ -15,6 +15,7 @@ import { usePermissions } from '@/features/auth/hooks/use-auth';
 import { ReceiptFormModal } from '@/features/inventory/components/receipt-form-modal';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime, formatDay } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { usePurchaseOrders } from '../hooks/use-purchasing';
 import { OrderDetailModal } from './order-detail-modal';
 import { OrderFormModal } from './order-form-modal';
@@ -54,7 +55,7 @@ export function OrderPanel({ warehouseId }: { warehouseId: number }) {
   const [isCreating, setIsCreating] = useState(false);
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <FilterSelect
           label="Mọi trạng thái"
           labels={PURCHASE_ORDER_STATUS_LABELS}
@@ -73,7 +74,7 @@ export function OrderPanel({ warehouseId }: { warehouseId: number }) {
             Tạo đơn đặt
           </AddButton>
         )}
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

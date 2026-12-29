@@ -1,3 +1,4 @@
+import { revokeOrderStamps } from '../promotions/gift.service';
 import { type confirmPaymentSchema, isOrderClosed } from '@restaurant/shared';
 import type { z } from 'zod';
 import { prisma } from '../../config/database';
@@ -80,6 +81,7 @@ export async function refundPayment(auth: AuthContext, orderId: number, reason: 
       after: { amount: current.total, reason },
     });
     await revokeOrderPoints(tx, current);
+    await revokeOrderStamps(tx, current);
     return tx.order.update({ where: { id: orderId }, data: { paymentStatus: 'REFUNDED' } });
   });
   await publishOrder(order);

@@ -10,6 +10,7 @@ import {
 import { type DbClient, prisma } from '../../config/database';
 import type { LoyaltyTransaction, Order } from '../../generated/prisma/client';
 import { conflict, invalidField } from '../../lib/app-error';
+import { ensureBirthdayGift } from './gift.service';
 
 const DAY_MS = 86_400_000;
 const HISTORY_LIMIT = 30;
@@ -96,6 +97,7 @@ export const findLoyaltyHistory = async (userId: number) =>
   );
 
 export async function getLoyaltySummary(userId: number): Promise<LoyaltySummary> {
+  await ensureBirthdayGift(userId);
   const [profile, yearlySpend, history] = await Promise.all([
     prisma.customerProfile.findUnique({ where: { userId } }),
     getYearlySpend(prisma, userId),
@@ -105,6 +107,7 @@ export async function getLoyaltySummary(userId: number): Promise<LoyaltySummary>
   const nextTier = LOYALTY_TIERS[LOYALTY_TIERS.indexOf(tier) + 1] ?? null;
   return {
     points: profile?.points ?? 0,
+    stamps: profile?.stamps ?? 0,
     tier,
     yearlySpend,
     nextTier,

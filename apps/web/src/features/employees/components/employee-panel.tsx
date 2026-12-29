@@ -1,4 +1,4 @@
-import { Badge, Group, Select } from '@mantine/core';
+import { Badge, Select } from '@mantine/core';
 import { EMPLOYMENT_STATUS_LABELS, EMPLOYMENT_TYPE_LABELS, type EmployeeSummary } from '@restaurant/shared';
 import { useState } from 'react';
 import { type Column, DataTable } from '@/components/ui/data-table';
@@ -9,6 +9,7 @@ import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDay } from '@/lib/format-date';
 import { toOptions } from '@/lib/to-options';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useEmployees, usePositions } from '../hooks/use-employees';
 import { EmployeeFormModal } from './employee-form-modal';
 
@@ -46,7 +47,7 @@ export function EmployeePanel({ canManage }: { canManage: boolean }) {
   const [editing, setEditing] = useState<EmployeeSummary | null>(null);
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <SearchInput placeholder="Tên hoặc số điện thoại" onSearch={(search) => updateFilters({ search })} />
         <Select
@@ -57,7 +58,7 @@ export function EmployeePanel({ canManage }: { canManage: boolean }) {
           value={filters.positionId ? String(filters.positionId) : null}
           onChange={(value) => updateFilters({ positionId: value ? Number(value) : undefined })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

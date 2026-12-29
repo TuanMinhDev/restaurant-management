@@ -5,6 +5,7 @@ import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { FormModal } from '@/components/ui/form-modal';
 import { MoneyInput } from '@/components/ui/money-input';
 import { useFormMutation } from '@/hooks/use-form-mutation';
+import { TimeInput } from '@/components/ui/time-input';
 import { branchApi } from '../api/branch.api';
 import { branchKeys } from '../api/branch.keys';
 
@@ -93,10 +94,10 @@ export function BranchFormModal({ branch, onClose }: BranchFormModalProps) {
           />
         </Grid.Col>
         <Grid.Col span={HALF}>
-          <TextInput label="Giờ mở cửa" type="time" {...form.getInputProps('openTime')} />
+          <TimeInput label="Giờ mở cửa" {...form.getInputProps('openTime')} />
         </Grid.Col>
         <Grid.Col span={HALF}>
-          <TextInput label="Giờ đóng cửa" type="time" {...form.getInputProps('closeTime')} />
+          <TimeInput label="Giờ đóng cửa" {...form.getInputProps('closeTime')} />
         </Grid.Col>
         <Grid.Col span={HALF}>
           <MoneyInput label="Phí giao hàng" {...form.getInputProps('deliveryFee')} />

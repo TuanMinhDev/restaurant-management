@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Container, Grid, Paper, Stack } from '@mantine/core';
+import { Button, Container, Grid, Paper, Stack, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { type CurrentUser, type PublicBranch, checkoutFormSchema, getDeliveryFee } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
@@ -87,6 +87,9 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
         <Grid.Col span={{ base: 12, md: 5 }}>
           <Paper p="md">
             <Stack gap="sm">
+              <Title order={2} fz={18}>
+                Đơn của bạn
+              </Title>
               <CartLineList lines={cart.lines} onQuantityChange={cart.setQuantity} />
               <VoucherField benefits={benefits} />
               <MyVoucherPicker benefits={benefits} />

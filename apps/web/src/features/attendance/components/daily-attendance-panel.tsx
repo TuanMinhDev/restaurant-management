@@ -1,9 +1,10 @@
-import { Group, TextInput } from '@mantine/core';
 import { type AttendanceEntry, getStoreDate } from '@restaurant/shared';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { AttendanceBadges, WorkedTime, formatClock } from '@/features/workforce/components/attendance-badges';
 import { useListParams } from '@/hooks/use-list-params';
+import { DateInput } from '@/components/ui/date-input';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useAttendance } from '../hooks/use-attendance';
 import { AttendanceSummaryCards } from './attendance-summary-cards';
 
@@ -32,14 +33,13 @@ export function DailyAttendancePanel({ branchId }: { branchId: number }) {
   const query = useAttendance({ ...params, branchId });
   return (
     <>
-      <Group mb="md">
-        <TextInput
-          type="date"
+      <FilterBar>
+        <DateInput
           aria-label="Ngày"
           value={filters.date}
-          onChange={(event) => event.currentTarget.value && updateFilters({ date: event.currentTarget.value })}
+          onChange={(value) => value && updateFilters({ date: value })}
         />
-      </Group>
+      </FilterBar>
       <AttendanceSummaryCards branchId={branchId} date={filters.date} />
       <DataTable
         query={query}

@@ -3,6 +3,7 @@ import type { UseFormReturnType } from '@mantine/form';
 import { IconPlus, IconTrash } from '@tabler/icons-react';
 import { usePositions } from '@/features/employees/hooks/use-employees';
 import { toOptions } from '@/lib/to-options';
+import { TimeInput } from '@/components/ui/time-input';
 import type { RequirementValue, ShiftFormValues } from '../lib';
 
 export function ShiftFields<T extends ShiftFormValues>({ form }: { form: UseFormReturnType<T> }) {
@@ -18,8 +19,8 @@ export function ShiftFields<T extends ShiftFormValues>({ form }: { form: UseForm
     <>
       <TextInput label="Tên ca" placeholder="Ca sáng" {...form.getInputProps('name')} />
       <SimpleGrid cols={3}>
-        <TextInput type="time" label="Bắt đầu" {...form.getInputProps('startTime')} />
-        <TextInput type="time" label="Kết thúc" {...form.getInputProps('endTime')} />
+        <TimeInput label="Bắt đầu" {...form.getInputProps('startTime')} />
+        <TimeInput label="Kết thúc" {...form.getInputProps('endTime')} />
         <NumberInput
           label="Nghỉ giữa ca"
           suffix=" phút"

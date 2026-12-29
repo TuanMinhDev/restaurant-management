@@ -10,6 +10,7 @@ export interface CartItem {
 }
 
 export interface CartLine extends CartItem {
+  imageUrl: string | null;
   optionNames: string[];
   lineTotal: number;
   problem: string | null;
@@ -58,6 +59,7 @@ export function resolveCart(items: CartItem[], menu: MenuCategory[]) {
     return {
       ...item,
       productName: product?.name ?? item.productName,
+      imageUrl: product?.imageUrl ?? null,
       optionNames: options.map(({ name }) => name),
       lineTotal: calculateLineTotal(
         product?.price ?? 0,
@@ -74,6 +76,12 @@ export function resolveCart(items: CartItem[], menu: MenuCategory[]) {
     hasProblem: lines.some(({ problem }) => problem !== null),
   };
 }
+
+export const countByProduct = (items: Pick<CartItem, 'productId' | 'quantity'>[]) =>
+  items.reduce<Record<number, number>>((counts, { productId, quantity }) => {
+    counts[productId] = (counts[productId] ?? 0) + quantity;
+    return counts;
+  }, {});
 
 export type ResolvedCart = ReturnType<typeof resolveCart>;
 

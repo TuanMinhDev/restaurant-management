@@ -1,10 +1,9 @@
-import { PERMISSIONS } from '@restaurant/shared';
+import { PERMISSIONS, calculateNeeds } from '@restaurant/shared';
 import { type DbClient, prisma } from '../../config/database';
 import type { Order, OrderItem } from '../../generated/prisma/client';
 import { type AppliedChange, applyStockChanges } from '../inventory/stock.engine';
 import { findWarehouseUserIds } from '../inventory/warehouse.policy';
 import { createNotifications } from '../notifications/notification.service';
-import { calculateNeeds } from './recipe.calculator';
 
 const distinct = (values: (string | null)[]) => [...new Set(values.filter((value) => value !== null))];
 

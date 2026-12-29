@@ -4,6 +4,7 @@ import {
   FORECAST_WEEKS,
   type IngredientForecast,
   addDays,
+  calculateNeeds,
   getStoreDate,
   roundQuantity,
 } from '@restaurant/shared';
@@ -11,7 +12,7 @@ import { prisma } from '../../config/database';
 import { Prisma } from '../../generated/prisma/client';
 import { type AuthContext, assertBranchAccess } from '../../lib/auth-context';
 import { optionGroupInclude } from '../menu/menu.mapper';
-import { calculateNeeds, getDefaultOptionNames } from '../recipes/recipe.calculator';
+import { getDefaultOptionNames } from '../recipes/recipe.calculator';
 import { type NumericRow, createScope, soldCondition, storeDay } from '../reports/report.scope';
 import { type DailyQuantities, forecastQuantity, measureAccuracy } from './forecast.calculator';
 

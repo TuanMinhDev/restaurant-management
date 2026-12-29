@@ -1,4 +1,4 @@
-import { Grid, Group, SimpleGrid } from '@mantine/core';
+import { Grid, SimpleGrid } from '@mantine/core';
 import {
   DELIVERY_PARTNER_LABELS,
   ORDER_TYPE_LABELS,
@@ -7,6 +7,15 @@ import {
   type SalesReport,
   formatCurrency,
 } from '@restaurant/shared';
+import {
+  IconCash,
+  IconChartBar,
+  IconCircleX,
+  IconDiscount2,
+  IconMotorbike,
+  IconReceipt,
+  IconReceiptRefund,
+} from '@tabler/icons-react';
 import { BarChart } from '@/components/ui/bar-chart';
 import type { Column } from '@/components/ui/data-table';
 import { DateRangeInput } from '@/components/ui/date-range-input';
@@ -19,6 +28,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { type ExcelColumn, downloadExcel } from '@/lib/download-excel';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useReportRange } from '../hooks/use-report-range';
 import { useSalesReport } from '../hooks/use-reports';
 import { describeChange, formatRate, salesColumns } from '../lib';
@@ -66,28 +76,48 @@ function SalesContent({ report }: { report: SalesReport }) {
       <Grid.Col span={12}>
         <SimpleGrid cols={{ base: 2, lg: 4 }}>
           <StatCard
+            icon={<IconCash size={20} />}
+            color="brand"
             label="Doanh thu"
             value={formatCurrency(summary.revenue)}
             description={describeChange(summary.revenue, previous.revenue)}
           />
           <StatCard
+            icon={<IconReceipt size={20} />}
+            color="blue"
             label="Đơn hoàn thành"
             value={String(summary.orders)}
             description={describeChange(summary.orders, previous.orders)}
           />
-          <StatCard label="Trung bình mỗi đơn" value={formatCurrency(summary.averageOrderValue)} />
           <StatCard
+            icon={<IconChartBar size={20} />}
+            color="turmeric"
+            label="Trung bình mỗi đơn"
+            value={formatCurrency(summary.averageOrderValue)}
+          />
+          <StatCard
+            icon={<IconDiscount2 size={20} />}
+            color="grape"
             label="Giảm giá"
             value={formatCurrency(summary.discounts)}
             description={`Trên ${formatCurrency(summary.subtotal)} tiền món`}
           />
-          <StatCard label="Phí giao hàng" value={formatCurrency(summary.deliveryFees)} />
           <StatCard
+            icon={<IconMotorbike size={20} />}
+            color="cyan"
+            label="Phí giao hàng"
+            value={formatCurrency(summary.deliveryFees)}
+          />
+          <StatCard
+            icon={<IconCircleX size={20} />}
+            color="guava"
             label="Đơn hủy"
             value={String(summary.cancelledOrders)}
             description={`${formatRate(summary.cancelRate)} số đơn đã tạo`}
           />
           <StatCard
+            icon={<IconReceiptRefund size={20} />}
+            color="orange"
             label="Hoàn tiền"
             value={formatCurrency(summary.refundedAmount)}
             description={`${summary.refunds} lần`}
@@ -187,7 +217,7 @@ export function SalesReportPanel() {
   const query = useSalesReport({ ...range, branchId: selectedId ?? undefined });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <DateRangeInput {...range} onChange={setRange} />
         {query.data && (
@@ -203,7 +233,7 @@ export function SalesReportPanel() {
             }
           />
         )}
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(report) => <SalesContent report={report} />}</QueryState>
     </>
   );

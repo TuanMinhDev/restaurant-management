@@ -34,14 +34,37 @@ enum ComplaintStatus {
   REJECTED
 }
 
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
 model CustomerProfile {
-  userId    Int      @id @map("user_id")
-  points    Int      @default(0)
-  note      String?  @db.VarChar(500)
-  updatedAt DateTime @updatedAt @map("updated_at")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId           Int      @id @map("user_id")
+  points           Int      @default(0)
+  stamps           Int      @default(0)
+  gender           Gender?
+  birthday         String?  @db.Char(10)
+  birthdayGiftYear Int?     @map("birthday_gift_year")
+  note             String?  @db.VarChar(500)
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("customer_profiles")
+}
+
+model StampEntry {
+  orderId   Int       @id @map("order_id")
+  userId    Int       @map("user_id")
+  stamps    Int
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("stamp_entries")
 }
 
 model LoyaltyTransaction {

@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Group } from '@mantine/core';
+import { Badge } from '@mantine/core';
 import { type ManagedVoucher, formatCurrency, getStoreDate } from '@restaurant/shared';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -10,6 +10,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDay } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useVouchers } from '../hooks/use-promotions';
 import { getVoucherSummary } from '../lib';
 import { VoucherFormModal } from './voucher-form-modal';
@@ -61,9 +62,9 @@ export function VoucherListView() {
         title="Khuyến mãi"
         actions={<AddButton onClick={() => setEditing('new')}>Thêm mã giảm giá</AddButton>}
       />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Mã, tên chương trình" w={260} onSearch={(search) => updateFilters({ search })} />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

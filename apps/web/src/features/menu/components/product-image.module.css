@@ -1,0 +1,13 @@
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--mantine-color-brand-3);
+}

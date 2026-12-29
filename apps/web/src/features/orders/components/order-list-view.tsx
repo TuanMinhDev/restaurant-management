@@ -24,7 +24,7 @@ const columns: Column<OrderSummary>[] = [
     header: 'Đơn',
     render: ({ code, createdAt }) => (
       <Stack gap={0}>
-        <Text size="sm" fw={600}>
+        <Text size="sm" fw={600} style={{ whiteSpace: 'nowrap' }}>
           {code}
         </Text>
         <Text size="xs" c="dimmed">
@@ -37,7 +37,9 @@ const columns: Column<OrderSummary>[] = [
     header: 'Khách',
     render: ({ customerName, customerPhone }) => (
       <Stack gap={0}>
-        <Text size="sm">{customerName}</Text>
+        <Text size="sm" miw={110}>
+          {customerName}
+        </Text>
         <Text size="xs" c="dimmed">
           {customerPhone}
         </Text>

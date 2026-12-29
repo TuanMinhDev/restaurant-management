@@ -21,7 +21,7 @@ type BranchMenuRecord = Prisma.ProductGetPayload<{ include: { category: true; br
 
 const NOTHING_SOLD_OUT = new Set<string>();
 
-const toOptionGroup = (group: OptionGroupRecord, soldOut: Set<string>): OptionGroup => ({
+export const toOptionGroup = (group: OptionGroupRecord, soldOut = NOTHING_SOLD_OUT): OptionGroup => ({
   id: group.id,
   name: group.name,
   minSelect: group.minSelect,

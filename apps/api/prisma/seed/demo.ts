@@ -36,7 +36,9 @@ const accounts = [
 
 async function seedMenu(db: DbClient) {
   for (const [categoryIndex, { name, products }] of menuData.entries()) {
-    const category = await db.category.create({ data: { name, sortOrder: categoryIndex } });
+    const category = await db.category.create({
+      data: { name, sortOrder: categoryIndex, isDrink: !name.startsWith('Bánh') },
+    });
     for (const [productIndex, { groups = [], ...product }] of products.entries()) {
       await db.product.create({
         data: {

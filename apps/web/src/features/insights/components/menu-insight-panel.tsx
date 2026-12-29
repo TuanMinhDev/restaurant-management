@@ -13,6 +13,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { Section } from '@/components/ui/section';
 import { SummaryTable } from '@/components/ui/summary-table';
 import { useReportRange } from '@/features/reports/hooks/use-report-range';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useMenuInsight } from '../hooks/use-insights';
 import { MenuClassBadge } from './insight-badges';
 
@@ -72,9 +73,9 @@ export function MenuInsightPanel({ branchId }: { branchId: number }) {
   const query = useMenuInsight({ ...range, branchId });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <DateRangeInput {...range} onChange={setRange} />
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(insight) => <MenuInsightContent insight={insight} />}</QueryState>
     </>
   );

@@ -1,11 +1,9 @@
 import { Box, Container, Group, Paper, SegmentedControl, Select, Text, Title } from '@mantine/core';
 import { type PublicBranch, formatCurrency } from '@restaurant/shared';
 import { IconMapPin } from '@tabler/icons-react';
+import { BRAND } from '@/config/brand';
 import { type Fulfilment, useCartStore } from '@/stores/cart.store';
 import classes from './branch-banner.module.css';
-import { DrinkIllustration } from './drink-illustration';
-
-const SHOWCASE = ['Trà sữa matcha', 'Trà đào cam sả', 'Trà sữa trân châu'];
 
 interface BranchBannerProps {
   branch: PublicBranch;
@@ -41,6 +39,7 @@ export function BranchBanner({ branch, branches }: BranchBannerProps) {
           <Title order={1} className={classes.title}>
             Hôm nay bạn uống gì?
           </Title>
+          <Text className={classes.tagline}>{BRAND.tagline}</Text>
           <Paper withBorder={false} className={classes.panel}>
             <Group gap="sm" align="stretch">
               <SegmentedControl
@@ -72,13 +71,6 @@ export function BranchBanner({ branch, branches }: BranchBannerProps) {
               {fulfilment === 'DELIVERY' ? getDeliveryTerms(branch) : `${branch.address}, mở đến ${branch.closeTime}`}
             </Text>
           </Paper>
-        </Box>
-        <Box className={classes.showcase} aria-hidden>
-          {SHOWCASE.map((name) => (
-            <div key={name} className={classes.drink}>
-              <DrinkIllustration name={name} hasBackground={false} />
-            </div>
-          ))}
         </Box>
       </Container>
     </Box>

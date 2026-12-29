@@ -18,6 +18,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useWorkforceMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { payrollApi } from '../api/payroll.api';
 import { useAdjustments, useSalaries } from '../hooks/use-payroll';
 import { adjustmentColumns } from './adjustment-columns';
@@ -67,7 +68,7 @@ export function AdjustmentPanel({ branchId }: { branchId: number }) {
   ];
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect />
         <FilterSelect
           label="Mọi trạng thái"
@@ -78,7 +79,7 @@ export function AdjustmentPanel({ branchId }: { branchId: number }) {
         <AddButton ml="auto" onClick={() => setIsCreating(true)}>
           Thêm khoản
         </AddButton>
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

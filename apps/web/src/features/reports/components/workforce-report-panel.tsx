@@ -1,4 +1,4 @@
-import { Group, SimpleGrid } from '@mantine/core';
+import { SimpleGrid } from '@mantine/core';
 import {
   type EmployeePerformance,
   type WorkforceReport,
@@ -18,6 +18,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { type ExcelColumn, downloadExcel } from '@/lib/download-excel';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useWorkforceReport } from '../hooks/use-reports';
 import { formatRate } from '../lib';
 
@@ -89,10 +90,10 @@ export function WorkforceReportPanel() {
   const query = useWorkforceReport({ month, branchId: selectedId ?? undefined });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <MonthInput value={month} onChange={setMonth} />
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(report) => <WorkforceContent report={report} month={month} />}</QueryState>
     </>
   );

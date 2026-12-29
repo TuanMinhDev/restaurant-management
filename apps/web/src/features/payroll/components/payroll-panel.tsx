@@ -18,6 +18,7 @@ import { StatCard } from '@/components/ui/stat-card';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useApiMutation } from '@/hooks/use-api-mutation';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { usePayrollPeriod } from '../hooks/use-payroll';
 import { downloadPayroll } from '../lib/download-payroll';
 import { PayrollActions } from './payroll-actions';
@@ -81,7 +82,7 @@ export function PayrollPanel({ branchId }: { branchId: number }) {
   const exportFile = useApiMutation({ mutationFn: (rows: Payslip[]) => downloadPayroll(month, rows) });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect />
         <MonthInput value={month} onChange={setMonth} />
         {query.data && (
@@ -102,7 +103,7 @@ export function PayrollPanel({ branchId }: { branchId: number }) {
             <PayrollActions period={query.data} query={{ branchId, month }} />
           </Group>
         )}
-      </Group>
+      </FilterBar>
       <QueryState query={query}>
         {({ payroll, isTimesheetLocked, pendingAdjustments }) => (
           <Stack>

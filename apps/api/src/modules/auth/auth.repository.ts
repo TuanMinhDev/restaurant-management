@@ -14,6 +14,7 @@ export const findProfile = (id: number) =>
       fullName: true,
       phone: true,
       email: true,
+      customerProfile: { select: { gender: true, birthday: true } },
       branches: { select: { branch: { select: { id: true, name: true } } } },
     },
   });

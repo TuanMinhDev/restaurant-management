@@ -1,8 +1,14 @@
 import { randomUUID } from 'node:crypto';
-import { addDays, calculateLineTotal, getDeliveryFee, getStoreDate, startOfStoreDay } from '@restaurant/shared';
+import {
+  addDays,
+  calculateLineTotal,
+  calculateNeeds,
+  getDeliveryFee,
+  getStoreDate,
+  startOfStoreDay,
+} from '@restaurant/shared';
 import type { Branch, Prisma, PrismaClient } from '../../src/generated/prisma/client';
 import { optionGroupInclude } from '../../src/modules/menu/menu.mapper';
-import { calculateNeeds } from '../../src/modules/recipes/recipe.calculator';
 import type { Random } from './random';
 
 const MINUTE_MS = 60_000;

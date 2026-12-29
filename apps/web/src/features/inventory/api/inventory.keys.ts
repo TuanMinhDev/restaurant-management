@@ -15,6 +15,7 @@ export const issueKeys = createQueryKeys('stock-issues');
 export const transferKeys = createQueryKeys('stock-transfers');
 export const stocktakeKeys = createQueryKeys('stocktakes');
 export const recipeKeys = createQueryKeys('recipes');
+export const recipeSupplyKeys = createQueryKeys('recipe-supplies');
 export const supplierKeys = createQueryKeys('suppliers');
 export const itemPriceKeys = createQueryKeys('item-prices');
 export const suggestionKeys = createQueryKeys('purchase-suggestions');
@@ -39,6 +40,7 @@ export const INVENTORY_KEYS = [
   transferKeys,
   stocktakeKeys,
   recipeKeys,
+  recipeSupplyKeys,
   supplierKeys,
   itemPriceKeys,
   suggestionKeys,

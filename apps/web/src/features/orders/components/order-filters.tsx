@@ -1,4 +1,4 @@
-import { Group, Select, TextInput } from '@mantine/core';
+import { Select } from '@mantine/core';
 import {
   DELIVERY_PARTNERS,
   DELIVERY_PARTNER_LABELS,
@@ -13,6 +13,8 @@ import {
 } from '@restaurant/shared';
 import { SearchInput } from '@/components/ui/search-input';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
+import { DateInput } from '@/components/ui/date-input';
+import { FilterBar } from '@/components/ui/filter-bar';
 
 export type OrderFilterValues = Pick<OrderQuery, 'search' | 'status' | 'type' | 'deliveryPartner' | 'from' | 'to'>;
 
@@ -23,7 +25,7 @@ interface OrderFiltersProps {
 
 export function OrderFilters({ filters, onChange }: OrderFiltersProps) {
   return (
-    <Group mb="md" gap="sm">
+    <FilterBar>
       <SearchInput placeholder="Mã đơn, tên, số điện thoại" w={240} onSearch={(search) => onChange({ search })} />
       <WorkBranchSelect allowAll />
       <Select
@@ -53,18 +55,20 @@ export function OrderFilters({ filters, onChange }: OrderFiltersProps) {
         value={filters.deliveryPartner ?? null}
         onChange={(partner) => onChange({ deliveryPartner: (partner as DeliveryPartner | null) ?? undefined })}
       />
-      <TextInput
-        type="date"
+      <DateInput
         aria-label="Từ ngày"
+        placeholder="Từ ngày"
+        clearable
         value={filters.from ?? ''}
-        onChange={(event) => onChange({ from: event.currentTarget.value || undefined })}
+        onChange={(value) => onChange({ from: value || undefined })}
       />
-      <TextInput
-        type="date"
+      <DateInput
         aria-label="Đến ngày"
+        placeholder="Đến ngày"
+        clearable
         value={filters.to ?? ''}
-        onChange={(event) => onChange({ to: event.currentTarget.value || undefined })}
+        onChange={(value) => onChange({ to: value || undefined })}
       />
-    </Group>
+    </FilterBar>
   );
 }

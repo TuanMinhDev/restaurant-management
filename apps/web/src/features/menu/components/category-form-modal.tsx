@@ -18,6 +18,7 @@ export function CategoryFormModal({ category, onClose }: CategoryFormModalProps)
       name: category?.name ?? '',
       sortOrder: category?.sortOrder ?? 0,
       isActive: category?.isActive ?? true,
+      isDrink: category?.isDrink ?? true,
     },
     validate: zod4Resolver(categorySchema),
   });
@@ -46,6 +47,11 @@ export function CategoryFormModal({ category, onClose }: CategoryFormModalProps)
         {...form.getInputProps('sortOrder')}
       />
       <Switch label="Hiện trên thực đơn" {...form.getInputProps('isActive', { type: 'checkbox' })} />
+      <Switch
+        label="Là đồ uống"
+        description="Món trong danh mục này được tính vào thẻ tích cốc"
+        {...form.getInputProps('isDrink', { type: 'checkbox' })}
+      />
     </FormModal>
   );
 }

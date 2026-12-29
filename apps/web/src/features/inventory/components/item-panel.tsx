@@ -16,6 +16,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { usePermissions } from '@/features/auth/hooks/use-auth';
 import { useListParams } from '@/hooks/use-list-params';
 import { toOptions } from '@/lib/to-options';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useInventoryCategories, useInventoryItems } from '../hooks/use-inventory';
 import { CategoryListModal } from './category-list-modal';
 import { ItemFormModal } from './item-form-modal';
@@ -62,7 +63,7 @@ export function ItemPanel() {
   const [isEditingCategories, setIsEditingCategories] = useState(false);
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên hoặc mã hàng" onSearch={(search) => updateFilters({ search })} />
         <Select
           aria-label="Nhóm hàng"
@@ -86,7 +87,7 @@ export function ItemPanel() {
             <AddButton onClick={() => setEditing('new')}>Thêm mặt hàng</AddButton>
           </Group>
         )}
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

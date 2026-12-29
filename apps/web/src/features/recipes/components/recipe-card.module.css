@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 20px;
+  box-shadow: var(--app-shadow);
+  transition: box-shadow 180ms ease;
+
+  @mixin hover {
+    box-shadow: 0 12px 28px rgb(20 50 30 / 14%);
+  }
+}
+
+.photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}

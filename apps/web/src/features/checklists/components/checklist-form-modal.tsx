@@ -12,6 +12,7 @@ import { FormModal } from '@/components/ui/form-modal';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { createUuid } from '@/lib/create-uuid';
 import { labelsToOptions } from '@/lib/to-options';
+import { TimeInput } from '@/components/ui/time-input';
 import { checklistApi } from '../api/checklist.api';
 
 type ChecklistFormValues = {
@@ -60,7 +61,7 @@ export function ChecklistFormModal({ branchId, template, onClose }: ChecklistFor
           data={labelsToOptions(CHECKLIST_MOMENT_LABELS)}
           {...form.getInputProps('moment')}
         />
-        <TextInput type="time" label="Xong trước" {...form.getInputProps('dueTime')} />
+        <TimeInput label="Xong trước" {...form.getInputProps('dueTime')} />
       </SimpleGrid>
       <Stack gap="xs">
         <Text size="sm" fw={500}>

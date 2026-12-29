@@ -1,4 +1,4 @@
-import { Badge, Group, Paper } from '@mantine/core';
+import { Badge, Paper } from '@mantine/core';
 import { type EmployeeSalary, PAY_TYPE_UNITS, formatCurrency } from '@restaurant/shared';
 import { useState } from 'react';
 import { type Column, DataRows } from '@/components/ui/data-table';
@@ -6,6 +6,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { notifyError } from '@/lib/notify';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useSalaries } from '../hooks/use-payroll';
 import { SalaryFormModal } from './salary-form-modal';
 
@@ -57,9 +58,9 @@ export function SalaryPanel({ branchId }: { branchId: number }) {
     salary.canEdit ? setSelected(salary) : notifyError(new Error('Bạn không thể tự sửa lương của mình'));
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect />
-      </Group>
+      </FilterBar>
       <Paper>
         <QueryState query={query}>
           {(salaries) => (

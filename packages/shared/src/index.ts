@@ -58,5 +58,6 @@ export * from './utils/loyalty';
 export * from './utils/money';
 export * from './utils/options';
 export * from './utils/payroll';
+export * from './utils/recipe';
 export * from './utils/quantity';
 export * from './utils/time';

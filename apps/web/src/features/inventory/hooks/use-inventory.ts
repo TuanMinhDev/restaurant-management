@@ -41,7 +41,8 @@ export function useWorkWarehouse() {
   const { data = [], isSuccess } = useWarehouses();
   const { warehouseId, setWarehouseId } = useWorkWarehouseStore();
   const warehouses = data.filter(({ isActive }) => isActive);
-  const warehouse = warehouses.find(({ id }) => id === warehouseId) ?? warehouses[0] ?? null;
+  const warehouse =
+    warehouses.find(({ id }) => id === warehouseId) ?? warehouses.find(({ branch }) => branch) ?? warehouses[0] ?? null;
   return { warehouses, warehouse, isReady: isSuccess, setWarehouseId };
 }
 

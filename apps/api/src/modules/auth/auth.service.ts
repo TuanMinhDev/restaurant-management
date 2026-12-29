@@ -24,23 +24,36 @@ export async function login({ phone, password }: z.output<typeof loginSchema>) {
   return user.id;
 }
 
-export async function register({ fullName, phone, password }: z.output<typeof registerSchema>) {
+export async function register({ fullName, phone, email, password }: z.output<typeof registerSchema>) {
   const passwordHash = await hashPassword(password);
   try {
     const user = await prisma.user.create({
-      data: { fullName, phone, passwordHash, roles: { create: { role: { connect: { code: ROLES.CUSTOMER } } } } },
+      data: {
+        fullName,
+        phone,
+        email,
+        passwordHash,
+        roles: { create: { role: { connect: { code: ROLES.CUSTOMER } } } },
+      },
     });
     return user.id;
   } catch (error) {
-    if (isUniqueViolation(error)) throw invalidField('phone', 'Số điện thoại đã được đăng ký');
+    if (isUniqueViolation(error)) {
+      const phoneOwner = await findUserByPhone(phone);
+      throw phoneOwner
+        ? invalidField('phone', 'Số điện thoại đã được đăng ký')
+        : invalidField('email', 'Email đã được đăng ký');
+    }
     throw error;
   }
 }
 
 export async function getCurrentUser(auth: AuthContext): Promise<CurrentUser> {
-  const { branches, ...profile } = await findProfile(auth.userId);
+  const { branches, customerProfile, ...profile } = await findProfile(auth.userId);
   return {
     ...profile,
+    gender: customerProfile?.gender ?? null,
+    birthday: customerProfile?.birthday ?? null,
     roles: auth.roles,
     permissions: [...auth.permissions],
     hasAllBranches: auth.hasAllBranches,
@@ -48,9 +61,22 @@ export async function getCurrentUser(auth: AuthContext): Promise<CurrentUser> {
   };
 }
 
-export async function updateProfile(auth: AuthContext, input: z.output<typeof updateProfileSchema>) {
+const BIRTHDAY_LOCKED = 'Ngày sinh chỉ đặt được một lần, hãy nhờ cửa hàng sửa giúp';
+
+export async function updateProfile(
+  auth: AuthContext,
+  { fullName, email, gender, birthday }: z.output<typeof updateProfileSchema>,
+) {
+  const userId = auth.userId;
   try {
-    await prisma.user.update({ where: { id: auth.userId }, data: input });
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({ where: { id: userId }, data: { fullName, email } });
+      const profile = await tx.customerProfile.findUnique({ where: { userId } });
+      if (profile?.birthday && birthday && birthday !== profile.birthday)
+        throw invalidField('birthday', BIRTHDAY_LOCKED);
+      const details = { gender, birthday: profile?.birthday ?? birthday };
+      await tx.customerProfile.upsert({ where: { userId }, create: { userId, ...details }, update: details });
+    });
   } catch (error) {
     if (isUniqueViolation(error)) throw conflict('Email đã được sử dụng');
     throw error;

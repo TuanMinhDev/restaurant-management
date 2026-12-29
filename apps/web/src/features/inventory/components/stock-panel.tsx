@@ -1,4 +1,4 @@
-import { Group, Select, SimpleGrid } from '@mantine/core';
+import { Select, SimpleGrid } from '@mantine/core';
 import {
   STOCK_ALERT_LABELS,
   type StockAlert,
@@ -14,6 +14,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { StatCard } from '@/components/ui/stat-card';
 import { useListParams } from '@/hooks/use-list-params';
 import { toOptions } from '@/lib/to-options';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useInventoryCategories, useStock, useStockSummary } from '../hooks/use-inventory';
 import { StockAlertBadges } from './inventory-badges';
 import { StockDetailModal } from './stock-detail-modal';
@@ -78,7 +79,7 @@ export function StockPanel({ warehouseId }: { warehouseId: number }) {
   return (
     <>
       <StockSummaryCards warehouseId={warehouseId} />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên hoặc mã hàng" onSearch={(search) => updateFilters({ search })} />
         <Select
           aria-label="Nhóm hàng"
@@ -94,7 +95,7 @@ export function StockPanel({ warehouseId }: { warehouseId: number }) {
           value={filters.alert}
           onChange={(alert) => updateFilters({ alert })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

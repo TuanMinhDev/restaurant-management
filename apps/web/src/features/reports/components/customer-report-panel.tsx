@@ -1,4 +1,4 @@
-import { Grid, Group, SimpleGrid } from '@mantine/core';
+import { Grid, SimpleGrid } from '@mantine/core';
 import { COMPLAINT_KIND_LABELS, type CustomerReport, formatCurrency } from '@restaurant/shared';
 import { DateRangeInput } from '@/components/ui/date-range-input';
 import { QueryState } from '@/components/ui/query-state';
@@ -8,6 +8,7 @@ import { SummaryTable } from '@/components/ui/summary-table';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { TierBadge } from '@/features/customers/components/tier-badge';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useReportRange } from '../hooks/use-report-range';
 import { useCustomerReport } from '../hooks/use-reports';
 import { formatRate, salesColumns } from '../lib';
@@ -91,10 +92,10 @@ export function CustomerReportPanel() {
   const query = useCustomerReport({ ...range, branchId: selectedId ?? undefined });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <DateRangeInput {...range} onChange={setRange} />
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(report) => <CustomerContent report={report} />}</QueryState>
     </>
   );

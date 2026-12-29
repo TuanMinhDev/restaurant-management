@@ -45,6 +45,7 @@ enum PaymentKind {
 }
 
 model Order {
+  stampEntry      StampEntry?
   id              Int                  @id @default(autoincrement())
   code            String               @unique @db.VarChar(20)
   clientRequestId String               @unique @map("client_request_id") @db.VarChar(64)

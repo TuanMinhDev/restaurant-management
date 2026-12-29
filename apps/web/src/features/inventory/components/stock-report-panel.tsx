@@ -1,4 +1,4 @@
-import { Button, Group, Paper, SimpleGrid, Stack, Title } from '@mantine/core';
+import { Button, Paper, SimpleGrid, Stack, Title } from '@mantine/core';
 import {
   type StockReport,
   type StockReportRow,
@@ -18,6 +18,7 @@ import { StatCard } from '@/components/ui/stat-card';
 import { useApiMutation } from '@/hooks/use-api-mutation';
 import { type ExcelColumn, downloadExcel } from '@/lib/download-excel';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useStockReport } from '../hooks/use-inventory';
 
 const NUMBER_FIELDS: { header: string; key: Exclude<keyof StockReportRow, 'item'> }[] = [
@@ -138,7 +139,7 @@ export function StockReportPanel({ warehouseId }: { warehouseId: number }) {
   });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <DateRangeInput {...range} onChange={setRange} />
         <Button
           ml="auto"
@@ -150,7 +151,7 @@ export function StockReportPanel({ warehouseId }: { warehouseId: number }) {
         >
           Xuất Excel
         </Button>
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(report) => <ReportSections report={report} />}</QueryState>
     </>
   );

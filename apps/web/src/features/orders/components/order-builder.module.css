@@ -1,0 +1,73 @@
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-margin-top: 72px;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 22px;
+  box-shadow: var(--app-shadow);
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    position: sticky;
+  }
+
+  @media (max-width: $mantine-breakpoint-lg) {
+    max-height: none !important;
+    margin-bottom: 72px;
+  }
+}
+
+.header {
+  padding: 14px 16px;
+  background: var(--app-surface-muted);
+  border-bottom: 1px dashed var(--mantine-color-default-border);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 16px 16px;
+  overflow-y: auto;
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.jump {
+  position: fixed;
+  inset: auto 14px 14px;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 22px;
+  color: #fff;
+  font-weight: 600;
+  background: var(--mantine-color-brand-6);
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgb(26 133 72 / 40%);
+  animation: lift 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @media (min-width: $mantine-breakpoint-lg) {
+    display: none;
+  }
+}

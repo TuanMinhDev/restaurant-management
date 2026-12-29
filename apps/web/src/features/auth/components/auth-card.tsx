@@ -6,10 +6,7 @@ import { useQueryParams } from '@/hooks/use-route';
 import type { ReactNode } from 'react';
 import { BrandLink } from '@/components/layout/brand-link';
 import { ROUTES } from '@/config/routes';
-import { DrinkIllustration } from '@/features/menu/components/drink-illustration';
 import classes from './auth-card.module.css';
-
-const DRINKS = ['Trà vải', 'Cà phê sữa đá', 'Trà chanh'];
 
 interface AuthCardProps {
   title: string;
@@ -25,16 +22,9 @@ export function AuthCard({ title, prompt, linkLabel, linkHref, children }: AuthC
   return (
     <div className={classes.page}>
       <div className={classes.poster} aria-hidden>
-        <Text className={classes.slogan} ff="heading">
+        <Text className={classes.slogan} ff="heading" fw={700}>
           Khát thì ghé tiệm
         </Text>
-        <div className={classes.drinks}>
-          {DRINKS.map((name) => (
-            <div key={name} className={classes.drink}>
-              <DrinkIllustration name={name} hasBackground={false} />
-            </div>
-          ))}
-        </div>
       </div>
       <main className={classes.form}>
         <BrandLink href={ROUTES.home} />

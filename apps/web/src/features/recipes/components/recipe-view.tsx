@@ -1,44 +1,18 @@
 'use client';
 
-import { Badge, Text } from '@mantine/core';
-import { type RecipeSummary, formatCurrency, formatPercent } from '@restaurant/shared';
+import { Group, Pagination } from '@mantine/core';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
-import { type Column, DataTable } from '@/components/ui/data-table';
+import { EmptyState } from '@/components/ui/empty-state';
+import { QueryState } from '@/components/ui/query-state';
 import { SearchInput } from '@/components/ui/search-input';
-import { TwoLineText } from '@/components/ui/two-line-text';
 import { useListParams } from '@/hooks/use-list-params';
 import { useRecipes } from '../hooks/use-recipes';
+import { RecipeCard } from './recipe-card';
+import classes from './recipe-card.module.css';
 import { RecipeDetailModal } from './recipe-detail-modal';
 
-const LOW_MARGIN_PERCENT = 50;
 const INITIAL_FILTERS: { search?: string } = {};
-
-const columns: Column<RecipeSummary>[] = [
-  {
-    header: 'Món',
-    render: ({ productName, categoryName }) => <TwoLineText title={productName} description={categoryName} />,
-  },
-  { header: 'Giá bán', align: 'right', render: ({ price }) => formatCurrency(price) },
-  { header: 'Giá vốn', align: 'right', render: ({ cost }) => (cost === null ? '-' : formatCurrency(cost)) },
-  {
-    header: 'Lãi gộp',
-    align: 'right',
-    render: ({ marginPercent }) =>
-      marginPercent === null ? (
-        '-'
-      ) : (
-        <Text size="sm" fw={600} c={marginPercent < LOW_MARGIN_PERCENT ? 'red.7' : undefined}>
-          {formatPercent(marginPercent)}
-        </Text>
-      ),
-  },
-  {
-    header: 'Công thức',
-    render: ({ version }) =>
-      version ? <Badge>Phiên bản {version}</Badge> : <Badge color="turmeric">Chưa có công thức</Badge>,
-  },
-];
 
 export function RecipeView() {
   const { params, updateFilters, setPage } = useListParams(INITIAL_FILTERS);
@@ -48,16 +22,26 @@ export function RecipeView() {
     <>
       <PageHeader
         title="Công thức và giá vốn"
+        description="Bấm vào một món để xem pha một cốc thì trừ kho những gì, vốn và lãi bao nhiêu."
         actions={<SearchInput placeholder="Tìm món" onSearch={(search) => updateFilters({ search })} />}
       />
-      <DataTable
-        query={query}
-        columns={columns}
-        getRowId={({ productId }) => productId}
-        emptyText="Không có món phù hợp"
-        onRowClick={({ productId }) => setSelectedId(productId)}
-        onPageChange={setPage}
-      />
+      <QueryState query={query}>
+        {({ items, total, page, pageSize }) => (
+          <>
+            {items.length === 0 && <EmptyState title="Không có món phù hợp" />}
+            <div className={classes.grid}>
+              {items.map((recipe) => (
+                <RecipeCard key={recipe.productId} recipe={recipe} onSelect={() => setSelectedId(recipe.productId)} />
+              ))}
+            </div>
+            {total > pageSize && (
+              <Group justify="flex-end" mt="md">
+                <Pagination total={Math.ceil(total / pageSize)} value={page} onChange={setPage} />
+              </Group>
+            )}
+          </>
+        )}
+      </QueryState>
       {selectedId && <RecipeDetailModal productId={selectedId} onClose={() => setSelectedId(null)} />}
     </>
   );

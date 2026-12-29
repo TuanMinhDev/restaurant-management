@@ -1,0 +1,35 @@
+.ticket {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px 12px 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 16px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+
+  @mixin hover {
+    box-shadow: var(--app-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+.stub {
+  display: grid;
+  align-self: stretch;
+  width: 64px;
+  margin-block: -12px;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--mantine-color-brand-7);
+  background: var(--mantine-color-brand-0);
+  border-right: 2px dashed var(--mantine-color-brand-2);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}

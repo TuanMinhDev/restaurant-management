@@ -8,6 +8,7 @@ import type {
   TransferStatus,
 } from '../constants/inventory';
 import type { Reference } from './api';
+import type { OptionGroup } from './menu';
 
 export interface ItemUnit {
   name: string;
@@ -189,6 +190,7 @@ export interface RecipeLine {
 export interface RecipeSummary {
   productId: number;
   productName: string;
+  imageUrl: string | null;
   categoryName: string;
   price: number;
   version: number | null;
@@ -205,8 +207,16 @@ export interface RecipeVersion {
   items: RecipeLine[];
 }
 
+export interface RecipeSupply {
+  item: ItemReference;
+  units: ItemUnit[];
+  unitCost: number;
+  quantity: number;
+}
+
 export interface RecipeDetail extends RecipeSummary {
   optionNames: string[];
+  optionGroups: OptionGroup[];
   versions: RecipeVersion[];
 }
 

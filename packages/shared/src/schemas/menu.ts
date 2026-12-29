@@ -4,7 +4,12 @@ import { idSchema, moneySchema, nameSchema, optionalText, paginationSchema, time
 
 const sortOrderSchema = z.number().int().min(0).max(9999);
 
-export const categorySchema = z.object({ name: nameSchema.max(80), sortOrder: sortOrderSchema, isActive: z.boolean() });
+export const categorySchema = z.object({
+  name: nameSchema.max(80),
+  sortOrder: sortOrderSchema,
+  isActive: z.boolean(),
+  isDrink: z.boolean().default(true),
+});
 
 export const productOptionSchema = z.object({
   name: z.string().trim().min(1, 'Nhập tên lựa chọn').max(80),

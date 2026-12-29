@@ -1,9 +1,8 @@
-import { Button, Group, Paper, Stack } from '@mantine/core';
+import { Button, Stack } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { TwoLineText } from '@/components/ui/two-line-text';
 import type { Benefits } from '../hooks/use-benefits';
 import { useMyVouchers } from '../hooks/use-promotions';
-import { getVoucherSummary } from '../lib';
+import { VoucherTicket } from './voucher-ticket';
 
 export function MyVoucherPicker({ benefits }: { benefits: Benefits }) {
   const { data: vouchers = [] } = useMyVouchers();
@@ -16,9 +15,10 @@ export function MyVoucherPicker({ benefits }: { benefits: Benefits }) {
       </Button>
       {isOpen &&
         vouchers.map((voucher) => (
-          <Paper key={voucher.id} p="sm">
-            <Group justify="space-between" wrap="nowrap">
-              <TwoLineText title={voucher.code} description={getVoucherSummary(voucher)} />
+          <VoucherTicket
+            key={voucher.id}
+            voucher={voucher}
+            action={
               <Button
                 size="xs"
                 variant="light"
@@ -29,8 +29,8 @@ export function MyVoucherPicker({ benefits }: { benefits: Benefits }) {
               >
                 Dùng
               </Button>
-            </Group>
-          </Paper>
+            }
+          />
         ))}
     </Stack>
   );

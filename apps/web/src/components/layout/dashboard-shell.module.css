@@ -1,31 +1,35 @@
 .navbar {
-  color: #fff;
-  background: var(--mantine-color-pea-9);
-  border: 0;
-}
-
-.header {
-  background: #f5f7fd;
+  background: #fff;
   border-color: var(--mantine-color-default-border);
 }
 
+.header {
+  background: rgb(255 255 255 / 88%);
+  border-color: var(--mantine-color-default-border);
+  backdrop-filter: blur(10px);
+}
+
 .group {
-  color: var(--mantine-color-pea-2);
+  color: var(--mantine-color-dimmed);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .link {
-  color: var(--mantine-color-pea-1);
+  margin-bottom: 2px;
+  color: #34443a;
+  font-weight: 500;
   border-radius: var(--mantine-radius-md);
 
   &:hover {
-    color: #fff;
-    background: var(--mantine-color-pea-8);
+    color: var(--mantine-color-brand-8);
+    background: var(--mantine-color-brand-0);
   }
 
   &[data-active],
   &[data-active]:hover {
-    color: var(--mantine-color-pea-9);
+    color: var(--mantine-color-brand-7);
     font-weight: 600;
-    background: var(--mantine-color-turmeric-3);
+    background: var(--mantine-color-brand-1);
   }
 }

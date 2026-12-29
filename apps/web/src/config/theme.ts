@@ -1,4 +1,13 @@
-import { Badge, Button, Modal, type MantineColorsTuple, Paper, createTheme } from '@mantine/core';
+import {
+  Badge,
+  Button,
+  Modal,
+  SegmentedControl,
+  Tabs,
+  type MantineColorsTuple,
+  Paper,
+  createTheme,
+} from '@mantine/core';
 
 const leaf: MantineColorsTuple = [
   '#eaf8ef',
@@ -13,17 +22,17 @@ const leaf: MantineColorsTuple = [
   '#0a4022',
 ];
 
-const pea: MantineColorsTuple = [
-  '#eef1ff',
-  '#dde3ff',
-  '#b9c4fb',
-  '#93a3f5',
-  '#6f83ee',
-  '#5169e4',
-  '#3a52d4',
-  '#2a3fb5',
-  '#202f8c',
-  '#151f61',
+const brand: MantineColorsTuple = [
+  '#edf9f1',
+  '#d8f1e0',
+  '#b0e2c1',
+  '#84d09f',
+  '#5abd7e',
+  '#35a862',
+  '#1a8548',
+  '#146c3a',
+  '#0f552e',
+  '#0a3d21',
 ];
 
 const guava: MantineColorsTuple = [
@@ -53,25 +62,33 @@ const turmeric: MantineColorsTuple = [
 ];
 
 export const theme = createTheme({
-  primaryColor: 'pea',
-  primaryShade: 7,
-  colors: { pea, guava, leaf, turmeric },
-  black: '#1b2140',
+  primaryColor: 'brand',
+  primaryShade: 6,
+  colors: { brand, guava, leaf, turmeric },
+  black: '#1c2a21',
   fontFamily: 'var(--font-be-vietnam), system-ui, sans-serif',
-  headings: { fontFamily: 'var(--font-paytone), system-ui, sans-serif', fontWeight: '700' },
-  radius: { sm: '6px', md: '10px', lg: '18px', xl: '28px' },
+  headings: { fontFamily: 'var(--font-be-vietnam), system-ui, sans-serif', fontWeight: '700' },
+  radius: { sm: '8px', md: '12px', lg: '20px', xl: '32px' },
   defaultRadius: 'md',
   cursorType: 'pointer',
   components: {
-    Button: Button.extend({ styles: { label: { fontWeight: 600 } } }),
+    Button: Button.extend({
+      defaultProps: { radius: 'xl' },
+      styles: { label: { fontWeight: 600 } },
+    }),
+    Tabs: Tabs.extend({ defaultProps: { variant: 'pills', radius: 'xl' } }),
+    SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: 'xl' } }),
     Badge: Badge.extend({
       defaultProps: { variant: 'light' },
       styles: { root: { minWidth: 'max-content' }, label: { textTransform: 'none' } },
     }),
     Modal: Modal.extend({
       defaultProps: { centered: true, radius: 'lg', closeButtonProps: { 'aria-label': 'Đóng' } },
-      styles: { title: { fontFamily: 'var(--font-paytone)', fontSize: 22, fontWeight: 700, lineHeight: 1.2 } },
+      styles: { title: { fontSize: 20, fontWeight: 700, lineHeight: 1.2 } },
     }),
-    Paper: Paper.extend({ defaultProps: { withBorder: true, radius: 'lg' } }),
+    Paper: Paper.extend({
+      defaultProps: { withBorder: true, radius: 'lg' },
+      styles: { root: { boxShadow: 'var(--app-shadow)' } },
+    }),
   },
 });

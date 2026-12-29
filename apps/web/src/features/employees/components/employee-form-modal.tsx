@@ -13,6 +13,7 @@ import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { FormModal } from '@/components/ui/form-modal';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { labelsToOptions, toOptions } from '@/lib/to-options';
+import { DateInput } from '@/components/ui/date-input';
 import { employeeApi } from '../api/employee.api';
 import { usePositions } from '../hooks/use-employees';
 
@@ -82,8 +83,8 @@ export function EmployeeFormModal({ employee, onClose }: EmployeeFormModalProps)
           data={labelsToOptions(EMPLOYMENT_STATUS_LABELS)}
           {...form.getInputProps('status')}
         />
-        <TextInput type="date" label="Ngày vào làm" {...form.getInputProps('hiredOn')} />
-        <TextInput type="date" label="Hết hạn hợp đồng" {...form.getInputProps('contractEndsOn')} />
+        <DateInput label="Ngày vào làm" {...form.getInputProps('hiredOn')} />
+        <DateInput label="Hết hạn hợp đồng" {...form.getInputProps('contractEndsOn')} />
       </SimpleGrid>
       <TextInput
         label="Người liên hệ khi khẩn cấp"

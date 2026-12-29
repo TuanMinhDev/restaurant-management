@@ -34,6 +34,6 @@ export interface Overview {
   refundedAmount: number;
   statusCounts: { status: OrderStatus; count: number }[];
   dailyRevenue: { date: string; revenue: number }[];
-  topProducts: { productName: string; quantity: number; revenue: number }[];
+  topProducts: { productName: string; imageUrl: string | null; quantity: number; revenue: number }[];
   branchRevenue: { branchName: string; orders: number; revenue: number }[];
 }

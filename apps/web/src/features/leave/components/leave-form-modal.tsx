@@ -1,10 +1,11 @@
-import { Select, SimpleGrid, TextInput, Textarea } from '@mantine/core';
+import { Select, SimpleGrid, Textarea } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { LEAVE_TYPE_LABELS, type LeaveType, getStoreDate, leaveRequestSchema } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { FormModal } from '@/components/ui/form-modal';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { labelsToOptions } from '@/lib/to-options';
+import { DateInput } from '@/components/ui/date-input';
 import { leaveApi } from '../api/leave.api';
 
 type LeaveFormValues = { type: LeaveType; startDate: string; endDate: string; reason: string };
@@ -35,8 +36,8 @@ export function LeaveFormModal({ onClose }: { onClose: () => void }) {
         {...form.getInputProps('type')}
       />
       <SimpleGrid cols={2}>
-        <TextInput type="date" label="Từ ngày" min={today} {...form.getInputProps('startDate')} />
-        <TextInput type="date" label="Đến ngày" min={form.values.startDate} {...form.getInputProps('endDate')} />
+        <DateInput label="Từ ngày" minDate={today} {...form.getInputProps('startDate')} />
+        <DateInput label="Đến ngày" minDate={form.values.startDate} {...form.getInputProps('endDate')} />
       </SimpleGrid>
       <Textarea label="Lý do" autosize minRows={2} {...form.getInputProps('reason')} />
     </FormModal>

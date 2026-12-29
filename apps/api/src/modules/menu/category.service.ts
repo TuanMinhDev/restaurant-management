@@ -28,11 +28,12 @@ export async function listCategories(): Promise<Category[]> {
     include: { _count: { select: { products: true } } },
     orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
   });
-  return categories.map(({ id, name, sortOrder, isActive, _count }) => ({
+  return categories.map(({ id, name, sortOrder, isActive, isDrink, _count }) => ({
     id,
     name,
     sortOrder,
     isActive,
+    isDrink,
     productCount: _count.products,
   }));
 }
@@ -49,7 +50,7 @@ export async function createCategory(auth: AuthContext, input: CategoryInput) {
 }
 
 export async function updateCategory(auth: AuthContext, id: number, input: CategoryInput) {
-  const { name, sortOrder, isActive } = await getCategory(id);
+  const { name, sortOrder, isActive, isDrink } = await getCategory(id);
   try {
     await prisma.category.update({ where: { id }, data: input });
   } catch (error) {
@@ -59,7 +60,7 @@ export async function updateCategory(auth: AuthContext, id: number, input: Categ
     action: 'category.update',
     entity: 'category',
     entityId: id,
-    before: { name, sortOrder, isActive },
+    before: { name, sortOrder, isActive, isDrink },
     after: input,
   });
   await signalMenuChanged();

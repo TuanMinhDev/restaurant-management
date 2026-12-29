@@ -37,16 +37,20 @@ function MobileRows<T>({ rows, columns, getRowId, onRowClick }: Omit<TableBodyPr
       <Box fw={600} fz="sm">
         {titleColumn?.render(row)}
       </Box>
-      {details.map(({ header, render }) => (
-        <Box key={header} className={header ? classes.mobileCell : classes.mobileActions}>
-          {header && (
-            <Text size="xs" c="dimmed">
-              {header}
-            </Text>
-          )}
-          <Box fz="sm">{render(row)}</Box>
-        </Box>
-      ))}
+      {details.map(({ header, render }) => {
+        const content = render(row);
+        if (content === null || content === undefined || content === false || content === '') return null;
+        return (
+          <Box key={header} className={header ? classes.mobileCell : classes.mobileActions}>
+            {header && (
+              <Text size="xs" c="dimmed">
+                {header}
+              </Text>
+            )}
+            <Box fz="sm">{content}</Box>
+          </Box>
+        );
+      })}
     </Box>
   ));
 }

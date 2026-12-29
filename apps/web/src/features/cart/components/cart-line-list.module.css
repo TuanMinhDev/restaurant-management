@@ -1,11 +1,42 @@
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+}
+
 .line {
+  display: flex;
+  gap: 12px;
   padding-block: 12px;
+  animation: slide 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .line + .line {
-  border-top: 1px solid var(--mantine-color-gray-2);
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.detail {
+  flex: 1;
+  min-width: 0;
 }
 
 .amount {
   white-space: nowrap;
+  animation: tick 220ms ease both;
 }

@@ -1,4 +1,4 @@
-import { Button, Group, Modal, Select, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Button, Group, Modal, Select, Stack, Tabs, Text } from '@mantine/core';
 import {
   PERMISSIONS,
   type RecipeDetail,
@@ -9,13 +9,13 @@ import {
 } from '@restaurant/shared';
 import { useState } from 'react';
 import { type Column, DataRows } from '@/components/ui/data-table';
-import { DetailField } from '@/components/ui/detail-field';
 import { QueryState } from '@/components/ui/query-state';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { usePermissions } from '@/features/auth/hooks/use-auth';
 import { formatDateTime } from '@/lib/format-date';
 import { useRecipe } from '../hooks/use-recipes';
 import { RecipeFormModal } from './recipe-form-modal';
+import { ServingCalculator } from './serving-calculator';
 
 type RecipeRow = RecipeLine & { id: number };
 
@@ -31,20 +31,12 @@ const columns: Column<RecipeRow>[] = [
   { header: 'Giá vốn', align: 'right', render: ({ cost }) => formatCurrency(cost) },
 ];
 
-function RecipeContent({ recipe, onEdit }: { recipe: RecipeDetail; onEdit: () => void }) {
+function RecipeSource({ recipe, onEdit }: { recipe: RecipeDetail; onEdit: () => void }) {
   const canEdit = usePermissions().can(PERMISSIONS.RECIPE_MANAGE);
   const [version, setVersion] = useState<number | null>(null);
   const shown = recipe.versions.find((item) => (version ? item.version === version : item.isCurrent));
   return (
     <Stack>
-      <SimpleGrid cols={3}>
-        <DetailField label="Giá bán" value={formatCurrency(recipe.price)} />
-        <DetailField label="Giá vốn hiện tại" value={recipe.cost === null ? 'Chưa có' : formatCurrency(recipe.cost)} />
-        <DetailField
-          label="Lãi gộp"
-          value={recipe.marginPercent === null ? 'Chưa có' : formatPercent(recipe.marginPercent)}
-        />
-      </SimpleGrid>
       {shown && (
         <>
           <Group justify="space-between" align="flex-end">
@@ -96,9 +88,22 @@ export function RecipeDetailModal({ productId, onClose }: RecipeDetailModalProps
   const [isEditing, setIsEditing] = useState(false);
   if (isEditing && query.data) return <RecipeFormModal recipe={query.data} onClose={() => setIsEditing(false)} />;
   return (
-    <Modal opened onClose={onClose} title={query.data?.productName ?? 'Công thức'} size="xl">
+    <Modal opened onClose={onClose} title={query.data?.productName ?? 'Công thức'} size={1120}>
       <QueryState query={query}>
-        {(recipe) => <RecipeContent recipe={recipe} onEdit={() => setIsEditing(true)} />}
+        {(recipe) => (
+          <Tabs defaultValue={recipe.version ? 'serving' : 'source'}>
+            <Tabs.List mb="lg">
+              {recipe.version && <Tabs.Tab value="serving">Tính nhập, bán</Tabs.Tab>}
+              <Tabs.Tab value="source">Định lượng gốc</Tabs.Tab>
+            </Tabs.List>
+            <Tabs.Panel value="serving">
+              <ServingCalculator recipe={recipe} />
+            </Tabs.Panel>
+            <Tabs.Panel value="source">
+              <RecipeSource recipe={recipe} onEdit={() => setIsEditing(true)} />
+            </Tabs.Panel>
+          </Tabs>
+        )}
       </QueryState>
     </Modal>
   );

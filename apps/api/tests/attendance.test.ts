@@ -22,7 +22,8 @@ describe('mạng của cửa hàng', () => {
     expect(isIpAllowed('2001:db8::1', networks)).toBe(true);
     expect(isIpAllowed('192.168.2.1', networks)).toBe(false);
     expect(isIpAllowed(null, networks)).toBe(false);
-    expect(isIpAllowed('203.0.113.10', [])).toBe(false);
+    expect(isIpAllowed('192.168.2.1', [])).toBe(true);
+    expect(isIpAllowed(null, [])).toBe(true);
   });
 });
 
@@ -61,12 +62,17 @@ describe('chấm công và bảng công', () => {
     );
   });
 
-  it('sai mạng thì bị chặn, đúng mạng thì tự ghi nhận kèm phút trễ', async () => {
+  it('chưa điền mạng thì mở cho mọi nơi, đã điền thì sai mạng bị chặn, đúng mạng tự ghi nhận kèm phút trễ', async () => {
     setStoreTime(MONDAY, '06:12');
     const [today] = await getToday();
     const assignmentId = today!.shift.assignmentId;
     const checkIn = () => staff.post('/api/attendance/check-in').send({ assignmentId });
-    expect(today).toMatchObject({ canCheckIn: true, isNetworkAllowed: false });
+    expect(today).toMatchObject({ canCheckIn: true, isNetworkAllowed: true });
+    await manager
+      .post(`/api/attendance/networks?branchId=${branchId}`)
+      .send({ address: '203.0.113.99', label: 'Mạng khác' })
+      .expect(204);
+    expect((await getToday())[0]).toMatchObject({ canCheckIn: true, isNetworkAllowed: false });
     expectError(await checkIn(), 409, 'NETWORK_NOT_ALLOWED');
     expectError(
       await staff.post('/api/attendance/check-in').set('X-Forwarded-For', '8.8.8.8').send({ assignmentId }),

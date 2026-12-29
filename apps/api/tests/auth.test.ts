@@ -7,18 +7,35 @@ describe('đăng nhập và tài khoản', () => {
     const agent = supertest.agent(app);
     await agent
       .post('/api/auth/register')
-      .send({ fullName: 'Khách mới', phone: '0911 222 333', password: 'matkhau123', roles: ['ADMIN'] })
+      .send({
+        fullName: 'Khách mới',
+        phone: '0911 222 333',
+        email: 'Khach.Moi@example.com',
+        password: 'matkhau123',
+        confirmPassword: 'matkhau123',
+        roles: ['ADMIN'],
+      })
       .expect(204);
     const { body } = await agent.get('/api/auth/me').expect(200);
-    expect(body).toMatchObject({ phone: '0911222333', roles: ['CUSTOMER'], permissions: [], hasAllBranches: false });
+    expect(body).toMatchObject({
+      phone: '0911222333',
+      email: 'khach.moi@example.com',
+      roles: ['CUSTOMER'],
+      permissions: [],
+      hasAllBranches: false,
+    });
     expect(body.passwordHash).toBeUndefined();
     expectError(await agent.get('/api/orders'), 403, 'FORBIDDEN');
   });
 
   it('không cho đăng ký trùng số điện thoại', async () => {
-    const response = await supertest(app)
-      .post('/api/auth/register')
-      .send({ fullName: 'Trùng số', phone: PHONES.customer, password: 'matkhau123' });
+    const response = await supertest(app).post('/api/auth/register').send({
+      fullName: 'Trùng số',
+      phone: PHONES.customer,
+      email: 'trung.so@example.com',
+      password: 'matkhau123',
+      confirmPassword: 'matkhau123',
+    });
     expectError(response, 422, 'VALIDATION_ERROR');
     expect(response.body.fields.phone).toBeTruthy();
   });

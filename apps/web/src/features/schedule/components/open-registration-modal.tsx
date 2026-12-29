@@ -1,9 +1,9 @@
-import { Text, TextInput } from '@mantine/core';
+import { Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import type { ScheduleInfo } from '@restaurant/shared';
 import { FormModal } from '@/components/ui/form-modal';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
-import { fromDateTimeInput, toDateTimeInput } from '@/lib/format-date';
+import { DateTimeInput } from '@/components/ui/date-time-input';
 import { scheduleApi } from '../api/schedule.api';
 
 interface OpenRegistrationModalProps {
@@ -14,11 +14,11 @@ interface OpenRegistrationModalProps {
 export function OpenRegistrationModal({ schedule, onClose }: OpenRegistrationModalProps) {
   const isOpen = schedule.status === 'OPEN';
   const form = useForm({
-    initialValues: { registrationDeadline: toDateTimeInput(schedule.registrationDeadline) },
+    initialValues: { registrationDeadline: schedule.registrationDeadline },
     validate: { registrationDeadline: (value) => (value ? null : 'Chọn hạn đăng ký') },
   });
   const open = useWorkforceFormMutation(form, {
-    mutationFn: (deadline: string) => scheduleApi.open(schedule.id, fromDateTimeInput(deadline).toISOString()),
+    mutationFn: (deadline: string) => scheduleApi.open(schedule.id, deadline),
     successMessage: isOpen ? 'Đã đổi hạn đăng ký' : 'Đã mở đăng ký ca',
     onSuccess: onClose,
   });
@@ -31,7 +31,7 @@ export function OpenRegistrationModal({ schedule, onClose }: OpenRegistrationMod
       onClose={onClose}
     >
       {!isOpen && <Text size="sm">Nhân viên của chi nhánh sẽ nhận thông báo để vào đăng ký.</Text>}
-      <TextInput type="datetime-local" label="Hạn đăng ký" {...form.getInputProps('registrationDeadline')} />
+      <DateTimeInput label="Hạn đăng ký" {...form.getInputProps('registrationDeadline')} />
     </FormModal>
   );
 }

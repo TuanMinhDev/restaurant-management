@@ -20,7 +20,7 @@ function getFields(order: OrderDetail): [string, string | null][] {
 
 export function OrderInfo({ order }: { order: OrderDetail }) {
   return (
-    <SimpleGrid cols={{ base: 1, xs: 2 }} spacing="sm">
+    <SimpleGrid cols={2} spacing="sm">
       {getFields(order)
         .filter(([, value]) => value)
         .map(([label, value]) => (

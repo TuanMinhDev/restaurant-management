@@ -1,13 +1,16 @@
-import { Badge, Button, Group, Select } from '@mantine/core';
+import { Badge, Box, Button, Group, Select } from '@mantine/core';
 import { PRODUCT_LABEL_NAMES, type Product, formatCurrency } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
 import { useState } from 'react';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { SearchInput } from '@/components/ui/search-input';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useCategories, useProducts } from '../hooks/use-menu';
 import { PriceHistoryModal } from './price-history-modal';
 import { ProductFormModal } from './product-form-modal';
+import { ProductImage } from './product-image';
+import classes from './product-panel.module.css';
 
 interface ProductFilters {
   search?: string;
@@ -24,7 +27,17 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
   const [historyOf, setHistoryOf] = useState<Product | null>(null);
 
   const columns: Column<Product>[] = [
-    { header: 'Món', render: ({ name }) => name },
+    {
+      header: 'Món',
+      render: ({ name, imageUrl }) => (
+        <Group gap="sm" wrap="nowrap">
+          <Box w={44} h={44} className={classes.thumbnail}>
+            <ProductImage name={name} imageUrl={imageUrl} />
+          </Box>
+          {name}
+        </Group>
+      ),
+    },
     { header: 'Danh mục', render: ({ categoryName }) => categoryName },
     { header: 'Giá chung', align: 'right', render: ({ basePrice }) => formatCurrency(basePrice) },
     {
@@ -60,7 +73,7 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
 
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tìm món" onSearch={(search) => updateFilters({ search })} />
         <Select
           aria-label="Danh mục"
@@ -75,7 +88,7 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
             Thêm món
           </Button>
         )}
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

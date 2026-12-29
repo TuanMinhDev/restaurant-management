@@ -1,9 +1,11 @@
-import { Group, SimpleGrid, TextInput } from '@mantine/core';
+import { SimpleGrid } from '@mantine/core';
 import { PERMISSIONS, getBusinessDate } from '@restaurant/shared';
 import { useState } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { QueryState } from '@/components/ui/query-state';
 import { useCurrentUser, usePermissions } from '@/features/auth/hooks/use-auth';
+import { DateInput } from '@/components/ui/date-input';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useDailyChecklists } from '../hooks/use-checklists';
 import { DailyChecklistCard } from './daily-checklist-card';
 
@@ -15,15 +17,9 @@ export function DailyChecklistPanel({ branchId }: { branchId: number }) {
   const query = useDailyChecklists({ branchId, date });
   return (
     <>
-      <Group mb="md">
-        <TextInput
-          type="date"
-          aria-label="Ngày"
-          max={today}
-          value={date}
-          onChange={(event) => event.currentTarget.value && setDate(event.currentTarget.value)}
-        />
-      </Group>
+      <FilterBar>
+        <DateInput aria-label="Ngày" maxDate={today} value={date} onChange={(value) => value && setDate(value)} />
+      </FilterBar>
       <QueryState query={query}>
         {(checklists) =>
           checklists.length === 0 ? (

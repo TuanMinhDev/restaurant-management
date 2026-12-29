@@ -1,7 +1,8 @@
 'use client';
 
-import { Grid, SimpleGrid } from '@mantine/core';
+import { Box, Grid, Group, SimpleGrid } from '@mantine/core';
 import { ORDER_STATUSES, ORDER_STATUS_LABELS, type Overview, formatCurrency } from '@restaurant/shared';
+import { IconCash, IconChartBar, IconReceipt, IconReceiptRefund } from '@tabler/icons-react';
 import { PageHeader } from '@/components/layout/page-header';
 import type { Column } from '@/components/ui/data-table';
 import { DateRangeInput } from '@/components/ui/date-range-input';
@@ -9,6 +10,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { Section } from '@/components/ui/section';
 import { StatCard } from '@/components/ui/stat-card';
 import { SummaryTable } from '@/components/ui/summary-table';
+import { ProductImage } from '@/features/menu/components/product-image';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useReportRange } from '../hooks/use-report-range';
@@ -16,7 +18,17 @@ import { useOverview } from '../hooks/use-reports';
 import { RevenueChart } from './revenue-chart';
 
 const productColumns: Column<Overview['topProducts'][number]>[] = [
-  { header: 'Món', render: ({ productName }) => productName },
+  {
+    header: 'Món',
+    render: ({ productName, imageUrl }) => (
+      <Group gap="sm" wrap="nowrap">
+        <Box w={40} h={40} style={{ flexShrink: 0, overflow: 'hidden', borderRadius: 10 }}>
+          <ProductImage name={productName} imageUrl={imageUrl} />
+        </Box>
+        {productName}
+      </Group>
+    ),
+  },
   { header: 'Đã bán', align: 'right', render: ({ quantity }) => quantity },
   { header: 'Doanh thu', align: 'right', render: ({ revenue }) => formatCurrency(revenue) },
 ];
@@ -38,10 +50,27 @@ function OverviewContent({ overview }: { overview: Overview }) {
     <Grid gap="md">
       <Grid.Col span={12}>
         <SimpleGrid cols={{ base: 2, lg: 4 }}>
-          <StatCard label="Doanh thu" value={formatCurrency(overview.revenue)} />
-          <StatCard label="Đơn hoàn thành" value={String(overview.completedOrders)} />
-          <StatCard label="Trung bình mỗi đơn" value={formatCurrency(overview.averageOrderValue)} />
           <StatCard
+            icon={<IconCash size={20} />}
+            color="brand"
+            label="Doanh thu"
+            value={formatCurrency(overview.revenue)}
+          />
+          <StatCard
+            icon={<IconReceipt size={20} />}
+            color="blue"
+            label="Đơn hoàn thành"
+            value={String(overview.completedOrders)}
+          />
+          <StatCard
+            icon={<IconChartBar size={20} />}
+            color="turmeric"
+            label="Trung bình mỗi đơn"
+            value={formatCurrency(overview.averageOrderValue)}
+          />
+          <StatCard
+            icon={<IconReceiptRefund size={20} />}
+            color="guava"
             label="Đơn hủy, tiền đã hoàn"
             value={`${overview.cancelledOrders} đơn, ${formatCurrency(overview.refundedAmount)}`}
           />

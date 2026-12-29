@@ -27,6 +27,7 @@ import { useServiceMutation } from '@/features/service/hooks/use-service-mutatio
 import { ReviewStatusBadge } from '@/features/workforce/components/status-badges';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDay } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { expenseApi } from '../api/expense.api';
 import { useExpenses } from '../hooks/use-expenses';
 import { ExpenseFormModal } from './expense-form-modal';
@@ -101,7 +102,7 @@ export function ExpenseView() {
           requiredBranch && <AddButton onClick={() => setIsCreating(true)}>Thêm khoản chi</AddButton>
         }
       />
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <FilterSelect
           label="Mọi nhóm"
@@ -115,7 +116,7 @@ export function ExpenseView() {
           value={filters.status}
           onChange={(status) => updateFilters({ status })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

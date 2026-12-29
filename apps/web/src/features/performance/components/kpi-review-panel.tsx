@@ -9,6 +9,7 @@ import { TwoLineText } from '@/components/ui/two-line-text';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkforceMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { notifySuccess } from '@/lib/notify';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { kpiApi } from '../api/kpi.api';
 import { useKpiReviews } from '../hooks/use-kpi';
 import { KpiScore, KpiStatusBadge } from './kpi-badges';
@@ -71,7 +72,7 @@ export function KpiReviewPanel({ branchId }: { branchId: number }) {
     });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect />
         <MonthInput value={month} onChange={setMonth} />
         <Group gap="xs" ml={{ base: 0, sm: 'auto' }}>
@@ -91,7 +92,7 @@ export function KpiReviewPanel({ branchId }: { branchId: number }) {
             </Button>
           )}
         </Group>
-      </Group>
+      </FilterBar>
       <Paper>
         <QueryState query={query}>
           {(rows) => (

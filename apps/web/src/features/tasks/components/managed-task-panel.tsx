@@ -9,6 +9,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useServiceMutation } from '@/features/service/hooks/use-service-mutation';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { taskApi } from '../api/task.api';
 import { useTasks } from '../hooks/use-tasks';
 import { taskColumns } from './task-columns';
@@ -63,7 +64,7 @@ export function ManagedTaskPanel() {
   const formBranchId = editing && editing !== 'new' ? editing.branch.id : requiredBranch?.id;
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <FilterSelect
           label="Mọi trạng thái"
@@ -74,7 +75,7 @@ export function ManagedTaskPanel() {
         <AddButton ml="auto" onClick={() => setEditing('new')}>
           Giao việc
         </AddButton>
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

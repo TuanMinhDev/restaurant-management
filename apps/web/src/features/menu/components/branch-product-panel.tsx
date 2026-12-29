@@ -1,4 +1,4 @@
-import { Badge, Button, Group, Paper, Switch } from '@mantine/core';
+import { Badge, Button, Paper, Switch } from '@mantine/core';
 import { type BranchProduct, PERMISSIONS, formatCurrency } from '@restaurant/shared';
 import { useState } from 'react';
 import { type Column, DataRows } from '@/components/ui/data-table';
@@ -7,6 +7,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { usePermissions } from '@/features/auth/hooks/use-auth';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useBranchProducts, useSetAvailability } from '../hooks/use-menu';
 import { BranchPriceModal } from './branch-price-modal';
 
@@ -80,9 +81,9 @@ export function BranchProductPanel() {
   const { requiredBranch } = useWorkBranch();
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect />
-      </Group>
+      </FilterBar>
       {requiredBranch ? (
         <BranchProductTable branchId={requiredBranch.id} />
       ) : (

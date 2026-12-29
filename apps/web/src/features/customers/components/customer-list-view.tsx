@@ -1,6 +1,5 @@
 'use client';
 
-import { Group } from '@mantine/core';
 import { type CustomerSummary, type LoyaltyTier, formatCurrency } from '@restaurant/shared';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -10,6 +9,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { TwoLineText } from '@/components/ui/two-line-text';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useCustomers } from '../hooks/use-customers';
 import { CustomerDrawer } from './customer-drawer';
 import { TIER_LABELS, TierBadge } from './tier-badge';
@@ -33,7 +33,7 @@ export function CustomerListView() {
   return (
     <>
       <PageHeader title="Khách hàng" />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên, số điện thoại" w={260} onSearch={(search) => updateFilters({ search })} />
         <FilterSelect
           label="Mọi hạng"
@@ -41,7 +41,7 @@ export function CustomerListView() {
           value={filters.tier}
           onChange={(tier) => updateFilters({ tier })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

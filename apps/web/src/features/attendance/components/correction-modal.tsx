@@ -1,4 +1,4 @@
-import { SimpleGrid, Text, TextInput, Textarea } from '@mantine/core';
+import { SimpleGrid, Text, Textarea } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { type AttendanceTimes, type MyShift, attendanceRequestSchema } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
@@ -6,6 +6,7 @@ import { FormModal } from '@/components/ui/form-modal';
 import { formatClock } from '@/features/workforce/components/attendance-badges';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { formatWeekday } from '@/lib/format-date';
+import { TimeInput } from '@/components/ui/time-input';
 import { attendanceApi } from '../api/attendance.api';
 
 type CorrectionValues = {
@@ -51,18 +52,8 @@ export function CorrectionModal({ shift, attendance, onClose }: CorrectionModalP
         {formatClock(attendance?.checkInAt)} - {formatClock(attendance?.checkOutAt)}
       </Text>
       <SimpleGrid cols={2}>
-        <TextInput
-          type="time"
-          label="Giờ vào đúng"
-          description="Bỏ trống nếu không sửa"
-          {...form.getInputProps('checkInTime')}
-        />
-        <TextInput
-          type="time"
-          label="Giờ ra đúng"
-          description="Bỏ trống nếu không sửa"
-          {...form.getInputProps('checkOutTime')}
-        />
+        <TimeInput label="Giờ vào đúng" description="Bỏ trống nếu không sửa" {...form.getInputProps('checkInTime')} />
+        <TimeInput label="Giờ ra đúng" description="Bỏ trống nếu không sửa" {...form.getInputProps('checkOutTime')} />
       </SimpleGrid>
       <Textarea label="Lý do" autosize minRows={2} {...form.getInputProps('reason')} />
     </FormModal>

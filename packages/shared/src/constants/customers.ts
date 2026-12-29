@@ -49,3 +49,12 @@ export const COMPLAINT_STATUS_LABELS: Record<ComplaintStatus, string> = {
   RESOLVED: 'Đã giải quyết',
   REJECTED: 'Không chấp nhận',
 };
+
+export const GENDERS = ['MALE', 'FEMALE', 'OTHER'] as const;
+export type Gender = (typeof GENDERS)[number];
+export const GENDER_LABELS: Record<Gender, string> = { MALE: 'Nam', FEMALE: 'Nữ', OTHER: 'Khác' };
+
+export const STAMPS_PER_FREE_CUP = 10;
+export const FREE_CUP_VALUE = 45_000;
+export const FREE_CUP_VALID_DAYS = 30;
+export const BIRTHDAY_GIFT = { percent: 50, maxDiscount: 40_000 } as const;

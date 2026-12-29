@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Button, Group, Select } from '@mantine/core';
+import { Badge, Button, Select } from '@mantine/core';
 import { PERMISSIONS, type UserSummary } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
 import { useState } from 'react';
@@ -10,6 +10,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { useCurrentUser, usePermissions } from '@/features/auth/hooks/use-auth';
 import { useRoleOptions } from '@/features/roles/hooks/use-roles';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useUsers } from '../hooks/use-users';
 import { ResetPasswordModal } from './reset-password-modal';
 import { UserFormModal } from './user-form-modal';
@@ -71,7 +72,7 @@ export function UserListView() {
           )
         }
       />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên hoặc số điện thoại" onSearch={(search) => updateFilters({ search })} />
         <Select
           aria-label="Vai trò"
@@ -81,7 +82,7 @@ export function UserListView() {
           value={filters.roleId ? String(filters.roleId) : null}
           onChange={(value) => updateFilters({ roleId: value ? Number(value) : undefined })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

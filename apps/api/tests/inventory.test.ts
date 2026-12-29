@@ -219,6 +219,20 @@ describe('kho, công thức và kiểm kê', () => {
     expect(await assertLedgerMatches()).toEqual([]);
   });
 
+  it('thẻ công thức trả đúng tồn kho và quy cách của từng nguyên liệu', async () => {
+    const product = await prisma.product.findFirstOrThrow({ where: { name: 'Trà sữa trân châu' } });
+    const url = `/api/recipes/${product.id}/supplies?warehouseId=${warehouseId}`;
+    const { body } = await manager.get(url).expect(200);
+    const tea = await getItemId('TRA-DEN');
+    const supply = body.find(({ item }: { item: { id: number } }) => item.id === tea);
+    expect(supply).toMatchObject({
+      units: [{ name: 'gói', factor: 500 }],
+      quantity: (await getStock(manager, warehouseId, tea)).quantity,
+    });
+    expect(supply.unitCost).toBeGreaterThan(0);
+    expectError(await staff.get(url), 403, 'FORBIDDEN');
+  });
+
   it('sửa công thức tạo phiên bản mới, chỉ admin sửa được', async () => {
     const product = await prisma.product.findFirstOrThrow({ where: { name: 'Bánh tiramisu' } });
     const url = `/api/recipes/${product.id}`;

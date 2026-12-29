@@ -1,9 +1,9 @@
-import { Radio, Stack, TextInput } from '@mantine/core';
+import { Radio, Stack } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { type ScheduleQuery, type ScheduleSource, addDays, toStoreDateTime } from '@restaurant/shared';
 import { FormModal } from '@/components/ui/form-modal';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
-import { fromDateTimeInput, toDateTimeInput } from '@/lib/format-date';
+import { DateTimeInput } from '@/components/ui/date-time-input';
 import { scheduleApi } from '../api/schedule.api';
 
 const SOURCES: { value: ScheduleSource; label: string; description: string }[] = [
@@ -30,7 +30,7 @@ interface CreateScheduleModalProps extends ScheduleQuery {
 
 export function CreateScheduleModal({ branchId, weekStart, onClose }: CreateScheduleModalProps) {
   const form = useForm<CreateScheduleValues>({
-    initialValues: { source: 'TEMPLATE', deadline: toDateTimeInput(getDefaultDeadline(weekStart)) },
+    initialValues: { source: 'TEMPLATE', deadline: getDefaultDeadline(weekStart) },
     validate: { deadline: (value) => (value ? null : 'Chọn hạn đăng ký') },
   });
   const create = useWorkforceFormMutation(form, {
@@ -39,7 +39,7 @@ export function CreateScheduleModal({ branchId, weekStart, onClose }: CreateSche
         branchId,
         weekStart,
         source,
-        registrationDeadline: fromDateTimeInput(deadline).toISOString(),
+        registrationDeadline: deadline,
       }),
     successMessage: 'Đã tạo lịch',
     onSuccess: onClose,
@@ -59,7 +59,7 @@ export function CreateScheduleModal({ branchId, weekStart, onClose }: CreateSche
           ))}
         </Stack>
       </Radio.Group>
-      <TextInput type="datetime-local" label="Hạn đăng ký ca" {...form.getInputProps('deadline')} />
+      <DateTimeInput label="Hạn đăng ký ca" {...form.getInputProps('deadline')} />
     </FormModal>
   );
 }

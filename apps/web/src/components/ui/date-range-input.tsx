@@ -12,12 +12,12 @@ export function DateRangeInput({ from, to, onChange }: DateRangeInputProps) {
       <DateInput
         aria-label="Từ ngày"
         value={from}
-        onChange={({ currentTarget: { value } }) => value && onChange({ from: value, to: value > to ? value : to })}
+        onChange={(value) => value && onChange({ from: value, to: value > to ? value : to })}
       />
       <DateInput
         aria-label="Đến ngày"
         value={to}
-        onChange={({ currentTarget: { value } }) => value && onChange({ from: value < from ? value : from, to: value })}
+        onChange={(value) => value && onChange({ from: value < from ? value : from, to: value })}
       />
     </>
   );

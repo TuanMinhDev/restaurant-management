@@ -7,6 +7,7 @@ export const normalizeIp = (address: string) => address.replace(MAPPED_PREFIX, '
 const getFamily = (address: string) => (isIP(address) === 6 ? 'ipv6' : 'ipv4');
 
 export function isIpAllowed(ipAddress: string | null, networks: { address: string }[]) {
+  if (networks.length === 0) return true;
   if (!ipAddress || !isIP(normalizeIp(ipAddress))) return false;
   const ip = normalizeIp(ipAddress);
   const allowed = new BlockList();

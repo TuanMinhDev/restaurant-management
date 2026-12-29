@@ -1,6 +1,6 @@
 'use client';
 
-import { Group, Select, TextInput } from '@mantine/core';
+import { Select } from '@mantine/core';
 import type { AuditEntry, AuditQuery } from '@restaurant/shared';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -8,6 +8,8 @@ import { type Column, DataTable } from '@/components/ui/data-table';
 import { SearchInput } from '@/components/ui/search-input';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { DateInput } from '@/components/ui/date-input';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useAuditLogs } from '../hooks/use-audit-logs';
 import { ENTITY_LABELS, getActionLabel } from '../lib';
 import { AuditDetailModal } from './audit-detail-modal';
@@ -33,7 +35,7 @@ export function AuditLogView() {
   return (
     <>
       <PageHeader title="Nhật ký hệ thống" />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên người thực hiện" onSearch={(actor) => updateFilters({ actor })} />
         <Select
           aria-label="Đối tượng"
@@ -43,19 +45,21 @@ export function AuditLogView() {
           value={filters.entity ?? null}
           onChange={(entity) => updateFilters({ entity: entity ?? undefined })}
         />
-        <TextInput
-          type="date"
+        <DateInput
           aria-label="Từ ngày"
+          placeholder="Từ ngày"
+          clearable
           value={filters.from ?? ''}
-          onChange={(event) => updateFilters({ from: event.currentTarget.value || undefined })}
+          onChange={(value) => updateFilters({ from: value || undefined })}
         />
-        <TextInput
-          type="date"
+        <DateInput
           aria-label="Đến ngày"
+          placeholder="Đến ngày"
+          clearable
           value={filters.to ?? ''}
-          onChange={(event) => updateFilters({ to: event.currentTarget.value || undefined })}
+          onChange={(value) => updateFilters({ to: value || undefined })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

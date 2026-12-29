@@ -2,6 +2,8 @@ import {
   type RecipeDetail,
   type RecipeLine,
   type RecipeSummary,
+  type RecipeSupply,
+  getGrossQuantity,
   type productQuerySchema,
   type recipeSchema,
 } from '@restaurant/shared';
@@ -12,10 +14,11 @@ import { invalidField, notFound } from '../../lib/app-error';
 import type { AuthContext } from '../../lib/auth-context';
 import { toPageArgs, toPaginated } from '../../lib/pagination';
 import { recordAudit } from '../audit/audit.service';
-import { itemReferenceSelect } from '../inventory/inventory.mapper';
+import { itemReferenceSelect, toItemReference } from '../inventory/inventory.mapper';
 import { getActiveItems } from '../inventory/item.service';
-import { optionGroupInclude } from '../menu/menu.mapper';
-import { getDefaultOptionNames, getGrossQuantity } from './recipe.calculator';
+import { getWarehouse } from '../inventory/warehouse.policy';
+import { optionGroupInclude, toOptionGroup } from '../menu/menu.mapper';
+import { getDefaultOptionNames } from './recipe.calculator';
 
 const recipeInclude = {
   createdBy: { select: { fullName: true } },
@@ -65,6 +68,7 @@ const toSummary = (
   return {
     productId: product.id,
     productName: product.name,
+    imageUrl: product.imageUrl,
     categoryName: product.category.name,
     price: product.basePrice,
     version: recipe?.version ?? null,
@@ -107,6 +111,7 @@ export async function getRecipe(productId: number): Promise<RecipeDetail> {
   return {
     ...toSummary(costs, product),
     optionNames: [...new Set(product.optionGroups.flatMap(({ options }) => options.map(({ name }) => name)))],
+    optionGroups: product.optionGroups.map((group) => toOptionGroup(group)),
     versions: product.recipes.map((recipe) => ({
       version: recipe.version,
       isCurrent: recipe.isCurrent,
@@ -116,6 +121,23 @@ export async function getRecipe(productId: number): Promise<RecipeDetail> {
       items: recipe.items.map((line) => toLine(costs, line)),
     })),
   };
+}
+
+export async function listSupplies(auth: AuthContext, productId: number, warehouseId: number): Promise<RecipeSupply[]> {
+  await getWarehouse(auth, warehouseId);
+  const [items, costs] = await Promise.all([
+    prisma.inventoryItem.findMany({
+      where: { recipeItems: { some: { recipe: { productId, isCurrent: true } } } },
+      include: { units: { orderBy: { factor: 'asc' } }, balances: { where: { warehouseId } } },
+    }),
+    getItemCosts(),
+  ]);
+  return items.map((item) => ({
+    item: toItemReference(item),
+    units: item.units.map(({ name, factor }) => ({ name, factor: Number(factor) })),
+    unitCost: costs.get(item.id) ?? 0,
+    quantity: Number(item.balances[0]?.quantity ?? 0),
+  }));
 }
 
 export async function saveRecipe(auth: AuthContext, productId: number, input: z.output<typeof recipeSchema>) {

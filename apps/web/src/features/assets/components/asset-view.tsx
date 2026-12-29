@@ -1,6 +1,6 @@
 'use client';
 
-import { Group, Text } from '@mantine/core';
+import { Text } from '@mantine/core';
 import { ASSET_STATUS_LABELS, type Asset, type AssetStatus, formatCurrency } from '@restaurant/shared';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -13,6 +13,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDay } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useAssets } from '../hooks/use-assets';
 import { AssetDetailModal } from './asset-detail-modal';
 import { AssetFormModal } from './asset-form-modal';
@@ -48,7 +49,7 @@ export function AssetView() {
         title="Thiết bị"
         actions={requiredBranch && <AddButton onClick={() => setIsCreating(true)}>Thêm thiết bị</AddButton>}
       />
-      <Group mb="md">
+      <FilterBar>
         <SearchInput placeholder="Tên, mã, nhóm" w={220} onSearch={(search) => updateFilters({ search })} />
         <WorkBranchSelect allowAll />
         <FilterSelect
@@ -57,7 +58,7 @@ export function AssetView() {
           value={filters.status}
           onChange={(status) => updateFilters({ status })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

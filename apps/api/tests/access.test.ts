@@ -49,7 +49,13 @@ describe('phân quyền theo vai trò và chi nhánh', () => {
     const other = supertest.agent(app);
     await other
       .post('/api/auth/register')
-      .send({ fullName: 'Khách khác', phone: '0911000111', password: 'matkhau123' })
+      .send({
+        fullName: 'Khách khác',
+        phone: '0911000111',
+        email: 'khach.khac@example.com',
+        password: 'matkhau123',
+        confirmPassword: 'matkhau123',
+      })
       .expect(204);
     expectError(await other.get(`/api/orders/${id}`), 404, 'NOT_FOUND');
     expectError(await other.post(`/api/orders/${id}/cancel`).send({ reason: 'Phá đơn' }), 404, 'NOT_FOUND');

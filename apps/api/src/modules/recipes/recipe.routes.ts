@@ -1,4 +1,4 @@
-import { PERMISSIONS, idParamSchema, productQuerySchema, recipeSchema } from '@restaurant/shared';
+import { PERMISSIONS, idParamSchema, productQuerySchema, recipeSchema, warehouseQuerySchema } from '@restaurant/shared';
 import { Router } from 'express';
 import { defineHandler } from '../../lib/define-handler';
 import { requirePermission } from '../../middlewares/authenticate';
@@ -16,6 +16,13 @@ recipeRouter.get(
   '/:id',
   canView,
   defineHandler({ params: idParamSchema }, ({ params }) => recipeService.getRecipe(params.id)),
+);
+recipeRouter.get(
+  '/:id/supplies',
+  requirePermission(PERMISSIONS.INVENTORY_VIEW),
+  defineHandler({ params: idParamSchema, query: warehouseQuerySchema }, ({ auth, params, query }) =>
+    recipeService.listSupplies(auth, params.id, query.warehouseId),
+  ),
 );
 recipeRouter.put(
   '/:id',

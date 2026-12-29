@@ -1,0 +1,15 @@
+.photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+
+  @media (max-width: $mantine-breakpoint-md) {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.lines {
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 14px;
+}

@@ -1,3 +1,4 @@
+import type { Gender } from '../constants/customers';
 import type { PermissionCode } from '../constants/permissions';
 import type { Reference } from './api';
 
@@ -6,6 +7,8 @@ export interface CurrentUser {
   fullName: string;
   phone: string;
   email: string | null;
+  gender: Gender | null;
+  birthday: string | null;
   roles: string[];
   permissions: PermissionCode[];
   hasAllBranches: boolean;

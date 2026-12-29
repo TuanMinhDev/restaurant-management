@@ -3,8 +3,9 @@
 import { Box, Button, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/empty-state';
-import { DrinkIllustration } from '@/features/menu/components/drink-illustration';
+import { ProductImage } from '@/features/menu/components/product-image';
 import { SummaryRow } from '@/components/ui/summary-row';
+import { StampHint } from '@/features/promotions/components/stamp-hint';
 import { ROUTES } from '@/config/routes';
 import { useCartStore } from '@/stores/cart.store';
 import { useCart } from '../hooks/use-cart';
@@ -20,8 +21,12 @@ export function CartSummary({ onCheckout }: { onCheckout?: () => void }) {
         title="Giỏ hàng trống"
         description="Chọn món trong thực đơn để thêm vào đây."
         picture={
-          <Box w={120} h={120} style={{ overflow: 'hidden', borderRadius: '50%' }}>
-            <DrinkIllustration name="Trà đào" />
+          <Box
+            w={120}
+            h={120}
+            style={{ overflow: 'hidden', borderRadius: '50%', background: 'var(--app-photo-background)' }}
+          >
+            <ProductImage name="Trà đào" imageUrl={null} />
           </Box>
         }
       />
@@ -34,6 +39,7 @@ export function CartSummary({ onCheckout }: { onCheckout?: () => void }) {
     <Stack gap="sm">
       <CartLineList lines={lines} onQuantityChange={setQuantity} />
       <SummaryRow label="Tạm tính" amount={subtotal} isTotal />
+      <StampHint />
       {branch && fulfilment === 'DELIVERY' && <DeliveryGoal rules={branch} subtotal={subtotal} />}
       {hasProblem && (
         <Text size="xs" c="red.8">

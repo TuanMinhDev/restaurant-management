@@ -1,59 +1,39 @@
 .page {
   display: grid;
+  grid-template-rows: auto 1fr;
   min-height: 100dvh;
   background: #fff;
 
   @media (min-width: $mantine-breakpoint-md) {
+    grid-template-rows: none;
     grid-template-columns: 1.1fr 1fr;
   }
 }
 
 .poster {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   overflow: hidden;
-  background: var(--mantine-color-pea-7);
+  min-height: 220px;
+  background:
+    linear-gradient(180deg, rgb(238 243 233 / 94%), rgb(238 243 233 / 0%) 46%),
+    url('/hero.webp') 90% center / cover;
 
   @media (min-width: $mantine-breakpoint-md) {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    min-height: 100dvh;
   }
 }
 
 .slogan {
-  padding: 56px 56px 0;
-  color: #fff;
-  font-size: clamp(40px, 4.8vw, 72px);
+  padding: 28px 24px 16px;
+  color: var(--mantine-color-brand-9);
+  font-size: 34px;
   line-height: 1.15;
-}
 
-.drinks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  align-items: end;
-  padding-inline: 56px;
-}
-
-.drink {
-  height: 50vh;
-  padding-top: 7vh;
-  background: var(--mantine-color-guava-3);
-  border-radius: 999px 999px 0 0;
-
-  &:nth-child(2) {
-    height: 62vh;
-    background: var(--mantine-color-turmeric-3);
-  }
-
-  &:nth-child(3) {
-    background: #cfe08a;
-  }
-
-  svg {
-    width: calc(100% + 40px);
-    height: auto;
-    margin-left: -20px;
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 56px 56px 0;
+    font-size: clamp(40px, 4.8vw, 72px);
   }
 }
 
@@ -61,8 +41,13 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    justify-content: center;
+  }
+
   max-width: 440px;
   margin-inline: auto;
   padding: 32px 24px;

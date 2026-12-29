@@ -1,4 +1,4 @@
-import { Select, SimpleGrid, TextInput, Textarea } from '@mantine/core';
+import { Select, SimpleGrid, Textarea } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import {
   ADJUSTMENT_KIND_LABELS,
@@ -12,6 +12,7 @@ import { FormModal } from '@/components/ui/form-modal';
 import { MoneyInput } from '@/components/ui/money-input';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { labelsToOptions, toOptions } from '@/lib/to-options';
+import { MonthInput } from '@/components/ui/month-input';
 import { payrollApi } from '../api/payroll.api';
 
 type AdjustmentFormValues = {
@@ -77,7 +78,7 @@ export function AdjustmentFormModal({ branches, employees, onClose }: Adjustment
           {...form.getInputProps('kind')}
         />
         <MoneyInput label="Số tiền" {...form.getInputProps('amount')} />
-        <TextInput type="month" label="Tính vào lương tháng" {...form.getInputProps('month')} />
+        <MonthInput label="Tính vào lương tháng" {...form.getInputProps('month')} />
         {branches.length > 1 && (
           <Select
             label="Chi nhánh"

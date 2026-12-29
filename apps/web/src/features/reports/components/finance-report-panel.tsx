@@ -1,4 +1,4 @@
-import { Alert, Grid, Group, SimpleGrid, Text } from '@mantine/core';
+import { Alert, Grid, SimpleGrid, Text } from '@mantine/core';
 import {
   EXPENSE_CATEGORY_LABELS,
   type FinanceReport,
@@ -17,6 +17,7 @@ import { SummaryTable } from '@/components/ui/summary-table';
 import { WorkBranchSelect } from '@/features/branches/components/work-branch-select';
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { type ExcelColumn, downloadExcel } from '@/lib/download-excel';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useFinanceReport } from '../hooks/use-reports';
 import { describeChange, formatRate } from '../lib';
 
@@ -85,7 +86,9 @@ function FinanceContent({ report }: { report: FinanceReport }) {
         <Grid.Col span={12}>
           <Alert color="turmeric" title="Số liệu tháng này chưa đủ">
             {missingPayrolls.length > 0 && <Text size="sm">Chưa duyệt bảng lương: {missingPayrolls.join(', ')}.</Text>}
-            {pendingExpenses > 0 && <Text size="sm">Còn {pendingExpenses} khoản chi chờ duyệt, chưa được tính.</Text>}
+            {pendingExpenses > 0 && (
+              <Text size="sm">Còn {formatCurrency(pendingExpenses)} khoản chi chờ duyệt, chưa được tính.</Text>
+            )}
           </Alert>
         </Grid.Col>
       )}
@@ -148,7 +151,7 @@ export function FinanceReportPanel() {
   const query = useFinanceReport({ month, branchId: selectedId ?? undefined });
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <MonthInput value={month} onChange={setMonth} />
         {query.data && (
@@ -163,7 +166,7 @@ export function FinanceReportPanel() {
             }
           />
         )}
-      </Group>
+      </FilterBar>
       <QueryState query={query}>{(report) => <FinanceContent report={report} />}</QueryState>
     </>
   );

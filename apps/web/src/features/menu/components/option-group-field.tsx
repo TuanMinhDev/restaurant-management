@@ -31,7 +31,7 @@ export function OptionGroupField({ group, selectedIds, onChange }: OptionGroupFi
             key={value}
             value={value}
             size="md"
-            variant="outline"
+            variant="light"
             disabled={!option.isAvailable || (isFull && !values.includes(value))}
           >
             {getLabel(option)}

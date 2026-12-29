@@ -28,6 +28,7 @@ export interface Category {
   name: string;
   sortOrder: number;
   isActive: boolean;
+  isDrink: boolean;
   productCount: number;
 }
 

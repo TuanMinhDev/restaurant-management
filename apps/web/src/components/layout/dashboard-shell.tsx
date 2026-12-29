@@ -47,8 +47,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       </AppShell.Header>
       <AppShell.Navbar p="sm" className={classes.navbar}>
         <Group justify="space-between" px="xs" pt={4} pb="lg">
-          <BrandLink href={ROUTES.dashboard} c="white" />
-          <Burger opened onClick={close} hiddenFrom="md" size="sm" color="white" aria-label="Đóng menu" />
+          <BrandLink href={ROUTES.dashboard} />
+          <Burger opened onClick={close} hiddenFrom="md" size="sm" aria-label="Đóng menu" />
         </Group>
         <AppShell.Section grow component={ScrollArea} type="scroll">
           {user &&

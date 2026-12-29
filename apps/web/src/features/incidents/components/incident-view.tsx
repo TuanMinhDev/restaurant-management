@@ -1,6 +1,5 @@
 'use client';
 
-import { Group } from '@mantine/core';
 import { INCIDENT_KIND_LABELS, INCIDENT_STATUS_LABELS, type Incident, type IncidentStatus } from '@restaurant/shared';
 import { useState } from 'react';
 import { PageHeader } from '@/components/layout/page-header';
@@ -12,6 +11,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useListParams } from '@/hooks/use-list-params';
 import { formatDateTime } from '@/lib/format-date';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { useIncidents } from '../hooks/use-incidents';
 import { IncidentSeverityBadge, IncidentStatusBadge } from './incident-badges';
 import { IncidentDetailModal } from './incident-detail-modal';
@@ -51,7 +51,7 @@ export function IncidentView() {
         title="Sự cố"
         actions={requiredBranch && <AddButton onClick={() => setIsReporting(true)}>Báo sự cố</AddButton>}
       />
-      <Group mb="md">
+      <FilterBar>
         <WorkBranchSelect allowAll />
         <FilterSelect
           label="Mọi trạng thái"
@@ -59,7 +59,7 @@ export function IncidentView() {
           value={filters.status}
           onChange={(status) => updateFilters({ status })}
         />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

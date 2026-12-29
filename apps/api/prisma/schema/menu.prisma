@@ -14,6 +14,7 @@ model Category {
   name      String    @unique @db.VarChar(80)
   sortOrder Int       @default(0) @map("sort_order")
   isActive  Boolean   @default(true) @map("is_active")
+  isDrink   Boolean   @default(true) @map("is_drink")
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   products  Product[]

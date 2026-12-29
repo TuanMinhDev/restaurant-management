@@ -18,6 +18,7 @@ import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useWorkforceFormMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { createUuid } from '@/lib/create-uuid';
 import { labelsToOptions, toOptions } from '@/lib/to-options';
+import { MonthInput } from '@/components/ui/month-input';
 import { payrollApi } from '../api/payroll.api';
 
 type SalaryFormValues = {
@@ -71,7 +72,7 @@ export function SalaryFormModal({ salary, branchId, onClose }: SalaryFormModalPr
           data={toOptions(branches)}
           {...form.getInputProps('branchId')}
         />
-        <TextInput type="month" label="Áp dụng từ tháng" {...form.getInputProps('effectiveFrom')} />
+        <MonthInput label="Áp dụng từ tháng" {...form.getInputProps('effectiveFrom')} />
         <Select
           label="Cách tính"
           allowDeselect={false}

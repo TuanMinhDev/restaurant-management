@@ -1,4 +1,3 @@
-import { Group } from '@mantine/core';
 import type { ReviewInput, ShiftSwap } from '@restaurant/shared';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { PendingFilter } from '@/components/ui/pending-filter';
@@ -7,6 +6,7 @@ import { WorkBranchSelect } from '@/features/branches/components/work-branch-sel
 import { useWorkBranch } from '@/features/branches/hooks/use-branches';
 import { useWorkforceMutation } from '@/features/workforce/hooks/use-workforce-mutation';
 import { useListParams } from '@/hooks/use-list-params';
+import { FilterBar } from '@/components/ui/filter-bar';
 import { swapApi } from '../api/swap.api';
 import { useSwaps } from '../hooks/use-swaps';
 import { swapColumns } from './swap-columns';
@@ -32,10 +32,10 @@ export function SwapReviewPanel() {
   ];
   return (
     <>
-      <Group mb="md">
+      <FilterBar>
         <PendingFilter isPending={filters.isPending} onChange={(isPending) => updateFilters({ isPending })} />
         <WorkBranchSelect allowAll />
-      </Group>
+      </FilterBar>
       <DataTable
         query={query}
         columns={columns}

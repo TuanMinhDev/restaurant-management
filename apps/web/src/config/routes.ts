@@ -8,6 +8,8 @@ export const ROUTES = {
   account: '/account',
   rewards: '/rewards',
   reservations: '/reservations',
+  photoCredits: '/photo-credits',
+  networkAddress: '/my-ip',
   dashboard: '/dashboard',
   dashboardOrders: '/dashboard/orders',
   dashboardOrder: (id: number) => `/dashboard/orders?orderId=${id}`,
