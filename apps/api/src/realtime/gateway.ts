@@ -1,7 +1,12 @@
 import type { Server as HttpServer } from 'node:http';
-import { type MenuChangedPayload, type OrderChangedPayload, PERMISSIONS, REALTIME_EVENTS } from '@restaurant/shared';
+import {
+  type MenuChangedPayload,
+  type OrderChangedPayload,
+  PERMISSIONS,
+  REALTIME_EVENTS,
+  REALTIME_PATH,
+} from '@restaurant/shared';
 import { Server } from 'socket.io';
-import { env } from '../config/env';
 import { logger } from '../config/logger';
 import { type AuthContext, can } from '../lib/auth-context';
 import { SESSION_COOKIE, resolveSession } from '../modules/auth/session.service';
@@ -21,7 +26,7 @@ function getRooms(auth: AuthContext): string[] {
 }
 
 export function startRealtime(server: HttpServer) {
-  io = new Server(server, { cors: { origin: env.WEB_ORIGIN, credentials: true } });
+  io = new Server(server, { path: REALTIME_PATH, addTrailingSlash: false });
   io.use(async (socket, next) => {
     try {
       const token = readCookie(socket.handshake.headers.cookie, SESSION_COOKIE);

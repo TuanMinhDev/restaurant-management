@@ -10,7 +10,7 @@ const server = createServer(createApp());
 const io = startRealtime(server);
 const stopReminderJob = startReminderJob();
 
-server.listen(env.API_PORT, () => logger.info(`API đang chạy tại http://localhost:${env.API_PORT}`));
+server.listen(env.PORT, () => logger.info(`API đang chạy tại http://localhost:${env.PORT}`));
 
 async function shutdown() {
   stopReminderJob();

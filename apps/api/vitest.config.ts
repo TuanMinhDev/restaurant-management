@@ -1,12 +1,6 @@
-import 'dotenv/config';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
-
-const databaseUrl = process.env.TEST_DATABASE_URL ?? '';
-
-if (!new URL(databaseUrl).pathname.endsWith('_test')) {
-  throw new Error('TEST_DATABASE_URL phải trỏ tới database có tên kết thúc bằng _test');
-}
+import { TEST_DATABASE_URL } from './local-database';
 
 export default defineConfig({
   cacheDir: path.join(import.meta.dirname, '../../node_modules/.vite'),
@@ -21,12 +15,9 @@ export default defineConfig({
     hookTimeout: 30_000,
     env: {
       NODE_ENV: 'test',
-      DATABASE_URL: databaseUrl,
+      DATABASE_URL: TEST_DATABASE_URL,
       WEB_ORIGIN: 'http://localhost:3100',
-      CLOUDINARY_CLOUD_NAME: 'demo',
-      CLOUDINARY_API_KEY: 'test-key',
-      CLOUDINARY_API_SECRET: 'test-secret',
-      CLOUDINARY_FOLDER: 'test',
+      CLOUDINARY_URL: 'cloudinary://test-key:test-secret@demo',
     },
   },
 });

@@ -2,14 +2,15 @@ import { z } from 'zod';
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  API_PORT: z.coerce.number().int().default(4000),
-  WEB_ORIGIN: z.url(),
+  PORT: z.coerce.number().int().default(4000),
+  WEB_ORIGIN: z.url().default('http://localhost:3100'),
   DATABASE_URL: z.string().startsWith('mysql://'),
   TRUSTED_PROXIES: z.string().default('loopback'),
-  CLOUDINARY_CLOUD_NAME: z.string().default(''),
-  CLOUDINARY_API_KEY: z.string().default(''),
-  CLOUDINARY_API_SECRET: z.string().default(''),
-  CLOUDINARY_FOLDER: z.string().default('drink-shop'),
+  CLOUDINARY_URL: z
+    .string()
+    .regex(/^cloudinary:\/\/[^:]+:[^@]+@[^/?]+$/, 'Phải có dạng cloudinary://API_KEY:API_SECRET@CLOUD_NAME')
+    .or(z.literal(''))
+    .default(''),
 });
 
 const result = envSchema.safeParse(process.env);

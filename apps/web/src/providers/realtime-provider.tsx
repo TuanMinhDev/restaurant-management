@@ -1,4 +1,4 @@
-import { type OrderChangedPayload, REALTIME_EVENTS } from '@restaurant/shared';
+import { type OrderChangedPayload, REALTIME_EVENTS, REALTIME_PATH } from '@restaurant/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useEffect } from 'react';
 import { io } from 'socket.io-client';
@@ -14,7 +14,6 @@ import { ORDER_LINKED_KEYS, SERVICE_KEYS } from '@/features/service/api/service.
 import { WORKFORCE_KEYS } from '@/features/workforce/api/workforce.keys';
 
 const STAFF_KEYS = [...WORKFORCE_KEYS, ...INVENTORY_KEYS, ...SERVICE_KEYS];
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
 
 export function RealtimeProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
@@ -23,7 +22,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isSuccess) return;
-    const socket = io(SOCKET_URL, { withCredentials: true });
+    const socket = io({ path: REALTIME_PATH, addTrailingSlash: false });
     let hasConnected = false;
     const invalidate = (...keys: (readonly unknown[])[]) =>
       keys.forEach((queryKey) => void queryClient.invalidateQueries({ queryKey }));

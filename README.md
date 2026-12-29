@@ -4,10 +4,10 @@ Hệ thống đặt đồ uống giao tận nơi, bán tại quầy và quản l
 
 ## Chạy lần đầu
 
-Cần Node.js 22 trở lên và Docker (có `docker-compose`).
+Cần Node.js 22.9 trở lên và Docker (có `docker-compose`).
 
 1. `npm install`
-2. Chép `.env.example` thành `.env` rồi điền. Cả dự án chỉ dùng một file `.env` này.
+2. Chép `.env.example` thành `.env` rồi điền. Chỉ có 3 dòng: database, Cloudinary, mật khẩu tài khoản mẫu.
 3. `npm run db:migrate`
 4. `npm run db:seed` nếu database còn trống và cần dữ liệu mẫu
 5. `npm run dev`
@@ -17,7 +17,7 @@ Web: http://localhost:3100. API: http://localhost:4000. MySQL trên máy: cổng
 ## Database
 
 - `DATABASE_URL` là database chính, đang dùng TiDB Cloud. Địa chỉ phải có `?sslaccept=strict` để bật kết nối mã hóa.
-- MySQL trong Docker (`npm run db:up`) chỉ dùng để chạy test và tạo migration mới. Muốn chạy app hoàn toàn trên máy thì gán `DATABASE_URL` bằng giá trị của `LOCAL_DATABASE_URL`.
+- MySQL trong Docker (`npm run db:up`) chỉ dùng để chạy test và tạo migration mới. Muốn chạy app hoàn toàn trên máy thì gán `DATABASE_URL` bằng `LOCAL_DATABASE_URL` trong [apps/api/local-database.ts](apps/api/local-database.ts).
 - `npm run db:migrate` chạy trên database chính. `npm run db:migrate:dev` chỉ chạy trên MySQL ở máy.
 
 ## Các trang chính
@@ -32,7 +32,7 @@ Web: http://localhost:3100. API: http://localhost:4000. MySQL trên máy: cổng
 
 ## Ảnh món
 
-Ảnh lưu trên Cloudinary. Lấy Cloud name, API Key và API Secret trong Dashboard của Cloudinary, điền vào các dòng `CLOUDINARY_*` trong `.env` rồi chạy lại API. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món dùng hình vẽ có sẵn.
+Ảnh lưu trên Cloudinary. Vào Dashboard của Cloudinary, mục API Keys, chép dòng `CLOUDINARY_URL` vào `.env` rồi chạy lại API. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món dùng hình vẽ có sẵn.
 
 ## Tài khoản mẫu
 
@@ -63,7 +63,15 @@ Vào Chấm công, mục Mạng và quy định, thêm địa chỉ mạng của
 - Chạy `npm run db:migrate` trước khi chạy code mới.
 - Chạy `npm run build` rồi `npm run start`. Muốn chạy riêng thì dùng `npm run start:api` và `npm run start:web`.
 - Web phải chạy bằng `npm run start:web`. File `apps/web/server.mjs` ghi lại địa chỉ mạng thật của người dùng; chạy thẳng `next start` thì địa chỉ này có thể bị giả.
-- Nếu có Nginx hoặc proxy khác đứng trước, khai báo địa chỉ của nó trong `TRUSTED_PROXIES` trong `.env`.
+- Web và API có thể chạy ở hai nơi. Biến cần khai báo:
+
+| Nơi chạy | Biến | Giá trị |
+|---|---|---|
+| Web | `API_URL` | Địa chỉ API, phải có trước khi build |
+| API | `DATABASE_URL`, `CLOUDINARY_URL` | Như trong `.env` |
+| API | `WEB_ORIGIN` | Địa chỉ web, không có dấu `/` ở cuối |
+| API | `TRUSTED_PROXIES` | Địa chỉ proxy đứng trước API, chỉ cần khi có proxy ngoài máy |
+
 - API chạy việc nhắc tự động mỗi phút trong cùng tiến trình.
 
 ## Lệnh

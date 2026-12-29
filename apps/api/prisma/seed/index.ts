@@ -12,7 +12,7 @@ async function main() {
   console.log('Đã tạo vai trò và quyền');
   if (isProduction) return;
   const password = process.env.SEED_PASSWORD;
-  if (!password) throw new Error('Thiếu SEED_PASSWORD trong apps/api/.env');
+  if (!password) throw new Error('Thiếu SEED_PASSWORD trong .env');
   const isSeeded = await seedDemo(prisma, password);
   console.log(isSeeded ? 'Đã tạo dữ liệu mẫu' : 'Đã có tài khoản, bỏ qua dữ liệu mẫu');
   if (await seedWorkforce(prisma, password)) console.log('Đã tạo nhân sự và mẫu ca');

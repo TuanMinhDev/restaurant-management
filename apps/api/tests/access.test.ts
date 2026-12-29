@@ -142,7 +142,7 @@ describe('phân quyền theo vai trò và chi nhánh', () => {
     const uploaded = await admin.post('/api/uploads/images').attach('file', png, 'a.png').expect(201);
     const [target, init] = request.mock.calls[0]!;
     const form = init?.body as FormData;
-    const signed = `folder=test&timestamp=${form.get('timestamp')}test-secret`;
+    const signed = `folder=drink-shop&timestamp=${form.get('timestamp')}test-secret`;
     request.mockImplementation(async () => new Response(null, { status: 401 }));
     const failed = await admin.post('/api/uploads/images').attach('file', png, 'a.png');
     vi.unstubAllGlobals();

@@ -5,29 +5,30 @@ import { logger } from '../config/logger';
 import { AppError } from './app-error';
 
 const UPLOAD_TIMEOUT_MS = 20_000;
+const UPLOAD_FOLDER = 'drink-shop';
 const uploadResultSchema = z.object({ secure_url: z.url() });
 
-function signParams(params: Record<string, string>) {
+function signParams(params: Record<string, string>, apiSecret: string) {
   const payload = Object.keys(params)
     .sort()
     .map((key) => `${key}=${params[key]}`)
     .join('&');
-  return createHash('sha1').update(`${payload}${env.CLOUDINARY_API_SECRET}`).digest('hex');
+  return createHash('sha1').update(`${payload}${apiSecret}`).digest('hex');
 }
 
 export async function uploadToCloudinary(content: Buffer, mimeType: string) {
-  const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, CLOUDINARY_FOLDER } = env;
-  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+  if (!env.CLOUDINARY_URL) {
     throw new AppError(503, 'IMAGE_STORAGE_NOT_CONFIGURED', 'Chưa cấu hình Cloudinary nên chưa tải ảnh lên được');
   }
-  const params = { folder: CLOUDINARY_FOLDER, timestamp: String(Math.floor(Date.now() / 1000)) };
+  const { hostname: cloudName, username: apiKey, password: apiSecret } = new URL(env.CLOUDINARY_URL);
+  const params = { folder: UPLOAD_FOLDER, timestamp: String(Math.floor(Date.now() / 1000)) };
   const body = new FormData();
-  Object.entries({ ...params, api_key: CLOUDINARY_API_KEY, signature: signParams(params) }).forEach(([key, value]) =>
+  Object.entries({ ...params, api_key: apiKey, signature: signParams(params, apiSecret) }).forEach(([key, value]) =>
     body.set(key, value),
   );
   body.set('file', new Blob([new Uint8Array(content)], { type: mimeType }));
   try {
-    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
       method: 'POST',
       body,
       signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),

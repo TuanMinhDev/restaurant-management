@@ -1,3 +1,5 @@
+export const REALTIME_PATH = '/api/realtime';
+
 export const REALTIME_EVENTS = {
   ORDER_CHANGED: 'order.changed',
   MENU_CHANGED: 'menu.changed',

@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import next from 'next';
 
 const dev = process.argv.includes('--dev');
-const port = Number(process.env.WEB_PORT ?? 3100);
+const port = 3100;
 const app = next({ dev, dir: import.meta.dirname, port, hostname: 'localhost' });
 
 function appendClientAddress(request) {
