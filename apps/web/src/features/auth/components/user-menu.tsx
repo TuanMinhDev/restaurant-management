@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Menu } from '@mantine/core';
+import { Button, Menu, Text } from '@mantine/core';
 import type { CurrentUser } from '@restaurant/shared';
 import {
   IconArmchair,
@@ -26,7 +26,9 @@ export function UserMenu({ user }: { user: CurrentUser }) {
     <Menu position="bottom-end" width={210}>
       <Menu.Target>
         <Button variant="subtle" color="dark" px="xs" rightSection={<IconChevronDown size={14} />}>
-          {user.fullName}
+          <Text inherit truncate lh={1.6} maw={{ base: 84, xs: 220 }}>
+            {user.fullName}
+          </Text>
         </Button>
       </Menu.Target>
       <Menu.Dropdown>

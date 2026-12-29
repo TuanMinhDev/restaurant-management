@@ -1,6 +1,6 @@
 'use client';
 
-import { AppShell, Burger, Group, ScrollArea } from '@mantine/core';
+import { AppShell, Box, Burger, Group, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useCurrentPath } from '@/hooks/use-route';
 import type { ReactNode } from 'react';
@@ -11,10 +11,11 @@ import { UserMenu } from '@/features/auth/components/user-menu';
 import { useCurrentUser, usePermissions } from '@/features/auth/hooks/use-auth';
 import { NotificationMenu } from '@/features/notifications/components/notification-menu';
 import { BrandLink } from './brand-link';
+import classes from './dashboard-shell.module.css';
 import { NavigationGroup } from './navigation-group';
 
 const HEADER_HEIGHT = 60;
-const NAVBAR_WIDTH = 220;
+const NAVBAR_WIDTH = 240;
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = useCurrentPath();
@@ -23,15 +24,18 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const [isOpen, { toggle, close }] = useDisclosure();
   return (
     <AppShell
+      layout="alt"
       header={{ height: HEADER_HEIGHT }}
       navbar={{ width: NAVBAR_WIDTH, breakpoint: 'md', collapsed: { mobile: !isOpen } }}
       padding={{ base: 'md', md: 'xl' }}
     >
-      <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+      <AppShell.Header className={classes.header}>
+        <Group h="100%" px={{ base: 'md', md: 'xl' }} justify="space-between" wrap="nowrap">
           <Group gap="sm" wrap="nowrap">
             <Burger opened={isOpen} onClick={toggle} hiddenFrom="md" size="sm" aria-label="Mở menu" />
-            <BrandLink href={ROUTES.dashboard} />
+            <Box hiddenFrom="md">
+              <BrandLink href={ROUTES.dashboard} isCompact />
+            </Box>
           </Group>
           {user && (
             <Group gap="xs" wrap="nowrap">
@@ -41,7 +45,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           )}
         </Group>
       </AppShell.Header>
-      <AppShell.Navbar p="sm">
+      <AppShell.Navbar p="sm" className={classes.navbar}>
+        <Group justify="space-between" px="xs" pt={4} pb="lg">
+          <BrandLink href={ROUTES.dashboard} c="white" />
+          <Burger opened onClick={close} hiddenFrom="md" size="sm" color="white" aria-label="Đóng menu" />
+        </Group>
         <AppShell.Section grow component={ScrollArea} type="scroll">
           {user &&
             getNavigation(user).map((section) => (

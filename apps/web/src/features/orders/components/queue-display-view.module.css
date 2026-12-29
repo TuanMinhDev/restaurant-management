@@ -3,7 +3,7 @@
   flex-direction: column;
   min-height: 100dvh;
   color: #fff;
-  background: var(--mantine-color-leaf-9);
+  background: var(--mantine-color-pea-9);
 }
 
 .header {
@@ -26,11 +26,11 @@
 
 .column {
   padding: 24px;
-  background: var(--mantine-color-leaf-8);
+  background: var(--mantine-color-pea-8);
   border-radius: var(--mantine-radius-md);
 
   &[data-ready] {
-    color: var(--mantine-color-leaf-9);
+    color: var(--mantine-color-pea-9);
     background: var(--mantine-color-turmeric-3);
   }
 }

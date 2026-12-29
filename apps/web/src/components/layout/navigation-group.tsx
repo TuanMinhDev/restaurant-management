@@ -3,6 +3,7 @@ import { IconChevronDown } from '@tabler/icons-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { NavigationSection } from '@/config/navigation';
+import classes from './dashboard-shell.module.css';
 
 interface NavigationGroupProps extends NavigationSection {
   pathname: string;
@@ -15,14 +16,20 @@ export function NavigationGroup({ label, items, pathname, onNavigate }: Navigati
   const isExpanded = isOpen ?? hasActiveItem;
   return (
     <Box mb="xs">
-      <UnstyledButton w="100%" px="sm" py={6} aria-expanded={isExpanded} onClick={() => setIsOpen(!isExpanded)}>
+      <UnstyledButton
+        className={classes.group}
+        w="100%"
+        px="sm"
+        py={6}
+        aria-expanded={isExpanded}
+        onClick={() => setIsOpen(!isExpanded)}
+      >
         <Group justify="space-between" wrap="nowrap">
-          <Text size="xs" c="dimmed" fw={600}>
+          <Text size="xs" fw={600}>
             {label}
           </Text>
           <IconChevronDown
             size={14}
-            color="var(--mantine-color-dimmed)"
             style={{ transform: isExpanded ? undefined : 'rotate(-90deg)', transition: 'transform 150ms' }}
           />
         </Group>
@@ -37,7 +44,7 @@ export function NavigationGroup({ label, items, pathname, onNavigate }: Navigati
             leftSection={<Icon size={18} stroke={1.75} />}
             active={pathname === href}
             onClick={onNavigate}
-            style={{ borderRadius: 'var(--mantine-radius-md)' }}
+            className={classes.link}
           />
         ))}
       </Collapse>

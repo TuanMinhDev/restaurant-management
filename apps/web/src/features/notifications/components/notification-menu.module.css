@@ -5,7 +5,7 @@
   border-top: 1px solid var(--mantine-color-gray-2);
 
   &[data-unread] {
-    background: var(--mantine-color-leaf-0);
+    background: var(--mantine-color-pea-0);
   }
 
   @mixin hover {

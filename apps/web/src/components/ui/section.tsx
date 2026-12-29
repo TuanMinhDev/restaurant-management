@@ -11,7 +11,7 @@ export function Section({ title, actions, children }: SectionProps) {
   return (
     <Paper p="md" h="100%">
       <Group justify="space-between" mb="sm">
-        <Title order={2} fz={16}>
+        <Title order={2} fz={20}>
           {title}
         </Title>
         {actions}

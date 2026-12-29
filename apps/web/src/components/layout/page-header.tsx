@@ -11,7 +11,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <Group justify="space-between" align="flex-end" mb="lg">
       <Box>
-        <Title order={1} fz={24}>
+        <Title order={1} fz={32} lh={1.15}>
           {title}
         </Title>
         {description && (

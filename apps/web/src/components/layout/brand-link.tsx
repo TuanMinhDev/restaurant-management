@@ -1,16 +1,30 @@
-import { Anchor } from '@mantine/core';
+import { Anchor, Group } from '@mantine/core';
 import Link from 'next/link';
 import { BRAND } from '@/config/brand';
+import { BrandMark } from './brand-mark';
 
 interface BrandLinkProps {
   href: string;
   c?: string;
+  isCompact?: boolean;
 }
 
-export function BrandLink({ href, c = 'leaf.8' }: BrandLinkProps) {
+export function BrandLink({ href, c = 'pea.8', isCompact }: BrandLinkProps) {
   return (
-    <Anchor component={Link} href={href} c={c} fw={800} fz={22} underline="never" lts={-0.6}>
-      {BRAND.name}
+    <Anchor component={Link} href={href} c={c} underline="never" aria-label={BRAND.name}>
+      <Group
+        component="span"
+        gap={10}
+        wrap="nowrap"
+        ff="heading"
+        fw={800}
+        fz={24}
+        lh={1}
+        style={{ whiteSpace: 'nowrap' }}
+      >
+        <BrandMark />
+        {!isCompact && BRAND.name}
+      </Group>
     </Anchor>
   );
 }

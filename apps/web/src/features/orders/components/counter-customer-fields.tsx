@@ -28,7 +28,7 @@ export function CounterCustomerFields(props: CounterCustomerFieldsProps) {
   return (
     <div>
       {!isDelivery && (
-        <UnstyledButton c="leaf.8" fz="sm" fw={600} onClick={toggle} aria-expanded={isOpen}>
+        <UnstyledButton c="pea.7" fz="sm" fw={600} onClick={toggle} aria-expanded={isOpen}>
           {isOpen ? 'Ẩn thông tin khách và ưu đãi' : 'Thêm khách, tích điểm, mã giảm giá'}
         </UnstyledButton>
       )}

@@ -2,40 +2,49 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  overflow: hidden;
+  padding: 6px;
   background: #fff;
-  border: 1px solid var(--mantine-color-gray-3);
-  border-radius: var(--mantine-radius-md);
-  transition: border-color 120ms ease;
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgb(27 33 64 / 8%);
+  transition: box-shadow 180ms ease;
 
   @mixin hover {
-    border-color: var(--mantine-color-leaf-5);
+    box-shadow: 0 12px 28px rgb(27 33 64 / 14%);
+
+    .picture {
+      transform: scale(1.06) rotate(-2deg);
+    }
   }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.55;
   }
 }
 
 .media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--mantine-color-gray-1);
+  border-radius: 17px;
+}
+
+.picture {
+  height: 100%;
+  transition: transform 220ms ease;
 }
 
 .badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 10px;
+  left: 10px;
 }
 
 .body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 12px;
+  padding: 12px 8px 8px 10px;
 }
 
 .description {
@@ -54,10 +63,10 @@
 
 .add {
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   color: #fff;
-  background: var(--mantine-color-leaf-7);
+  background: var(--mantine-color-pea-7);
   border-radius: 50%;
 }

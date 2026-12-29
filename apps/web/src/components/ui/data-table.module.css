@@ -1,4 +1,5 @@
 .header {
+  background: #f8f9fe;
   color: var(--mantine-color-dimmed);
   font-size: var(--mantine-font-size-xs);
   font-weight: 600;

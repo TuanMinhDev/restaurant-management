@@ -1,30 +1,49 @@
-type DrinkVariant = 'iced' | 'pearl' | 'fruit' | 'layered' | 'frappe' | 'cake';
+type DrinkVariant = 'iced' | 'pearl' | 'fruit' | 'layered' | 'frappe' | 'cake' | 'croissant';
 
 export interface DrinkStyle {
   variant: DrinkVariant;
   liquid: string;
   accent: string;
+  straw: string;
   background: string;
 }
 
+const PEA = '#3a52d4';
+const GUAVA = '#fb7f88';
+const MANGO = '#ffb01f';
+const LIME = '#7fae2e';
+
 const STYLES: [keywords: string[], style: DrinkStyle][] = [
-  [['bánh'], { variant: 'cake', liquid: '#c98f54', accent: '#6b3f1f', background: '#f8efe4' }],
-  [['matcha đá xay'], { variant: 'frappe', liquid: '#9dbb6d', accent: '#6c8f3d', background: '#eef4e2' }],
-  [['đá xay'], { variant: 'frappe', liquid: '#a98468', accent: '#4a3123', background: '#f3ece6' }],
-  [['matcha'], { variant: 'layered', liquid: '#8fae5b', accent: '#f4efe0', background: '#eef4e2' }],
-  [['đường đen'], { variant: 'pearl', liquid: '#f1e3cf', accent: '#5a3317', background: '#f6ede2' }],
-  [['ô long'], { variant: 'iced', liquid: '#c9955f', accent: '#e2bf95', background: '#f7eee2' }],
-  [['trà sữa'], { variant: 'pearl', liquid: '#d3a679', accent: '#3b2417', background: '#f7eee2' }],
-  [['muối', 'bạc xỉu', 'latte'], { variant: 'layered', liquid: '#7a4d2e', accent: '#f0dfc8', background: '#f3ebe3' }],
-  [['cà phê'], { variant: 'iced', liquid: '#5b3520', accent: '#86583a', background: '#f3ebe3' }],
-  [['dâu', 'dưa hấu'], { variant: 'fruit', liquid: '#ea7c7c', accent: '#d64a55', background: '#fdeeee' }],
-  [['sinh tố bơ'], { variant: 'iced', liquid: '#c3d08a', accent: '#97ab52', background: '#f1f5e2' }],
-  [['vải'], { variant: 'fruit', liquid: '#f1cdbf', accent: '#e59a8c', background: '#fdf1ec' }],
-  [['chanh'], { variant: 'fruit', liquid: '#e9e08c', accent: '#a9bd3e', background: '#f8f7df' }],
-  [['đào', 'cam', 'xoài'], { variant: 'fruit', liquid: '#f3ad4d', accent: '#e8842c', background: '#fdf3e0' }],
+  [['croissant'], { variant: 'croissant', liquid: '#eda84a', accent: '#c97a24', straw: PEA, background: '#d5dcff' }],
+  [['bánh'], { variant: 'cake', liquid: '#e2a765', accent: '#7a4524', straw: '#e8434f', background: '#ffd3d4' }],
+  [['matcha đá xay'], { variant: 'frappe', liquid: '#9cc05a', accent: '#6c9430', straw: GUAVA, background: '#dcecb2' }],
+  [['đá xay'], { variant: 'frappe', liquid: '#a9785a', accent: '#5b3520', straw: PEA, background: '#ffd9c2' }],
+  [['matcha'], { variant: 'layered', liquid: '#8dbb45', accent: '#fdf7e6', straw: GUAVA, background: '#dcecb2' }],
+  [['đường đen'], { variant: 'pearl', liquid: '#f6e4c8', accent: '#4f2a14', straw: '#7a4524', background: '#f7c795' }],
+  [['ô long'], { variant: 'iced', liquid: '#d98f45', accent: '#e2bf95', straw: PEA, background: '#ffe2a6' }],
+  [['trà sữa'], { variant: 'pearl', liquid: '#dca775', accent: '#35201a', straw: PEA, background: '#ffd98f' }],
+  [
+    ['muối', 'bạc xỉu', 'latte'],
+    { variant: 'layered', liquid: '#7b4a2b', accent: '#f8e6cc', straw: MANGO, background: '#d5dcff' },
+  ],
+  [['cà phê'], { variant: 'iced', liquid: '#6a3d22', accent: '#86583a', straw: GUAVA, background: '#d5dcff' }],
+  [['dâu', 'dưa hấu'], { variant: 'fruit', liquid: '#f9747b', accent: '#e8434f', straw: LIME, background: '#ffd3d4' }],
+  [['sinh tố bơ'], { variant: 'iced', liquid: '#bfd46f', accent: '#97ab52', straw: MANGO, background: '#e6f0b4' }],
+  [['vải'], { variant: 'fruit', liquid: '#ffc4b8', accent: '#f58a86', straw: PEA, background: '#ffe0dc' }],
+  [['chanh'], { variant: 'fruit', liquid: '#efe56b', accent: '#9cc22f', straw: LIME, background: '#f3f3a4' }],
+  [
+    ['đào', 'cam', 'xoài'],
+    { variant: 'fruit', liquid: '#ffb547', accent: '#f98a1f', straw: GUAVA, background: '#ffe2a6' },
+  ],
 ];
 
-const DEFAULT_STYLE: DrinkStyle = { variant: 'iced', liquid: '#c98a4b', accent: '#e0b27c', background: '#f7eee2' };
+const DEFAULT_STYLE: DrinkStyle = {
+  variant: 'iced',
+  liquid: '#d98f45',
+  accent: '#e0b27c',
+  straw: PEA,
+  background: '#ffe2a6',
+};
 
 export function getDrinkStyle(name: string) {
   const text = name.normalize('NFC').toLowerCase();

@@ -13,7 +13,7 @@ export function CustomerHeader() {
   const { data: user, isPending } = useCurrentUser();
   return (
     <header className={classes.header}>
-      <Container size="lg" h="100%">
+      <Container size="xl" h="100%">
         <Group h="100%" justify="space-between" wrap="nowrap">
           <BrandLink href={ROUTES.home} />
           {user && (
@@ -23,7 +23,7 @@ export function CustomerHeader() {
             </Group>
           )}
           {!user && !isPending && (
-            <Button component={Link} href={ROUTES.login} variant="light">
+            <Button component={Link} href={ROUTES.login} radius="xl">
               Đăng nhập
             </Button>
           )}

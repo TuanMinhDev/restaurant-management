@@ -1,6 +1,7 @@
 import { Badge, Box, Text, UnstyledButton } from '@mantine/core';
 import { type MenuItem, PRODUCT_LABEL_NAMES, formatCurrency } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
+import { getDrinkStyle } from '../lib/drink-style';
 import classes from './product-card.module.css';
 import { ProductImage } from './product-image';
 
@@ -19,13 +20,15 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       aria-label={`${name}, ${formatCurrency(price)}${isAvailable ? '' : ', tạm hết'}`}
     >
       <Box className={classes.media}>
-        <ProductImage name={name} imageUrl={imageUrl} />
+        <div className={classes.picture} style={{ background: getDrinkStyle(name).background }}>
+          <ProductImage name={name} imageUrl={imageUrl} />
+        </div>
         {(!isAvailable || label) && (
           <Badge
             className={classes.badge}
             variant="filled"
-            color={isAvailable ? 'turmeric.3' : 'gray.7'}
-            c={isAvailable ? 'turmeric.9' : 'white'}
+            color={isAvailable ? 'white' : 'gray.7'}
+            c={isAvailable ? 'pea.8' : 'white'}
           >
             {isAvailable && label ? PRODUCT_LABEL_NAMES[label] : 'Tạm hết'}
           </Badge>
@@ -41,10 +44,12 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
           </Text>
         )}
         <div className={classes.footer}>
-          <Text fw={700}>{formatCurrency(price)}</Text>
+          <Text ff="heading" fw={700} fz={20} lh={1} c="pea.8">
+            {formatCurrency(price)}
+          </Text>
           {isAvailable && (
             <span className={classes.add}>
-              <IconPlus size={16} />
+              <IconPlus size={18} />
             </span>
           )}
         </div>

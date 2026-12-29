@@ -1,43 +1,74 @@
 .banner {
-  padding-block: 36px 28px;
+  overflow: hidden;
   color: #fff;
-  background: var(--mantine-color-leaf-9);
+  background: var(--mantine-color-pea-7);
 }
 
 .content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  display: grid;
+  gap: 48px;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: minmax(0, 1fr) 460px;
+  }
+}
+
+.intro {
+  align-self: center;
+  padding-block: 28px;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding-block: 52px;
+  }
 }
 
 .title {
-  font-size: clamp(28px, 5vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: clamp(31px, 4.8vw, 60px);
   line-height: 1.15;
 }
 
-.details {
-  color: var(--mantine-color-leaf-1);
+.panel {
+  max-width: 580px;
+  margin-top: 24px;
+  padding: 16px;
+  color: var(--mantine-color-black);
+}
+
+.fulfilment,
+.branch {
+  flex: 1 1 220px;
 }
 
 .showcase {
   display: none;
-  gap: 12px;
 
   @media (min-width: $mantine-breakpoint-md) {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
   }
 }
 
 .drink {
-  width: 104px;
-  height: 136px;
-  overflow: hidden;
-  border-radius: 52px;
+  height: 250px;
+  padding-top: 26px;
+  background: #cfe08a;
+  border-radius: 80px 80px 0 0;
+
+  svg {
+    width: calc(100% + 28px);
+    height: auto;
+    margin-left: -14px;
+  }
 
   &:nth-child(2) {
-    margin-top: 20px;
+    height: 310px;
+    background: var(--mantine-color-turmeric-3);
+  }
+
+  &:nth-child(3) {
+    height: 220px;
+    background: var(--mantine-color-guava-3);
   }
 }

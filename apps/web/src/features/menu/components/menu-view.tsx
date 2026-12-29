@@ -25,7 +25,7 @@ export function MenuView() {
   return (
     <>
       <BranchBanner branch={branch} branches={branches} />
-      <Container size="lg" className={classes.layout}>
+      <Container size="xl" className={classes.layout}>
         <QueryState query={menuQuery}>
           {(menu) => (
             <MenuSectionList
@@ -38,7 +38,7 @@ export function MenuView() {
         </QueryState>
         <Box component="aside" className={classes.aside}>
           <Paper p="md" className={classes.cart}>
-            <Title order={2} fz={18}>
+            <Title order={2} fz={22}>
               Giỏ hàng
             </Title>
             <CartSummary />

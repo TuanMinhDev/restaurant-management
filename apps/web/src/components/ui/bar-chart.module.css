@@ -41,9 +41,9 @@
 
 .bar {
   width: 100%;
-  max-width: 24px;
-  background: var(--mantine-color-leaf-7);
-  border-radius: 4px 4px 0 0;
+  max-width: 32px;
+  background: var(--mantine-color-pea-6);
+  border-radius: 6px 6px 0 0;
 }
 
 .label {

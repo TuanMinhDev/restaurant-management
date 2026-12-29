@@ -37,7 +37,7 @@ function OverviewContent({ overview }: { overview: Overview }) {
   return (
     <Grid gap="md">
       <Grid.Col span={12}>
-        <SimpleGrid cols={{ base: 1, xs: 2, lg: 4 }}>
+        <SimpleGrid cols={{ base: 2, lg: 4 }}>
           <StatCard label="Doanh thu" value={formatCurrency(overview.revenue)} />
           <StatCard label="Đơn hoàn thành" value={String(overview.completedOrders)} />
           <StatCard label="Trung bình mỗi đơn" value={formatCurrency(overview.averageOrderValue)} />

@@ -1,9 +1,11 @@
-import { Button, Group, Modal, Stack, Text, Textarea } from '@mantine/core';
+import { Box, Button, Group, Modal, Stack, Text, Textarea } from '@mantine/core';
 import { type MenuItem, calculateLineTotal, formatCurrency, getDefaultOptions } from '@restaurant/shared';
 import { useState } from 'react';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import type { CartItem } from '@/features/cart/lib/cart-items';
+import { getDrinkStyle } from '../lib/drink-style';
 import { OptionGroupField } from './option-group-field';
+import { ProductImage } from './product-image';
 
 const NOTE_MAX_LENGTH = 255;
 
@@ -36,6 +38,12 @@ export function ProductOptionsModal({ product, onAdd, onClose }: ProductOptionsM
   return (
     <Modal opened onClose={onClose} title={product.name}>
       <Stack gap="lg">
+        <Box
+          h={190}
+          style={{ overflow: 'hidden', borderRadius: 18, background: getDrinkStyle(product.name).background }}
+        >
+          <ProductImage name={product.name} imageUrl={product.imageUrl} />
+        </Box>
         {product.description && (
           <Text size="sm" c="dimmed">
             {product.description}
@@ -58,9 +66,17 @@ export function ProductOptionsModal({ product, onAdd, onClose }: ProductOptionsM
           value={note}
           onChange={(event) => setNote(event.currentTarget.value)}
         />
-        <Group justify="space-between" wrap="nowrap">
+        <Group
+          justify="space-between"
+          wrap="nowrap"
+          pos="sticky"
+          bottom={0}
+          bg="white"
+          py="md"
+          mb="calc(var(--mantine-spacing-md) * -1)"
+        >
           <QuantityStepper value={quantity} onChange={setQuantity} size="lg" />
-          <Button flex={1} disabled={!isComplete} onClick={submit}>
+          <Button flex={1} size="md" disabled={!isComplete} onClick={submit}>
             Thêm {formatCurrency(calculateLineTotal(product.price, extraPrices, quantity))}
           </Button>
         </Group>

@@ -1,13 +1,14 @@
 body {
-  background: #f7f9f7;
-  color: #17211b;
+  background: #f5f7fd;
+  color: #1b2140;
+  --mantine-color-default-border: #e1e6f5;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 

@@ -94,7 +94,7 @@ interface DataTableProps<T> extends Omit<TableBodyProps<T>, 'rows'> {
 
 export function DataTable<T>({ query, onPageChange, ...table }: DataTableProps<T>) {
   return (
-    <Paper>
+    <Paper style={{ overflow: 'hidden' }}>
       <QueryState query={query}>
         {({ items, total, page, pageSize }) => (
           <>

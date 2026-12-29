@@ -19,7 +19,7 @@ function OpenSession({ session }: { session: CashSessionDetail }) {
   const { totals } = session;
   return (
     <>
-      <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }} mb="lg">
+      <SimpleGrid cols={{ base: 2, md: 4 }} mb="lg">
         <StatCard label="Tiền trong két" value={formatCurrency(totals.expectedCash)} />
         <StatCard label="Bán hàng tiền mặt" value={formatCurrency(totals.cashSales)} />
         <StatCard label="Chuyển khoản" value={formatCurrency(totals.transferSales)} />

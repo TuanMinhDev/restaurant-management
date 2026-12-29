@@ -1,85 +1,142 @@
+import { useId } from 'react';
 import { type DrinkStyle, getDrinkStyle } from '../lib/drink-style';
+import { CakeSlice, Croissant } from './pastry-illustration';
+
+const LIQUID_PATH = 'M59 78H141L129.5 174a8 8 0 0 1-8 7H78.5a8 8 0 0 1-8-7Z';
 
 const PEARLS = [
-  [44, 98],
-  [53, 101],
-  [62, 100],
-  [71, 98],
-  [48, 91],
-  [58, 93],
-  [68, 91],
+  [80, 172],
+  [94, 174],
+  [108, 173],
+  [121, 171],
+  [86, 160],
+  [101, 161],
+  [115, 159],
+  [77, 157],
 ] as const;
 
 const ICE = [
-  [44, 50, -12],
-  [60, 47, 10],
-  [50, 65, 18],
+  [68, 86, -10],
+  [95, 82, 12],
+  [114, 98, -6],
+  [79, 110, 16],
 ] as const;
 
-function Pearls({ accent }: DrinkStyle) {
-  return PEARLS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="4.2" fill={accent} />);
-}
+const SLICE_ANGLES = [0, 45, 90, 135];
 
-function IceCubes() {
-  return ICE.map(([x, y, angle]) => (
+const Pearls = ({ accent }: { accent: string }) =>
+  PEARLS.map(([x, y]) => (
+    <g key={`${x}-${y}`}>
+      <circle cx={x} cy={y} r="7.2" fill={accent} />
+      <circle cx={x - 2.5} cy={y - 2.5} r="1.9" fill="#fff" opacity="0.55" />
+    </g>
+  ));
+
+const IceCubes = () =>
+  ICE.map(([x, y, angle]) => (
     <rect
       key={`${x}-${y}`}
       x={x}
       y={y}
-      width="13"
-      height="13"
-      rx="3"
+      width="21"
+      height="21"
+      rx="5"
       fill="#fff"
-      opacity="0.38"
-      transform={`rotate(${angle} ${x + 6} ${y + 6})`}
+      fillOpacity="0.3"
+      stroke="#fff"
+      strokeOpacity="0.6"
+      strokeWidth="1.5"
+      transform={`rotate(${angle} ${x + 10} ${y + 10})`}
     />
   ));
-}
 
-function FruitSlice({ accent }: DrinkStyle) {
-  return (
-    <g>
-      <circle cx="72" cy="70" r="11" fill={accent} />
-      <circle cx="72" cy="70" r="8.5" fill="#fff" opacity="0.55" />
-      <path d="M72 62v16M64 70h16M66.5 64.5l11 11M77.5 64.5l-11 11" stroke={accent} strokeWidth="1.4" />
-    </g>
-  );
-}
+const FruitSlice = ({ x, y, radius, color }: { x: number; y: number; radius: number; color: string }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={radius} fill={color} />
+    <circle r={radius * 0.84} fill="#fff" />
+    <circle r={radius * 0.74} fill={color} opacity="0.85" />
+    {SLICE_ANGLES.map((angle) => (
+      <path
+        key={angle}
+        d={`M0 ${-radius * 0.76}V${radius * 0.76}`}
+        stroke="#fff"
+        strokeWidth="1.8"
+        transform={`rotate(${angle})`}
+      />
+    ))}
+  </g>
+);
 
-function Cup({ style }: { style: DrinkStyle }) {
-  const { variant, liquid, accent } = style;
-  const isFrappe = variant === 'frappe';
+const WhippedCream = ({ accent }: { accent: string }) => (
+  <>
+    <path d="M62 58c-4-13 8-19 14-18-1-12 12-17 18-13 3-10 18-9 19 2 11-1 17 9 12 15 10 0 15 8 12 14Z" fill="#fffdf8" />
+    <path
+      d="M74 46c12 7 38 7 52-2M88 32c8 4 18 4 25-1"
+      stroke={accent}
+      strokeWidth="4"
+      strokeLinecap="round"
+      fill="none"
+    />
+    <path d="M54 58c0-30 20-44 46-44s46 14 46 44Z" fill="#fff" opacity="0.25" />
+  </>
+);
+
+function Cup({ style, clipId }: { style: DrinkStyle; clipId: string }) {
+  const { variant, liquid, accent, straw } = style;
   return (
     <>
-      <path d="M66 6 60 40" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-      <path d="M34 34h52l-6 72a6 6 0 0 1-6 5H46a6 6 0 0 1-6-5Z" fill="#fff" opacity="0.75" />
-      <path d="M36.2 44h47.6l-5 60a4 4 0 0 1-4 4H45.2a4 4 0 0 1-4-4Z" fill={liquid} />
-      {variant === 'layered' && <path d="M38.7 74h42.6l-2.5 30a4 4 0 0 1-4 4H45.2a4 4 0 0 1-4-4Z" fill={accent} />}
-      {!isFrappe && <IceCubes />}
-      {variant === 'fruit' && <FruitSlice {...style} />}
-      {variant === 'pearl' && <Pearls {...style} />}
-      {isFrappe && <path d="M36 36c0-14 10-20 24-20s24 6 24 20Z" fill="#fffaf0" />}
-      {isFrappe && <path d="M46 26c8 6 20 6 28 0" stroke={accent} strokeWidth="3" strokeLinecap="round" fill="none" />}
-      <rect x="30" y="32" width="60" height="7" rx="3.5" fill="#fff" />
+      <ellipse cx="100" cy="188" rx="46" ry="5" fill="#1b2140" opacity="0.12" />
+      <path d="M116 6 104 60" stroke={straw} strokeWidth="9" strokeLinecap="round" />
+      {variant === 'frappe' && <WhippedCream accent={accent} />}
+      <path d="M55 60H145L132 177a10 10 0 0 1-10 9H78a10 10 0 0 1-10-9Z" fill="#fff" opacity="0.7" />
+      <clipPath id={clipId}>
+        <path d={LIQUID_PATH} />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <rect x="50" y="70" width="100" height="120" fill={liquid} />
+        {variant === 'layered' && (
+          <>
+            <path d="M50 124c16-14 30 8 50-3s32-10 50 1v70H50Z" fill={accent} opacity="0.55" />
+            <path d="M50 138c18-12 32 9 52-2s30-7 48 2v60H50Z" fill={accent} />
+          </>
+        )}
+        <path d="M103 64 92 172" stroke={straw} strokeWidth="9" opacity="0.28" />
+        {variant === 'fruit' && <FruitSlice x={84} y={148} radius={17} color={accent} />}
+        {variant !== 'frappe' && <IceCubes />}
+        {variant === 'pearl' && <Pearls accent={accent} />}
+        <path d="M118 70h30v120h-30Z" fill="#1b2140" opacity="0.06" />
+      </g>
+      <path d="M67 88 75 160" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.55" />
+      <rect x="48" y="53" width="104" height="13" rx="6.5" fill="#fff" />
+      <rect x="54" y="63" width="92" height="4" rx="2" fill="#1b2140" opacity="0.1" />
+      {variant === 'fruit' && <FruitSlice x={143} y={56} radius={21} color={accent} />}
     </>
   );
 }
 
-const CakeSlice = ({ style: { liquid, accent } }: { style: DrinkStyle }) => (
-  <>
-    <path d="M24 58 84 40a14 14 0 0 1 12 14v4Z" fill="#fffaf0" />
-    <rect x="24" y="58" width="72" height="34" rx="4" fill={liquid} />
-    <rect x="24" y="68" width="72" height="6" fill="#fffaf0" />
-    <rect x="24" y="82" width="72" height="5" fill={accent} />
-    <circle cx="72" cy="40" r="6" fill="#d64a55" />
-  </>
-);
+function Picture({ style, clipId }: { style: DrinkStyle; clipId: string }) {
+  if (style.variant === 'cake') return <CakeSlice style={style} />;
+  if (style.variant === 'croissant') return <Croissant style={style} />;
+  return <Cup style={style} clipId={clipId} />;
+}
 
-export function DrinkIllustration({ name }: { name: string }) {
+interface DrinkIllustrationProps {
+  name: string;
+  hasBackground?: boolean;
+}
+
+export function DrinkIllustration({ name, hasBackground = true }: DrinkIllustrationProps) {
+  const clipId = useId();
   const style = getDrinkStyle(name);
   return (
-    <svg viewBox="0 0 120 120" role="presentation" width="100%" height="100%" style={{ background: style.background }}>
-      {style.variant === 'cake' ? <CakeSlice style={style} /> : <Cup style={style} />}
+    <svg
+      viewBox="0 0 200 200"
+      role="presentation"
+      width="100%"
+      height="100%"
+      style={{ display: 'block', background: hasBackground ? style.background : undefined }}
+    >
+      <Picture style={style} clipId={clipId} />
     </svg>
   );
 }

@@ -1,8 +1,9 @@
 'use client';
 
-import { Button, Stack, Text } from '@mantine/core';
+import { Box, Button, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
 import { EmptyState } from '@/components/ui/empty-state';
+import { DrinkIllustration } from '@/features/menu/components/drink-illustration';
 import { SummaryRow } from '@/components/ui/summary-row';
 import { ROUTES } from '@/config/routes';
 import { useCartStore } from '@/stores/cart.store';
@@ -14,7 +15,17 @@ export function CartSummary({ onCheckout }: { onCheckout?: () => void }) {
   const { lines, subtotal, hasProblem, branch, setQuantity } = useCart();
   const fulfilment = useCartStore((state) => state.fulfilment);
   if (lines.length === 0) {
-    return <EmptyState title="Giỏ hàng trống" description="Chọn món trong thực đơn để thêm vào đây." />;
+    return (
+      <EmptyState
+        title="Giỏ hàng trống"
+        description="Chọn món trong thực đơn để thêm vào đây."
+        picture={
+          <Box w={120} h={120} style={{ overflow: 'hidden', borderRadius: '50%' }}>
+            <DrinkIllustration name="Trà đào" />
+          </Box>
+        }
+      />
+    );
   }
   const isClosed = !branch?.isOpen || !branch.isAcceptingOrders;
   const isBelowMinimum = fulfilment === 'DELIVERY' && subtotal < (branch?.minDeliverySubtotal ?? 0);
@@ -35,9 +46,11 @@ export function CartSummary({ onCheckout }: { onCheckout?: () => void }) {
         </Text>
       )}
       {isDisabled ? (
-        <Button disabled>Đặt hàng</Button>
+        <Button size="md" disabled>
+          Đặt hàng
+        </Button>
       ) : (
-        <Button component={Link} href={ROUTES.checkout} onClick={onCheckout}>
+        <Button size="md" component={Link} href={ROUTES.checkout} onClick={onCheckout}>
           Đặt hàng
         </Button>
       )}

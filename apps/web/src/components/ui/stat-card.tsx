@@ -12,7 +12,7 @@ export function StatCard({ label, value, description }: StatCardProps) {
       <Text size="sm" c="dimmed">
         {label}
       </Text>
-      <Text fz={{ base: 19, sm: 24 }} fw={700} lts={-0.5} mt={4}>
+      <Text ff="heading" fz={{ base: 19, sm: 27 }} fw={700} lh={1.2} c="pea.8" mt={4}>
         {value}
       </Text>
       {description && (
