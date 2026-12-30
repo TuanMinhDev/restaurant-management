@@ -102,3 +102,9 @@
   font-weight: 800;
   border-top: 1px solid #000;
 }
+
+.receiptNote {
+  margin: 2px 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

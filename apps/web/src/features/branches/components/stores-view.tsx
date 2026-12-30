@@ -1,7 +1,7 @@
 'use client';
 
 import { Badge, Button, Container, Group, Text, Title } from '@mantine/core';
-import { type PublicBranch, formatCurrency } from '@restaurant/shared';
+import type { PublicBranch } from '@restaurant/shared';
 import { IconClock, IconMapPin, IconMotorbike, IconPhone } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import { Mascot } from '@/components/brand/mascot';
@@ -9,30 +9,14 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { QueryState } from '@/components/ui/query-state';
 import { ROUTES } from '@/config/routes';
 import { useCartStore } from '@/stores/cart.store';
-import { usePublicBranches } from '../hooks/use-branches';
+import { useOrderingBranch } from '../hooks/use-branches';
+import { getBranchStatus, getDeliveryTerms, getMapUrl } from '../lib/branch-status';
 import classes from './stores-view.module.css';
 
 const ICON = { size: 18, stroke: 1.8 };
 
-const getMapUrl = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-
-function getStatus({ isOpen, isAcceptingOrders }: PublicBranch) {
-  if (!isOpen) return { label: 'Đã đóng cửa', color: 'gray' };
-  return isAcceptingOrders ? { label: 'Đang mở cửa', color: 'leaf' } : { label: 'Tạm ngừng nhận đơn', color: 'guava' };
-}
-
-function getDeliveryTerms({ deliveryFee, freeDeliverySubtotal, deliveryArea }: PublicBranch) {
-  return [
-    `Phí giao ${formatCurrency(deliveryFee)}`,
-    freeDeliverySubtotal !== null && `miễn phí cho đơn từ ${formatCurrency(freeDeliverySubtotal)}`,
-    deliveryArea && `giao tới ${deliveryArea}`,
-  ]
-    .filter(Boolean)
-    .join(', ');
-}
-
 function StoreCard({ branch, onOrder }: { branch: PublicBranch; onOrder: () => void }) {
-  const status = getStatus(branch);
+  const status = getBranchStatus(branch);
   return (
     <article className={classes.card}>
       <Group justify="space-between" wrap="nowrap" align="flex-start">
@@ -84,11 +68,11 @@ function StoreCard({ branch, onOrder }: { branch: PublicBranch; onOrder: () => v
 
 export function StoresView() {
   const router = useRouter();
-  const query = usePublicBranches();
-  const selectBranch = useCartStore((state) => state.selectBranch);
+  const { query, branch: current } = useOrderingBranch();
+  const moveToBranch = useCartStore((state) => state.moveToBranch);
 
   const order = (branchId: number) => {
-    selectBranch(branchId);
+    moveToBranch(current?.id ?? branchId, branchId);
     router.push(ROUTES.home);
   };
 

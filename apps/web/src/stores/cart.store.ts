@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { type CartItem, addCartItem, updateCartItem } from '@/features/cart/lib/cart-items';
+import { type CartItem, addCartItem, updateCartItem, updateCartNote } from '@/features/cart/lib/cart-items';
 
 export type Fulfilment = 'DELIVERY' | 'PICKUP';
 
@@ -14,6 +14,7 @@ interface CartState {
   setFulfilment: (fulfilment: Fulfilment) => void;
   addItem: (branchId: number, item: Omit<CartItem, 'key'>) => void;
   setQuantity: (branchId: number, key: string, quantity: number) => void;
+  setNote: (branchId: number, key: string, note: string | null) => void;
   clear: (branchId: number) => void;
 }
 
@@ -33,18 +34,19 @@ export const useCartStore = create<CartState>()(
         itemsByBranch: {},
         selectBranch: (branchId) => set({ branchId }),
         moveToBranch: (fromId, toId) =>
-          set(({ itemsByBranch }) => ({
-            branchId: toId,
-            itemsByBranch: {
-              ...itemsByBranch,
-              [toId]: itemsByBranch[fromId] ?? EMPTY,
-              [fromId]: itemsByBranch[toId] ?? EMPTY,
-            },
-          })),
+          set(({ itemsByBranch }) => {
+            const items = itemsByBranch[fromId] ?? EMPTY;
+            if (fromId === toId || items.length === 0) return { branchId: toId };
+            return {
+              branchId: toId,
+              itemsByBranch: { ...itemsByBranch, [toId]: items, [fromId]: itemsByBranch[toId] ?? EMPTY },
+            };
+          }),
         setFulfilment: (fulfilment) => set({ fulfilment }),
         addItem: (branchId, item) => updateItems(branchId, (items) => addCartItem(items, item)),
         setQuantity: (branchId, key, quantity) =>
           updateItems(branchId, (items) => updateCartItem(items, key, quantity)),
+        setNote: (branchId, key, note) => updateItems(branchId, (items) => updateCartNote(items, key, note)),
         clear: (branchId) => updateItems(branchId, () => EMPTY),
       };
     },

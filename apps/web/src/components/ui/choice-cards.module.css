@@ -1,0 +1,41 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+
+  &[data-checked] {
+    background: var(--mantine-color-brand-0);
+    border-color: var(--mantine-color-brand-6);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--mantine-color-gray-0);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  color: var(--mantine-color-gray-6);
+
+  [data-checked] & {
+    color: var(--mantine-color-brand-6);
+  }
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}

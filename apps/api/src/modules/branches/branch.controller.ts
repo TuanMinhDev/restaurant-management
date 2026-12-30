@@ -1,8 +1,11 @@
-import { acceptingOrdersSchema, branchSchema, idParamSchema } from '@restaurant/shared';
+import { acceptingOrdersSchema, branchOfferSchema, branchSchema, idParamSchema } from '@restaurant/shared';
 import { defineHandler } from '../../lib/define-handler';
+import { listBranchOffers } from '../orders/branch-offer.service';
 import * as branchService from './branch.service';
 
 export const listPublicBranches = defineHandler({}, () => branchService.listPublicBranches());
+
+export const listOffers = defineHandler({ body: branchOfferSchema }, ({ body }) => listBranchOffers(body.items));
 
 export const listBranches = defineHandler({}, ({ auth }) => branchService.listBranches(auth));
 

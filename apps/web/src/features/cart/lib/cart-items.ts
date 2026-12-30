@@ -16,6 +16,8 @@ export interface CartLine extends CartItem {
   problem: string | null;
 }
 
+export const ITEM_NOTE_MAX_LENGTH = 255;
+
 const MAX_QUANTITY = 50;
 
 const buildKey = ({ productId, optionIds, note }: Omit<CartItem, 'key'>) =>
@@ -31,6 +33,16 @@ export function addCartItem(items: CartItem[], item: Omit<CartItem, 'key'>): Car
 export function updateCartItem(items: CartItem[], key: string, quantity: number): CartItem[] {
   if (quantity <= 0) return items.filter((item) => item.key !== key);
   return items.map((item) => (item.key === key ? { ...item, quantity } : item));
+}
+
+export function updateCartNote(items: CartItem[], key: string, note: string | null): CartItem[] {
+  const target = items.find((item) => item.key === key);
+  if (!target || target.note === note) return items;
+  const next = { ...target, note, key: buildKey({ ...target, note }) };
+  const twin = items.find((item) => item.key === next.key);
+  if (!twin) return items.map((item) => (item.key === key ? next : item));
+  const quantity = Math.min(twin.quantity + target.quantity, MAX_QUANTITY);
+  return updateCartItem(updateCartItem(items, key, 0), twin.key, quantity);
 }
 
 function findProblem(item: CartItem, product: MenuItem | undefined) {

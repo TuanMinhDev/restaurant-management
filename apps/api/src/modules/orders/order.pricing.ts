@@ -13,7 +13,7 @@ const findProducts = (db: DbClient, branchId: number, productIds: number[]) =>
     include: { ...optionGroupInclude, branches: { where: { branchId } } },
   });
 
-type PricedProduct = Awaited<ReturnType<typeof findProducts>>[number];
+export type PricedProduct = Awaited<ReturnType<typeof findProducts>>[number];
 
 const menuChanged = (message: string) => conflict(message, 'MENU_CHANGED');
 
@@ -34,26 +34,31 @@ function selectOptions(product: PricedProduct, optionIds: number[], soldOut: Set
   return selected;
 }
 
+export function priceItem(
+  product: PricedProduct | undefined,
+  { productId, quantity, optionIds, note }: OrderItemInput,
+  soldOut: Set<string>,
+) {
+  if (!product) throw menuChanged('Có món không còn bán, hãy xem lại giỏ hàng');
+  if (!isSellable(product)) throw menuChanged(`Món ${product.name} hiện đã hết`);
+  const options = selectOptions(product, optionIds, soldOut);
+  const unitPrice = getBranchPrice(product);
+  const extraPrices = options.map(({ extraPrice }) => extraPrice);
+  return {
+    productId,
+    productName: product.name,
+    unitPrice,
+    quantity,
+    lineTotal: calculateLineTotal(unitPrice, extraPrices, quantity),
+    note,
+    options: { create: options },
+  };
+}
+
 export async function priceItems(db: DbClient, branchId: number, items: OrderItemInput[]) {
   const products = await findProducts(db, branchId, [...new Set(items.map(({ productId }) => productId))]);
   const soldOut = await findSoldOutOptions(db, branchId);
   const productsById = new Map(products.map((product) => [product.id, product]));
 
-  return items.map(({ productId, quantity, optionIds, note }) => {
-    const product = productsById.get(productId);
-    if (!product) throw menuChanged('Có món không còn bán, hãy xem lại giỏ hàng');
-    if (!isSellable(product)) throw menuChanged(`Món ${product.name} hiện đã hết`);
-    const options = selectOptions(product, optionIds, soldOut);
-    const unitPrice = getBranchPrice(product);
-    const extraPrices = options.map(({ extraPrice }) => extraPrice);
-    return {
-      productId,
-      productName: product.name,
-      unitPrice,
-      quantity,
-      lineTotal: calculateLineTotal(unitPrice, extraPrices, quantity),
-      note,
-      options: { create: options },
-    };
-  });
+  return items.map((item) => priceItem(productsById.get(item.productId), item, soldOut));
 }

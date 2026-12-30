@@ -18,6 +18,12 @@ export interface PublicBranch {
   isOpen: boolean;
 }
 
+export interface BranchOffer {
+  branchId: number;
+  subtotal: number;
+  missingIndexes: number[];
+}
+
 export interface Branch extends Omit<PublicBranch, 'isOpen'> {
   code: string;
   status: 'ACTIVE' | 'INACTIVE';

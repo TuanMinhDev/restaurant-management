@@ -6,6 +6,7 @@ import { SearchInput } from '@/components/ui/search-input';
 import { flyToCart } from '@/features/cart/lib/fly-to-cart';
 import type { CartItem } from '@/features/cart/lib/cart-items';
 import { useActiveSection } from '@/hooks/use-active-section';
+import { normalizeText } from '@/lib/normalize-text';
 import classes from './menu-section-list.module.css';
 import { ProductCard } from './product-card';
 import { ProductImage } from './product-image';
@@ -22,20 +23,13 @@ interface MenuSectionListProps {
   onAdd: (item: Omit<CartItem, 'key'>) => void;
 }
 
-const normalize = (value: string) =>
-  value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(/đ/gi, 'd')
-    .toLowerCase();
-
 function filterMenu(menu: MenuCategory[], search: string) {
-  const keyword = normalize(search.trim());
+  const keyword = normalizeText(search);
   if (!keyword) return menu;
   return menu
     .map((category) => ({
       ...category,
-      products: category.products.filter(({ name }) => normalize(name).includes(keyword)),
+      products: category.products.filter(({ name }) => normalizeText(name).includes(keyword)),
     }))
     .filter(({ products }) => products.length > 0);
 }

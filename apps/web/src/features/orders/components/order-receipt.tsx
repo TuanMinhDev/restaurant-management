@@ -48,8 +48,10 @@ export function OrderReceipt({ order }: { order: OrderDetail }) {
             <span>{formatCurrency(item.lineTotal)}</span>
           </div>
           <small>{item.options.map(({ optionName }) => optionName).join(', ')}</small>
+          {item.note && <p className={classes.receiptNote}>Ghi chú: {item.note}</p>}
         </div>
       ))}
+      {order.note && <p className={classes.receiptNote}>Ghi chú cả đơn: {order.note}</p>}
       {getTotals(order)
         .filter(([, amount]) => amount !== 0)
         .map(([label, amount]) => (

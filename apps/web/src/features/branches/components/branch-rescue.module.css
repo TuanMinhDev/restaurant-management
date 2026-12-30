@@ -1,0 +1,17 @@
+.panel {
+  padding: 16px;
+  background: var(--mantine-color-turmeric-0);
+  border: 1px solid var(--mantine-color-turmeric-2);
+  border-radius: 18px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+
+  & > * {
+    flex: 1 1 auto;
+  }
+}

@@ -6,6 +6,7 @@ import * as controller from './branch.controller';
 export const branchRouter = Router();
 
 branchRouter.get('/public', controller.listPublicBranches);
+branchRouter.post('/offers', controller.listOffers);
 branchRouter.get('/', requireAuth, controller.listBranches);
 branchRouter.post('/', requirePermission(PERMISSIONS.BRANCH_MANAGE), controller.createBranch);
 branchRouter.put('/:id', requirePermission(PERMISSIONS.BRANCH_MANAGE), controller.updateBranch);

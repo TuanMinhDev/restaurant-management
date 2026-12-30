@@ -11,6 +11,7 @@ import {
   countByProduct,
   resolveCart,
   updateCartItem,
+  updateCartNote,
 } from '@/features/cart/lib/cart-items';
 import { MenuSectionList } from '@/features/menu/components/menu-section-list';
 import classes from './order-builder.module.css';
@@ -73,6 +74,7 @@ export function OrderBuilder({ menu, stickyTop, children }: OrderBuilderProps) {
             <CartLineList
               lines={cart.lines}
               onQuantityChange={(key, quantity) => setItems((current) => updateCartItem(current, key, quantity))}
+              onNoteChange={(key, note) => setItems((current) => updateCartNote(current, key, note))}
             />
             {children(cart, clear)}
           </Stack>

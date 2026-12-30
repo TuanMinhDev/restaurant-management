@@ -1,8 +1,14 @@
-import { Paper, Radio, SegmentedControl, Select, Stack, Text, TextInput, Textarea } from '@mantine/core';
+import { Anchor, Select, SimpleGrid, Stack, Text, TextInput, Textarea } from '@mantine/core';
 import type { UseFormReturnType } from '@mantine/form';
-import { type PublicBranch, formatCurrency } from '@restaurant/shared';
+import type { PublicBranch } from '@restaurant/shared';
+import { IconCash, IconMotorbike, IconQrcode, IconShoppingBag } from '@tabler/icons-react';
+import { ChoiceCards } from '@/components/ui/choice-cards';
+import { Section } from '@/components/ui/section';
 import { useAddresses } from '@/features/account/hooks/use-addresses';
-import { BranchPicker } from './branch-picker';
+import { BranchRescue } from '@/features/branches/components/branch-rescue';
+import { SelectedBranch } from '@/features/branches/components/selected-branch';
+import { getDeliveryTerms, getMapUrl } from '@/features/branches/lib/branch-status';
+import type { CartLine } from '@/features/cart/lib/cart-items';
 
 export type CheckoutFormValues = {
   type: 'PICKUP' | 'DELIVERY';
@@ -16,8 +22,8 @@ export type CheckoutFormValues = {
 interface CheckoutFieldsProps {
   form: UseFormReturnType<CheckoutFormValues>;
   branch: PublicBranch;
-  isChangingBranch: boolean;
-  onBranchChange: (branch: PublicBranch) => void;
+  lines: CartLine[];
+  isLocked: boolean;
 }
 
 function SavedAddressSelect({ form }: Pick<CheckoutFieldsProps, 'form'>) {
@@ -25,6 +31,7 @@ function SavedAddressSelect({ form }: Pick<CheckoutFieldsProps, 'form'>) {
   if (addresses.length === 0) return null;
   return (
     <Select
+      size="md"
       label="Địa chỉ đã lưu"
       placeholder="Chọn để điền nhanh"
       data={addresses.map(({ id, label, address }) => ({ value: String(id), label: `${label}: ${address}` }))}
@@ -44,57 +51,101 @@ function SavedAddressSelect({ form }: Pick<CheckoutFieldsProps, 'form'>) {
 export const canReceiveTransfer = ({ bankName, bankAccountNumber, bankAccountName }: PublicBranch) =>
   Boolean(bankName && bankAccountNumber && bankAccountName);
 
-export function CheckoutFields({ form, branch, isChangingBranch, onBranchChange }: CheckoutFieldsProps) {
+const ICON = { size: 26, stroke: 1.6 };
+
+export function CheckoutFields({ form, branch, lines, isLocked }: CheckoutFieldsProps) {
   const hasBankAccount = canReceiveTransfer(branch);
-  const isPickup = form.values.type === 'PICKUP';
+  const { type } = form.values;
+  const paymentMethod = hasBankAccount ? form.values.paymentMethod : 'CASH';
   return (
     <Stack>
-      <Paper p="md">
+      <Section title="Nhận nước">
         <Stack>
-          <SegmentedControl
-            fullWidth
-            aria-label="Hình thức nhận nước"
-            data={[
-              { value: 'DELIVERY', label: 'Giao tận nơi' },
-              { value: 'PICKUP', label: 'Đến lấy' },
+          <ChoiceCards
+            label="Hình thức nhận nước"
+            value={type}
+            onChange={(value) => form.setFieldValue('type', value)}
+            choices={[
+              {
+                value: 'DELIVERY',
+                label: 'Giao tận nơi',
+                description: 'Qua Grab hoặc Xanh SM',
+                icon: <IconMotorbike {...ICON} />,
+              },
+              {
+                value: 'PICKUP',
+                label: 'Đến lấy',
+                description: 'Không mất phí giao',
+                icon: <IconShoppingBag {...ICON} />,
+              },
             ]}
-            {...form.getInputProps('type')}
           />
-          <BranchPicker value={branch} isPickup={isPickup} isChanging={isChangingBranch} onChange={onBranchChange} />
-          {!isPickup && (
+          <SelectedBranch branch={branch} isDisabled={isLocked} />
+          <BranchRescue branch={branch} lines={lines} />
+          {type === 'PICKUP' ? (
+            <Anchor href={getMapUrl(branch.address)} target="_blank" rel="noreferrer" size="sm" fw={600}>
+              Xem đường tới {branch.name}
+            </Anchor>
+          ) : (
             <>
-              <Text size="sm" c="dimmed">
-                Phí giao {formatCurrency(branch.deliveryFee)}
-                {branch.freeDeliverySubtotal !== null && `, miễn phí từ ${formatCurrency(branch.freeDeliverySubtotal)}`}
+              <Text size="sm" c="gray.7">
+                {getDeliveryTerms(branch)}
               </Text>
               <SavedAddressSelect form={form} />
               <TextInput
+                size="md"
                 label="Địa chỉ giao hàng"
                 autoComplete="street-address"
                 {...form.getInputProps('deliveryAddress')}
               />
             </>
           )}
-          <TextInput label="Tên người nhận" autoComplete="name" {...form.getInputProps('customerName')} />
-          <TextInput label="Số điện thoại" type="tel" autoComplete="tel" {...form.getInputProps('customerPhone')} />
-          <Textarea label="Ghi chú cho cửa hàng" autosize minRows={2} {...form.getInputProps('note')} />
         </Stack>
-      </Paper>
-      <Paper p="md">
-        <Radio.Group label="Thanh toán" {...form.getInputProps('paymentMethod')}>
-          <Stack gap="sm" mt="sm">
-            <Radio value="CASH" label="Tiền mặt khi nhận hàng" />
-            <Radio
-              value="BANK_TRANSFER"
-              label="Chuyển khoản"
-              description={
-                hasBankAccount ? 'Thông tin tài khoản hiện sau khi đặt' : 'Chi nhánh này chưa nhận chuyển khoản'
-              }
-              disabled={!hasBankAccount}
+      </Section>
+      <Section title="Người nhận">
+        <Stack>
+          <SimpleGrid cols={{ base: 1, sm: 2 }}>
+            <TextInput size="md" label="Tên người nhận" autoComplete="name" {...form.getInputProps('customerName')} />
+            <TextInput
+              size="md"
+              label="Số điện thoại"
+              type="tel"
+              autoComplete="tel"
+              {...form.getInputProps('customerPhone')}
             />
-          </Stack>
-        </Radio.Group>
-      </Paper>
+          </SimpleGrid>
+          <Textarea
+            size="md"
+            label="Ghi chú cho cả đơn"
+            placeholder="Ví dụ: gọi trước khi giao"
+            autosize
+            minRows={2}
+            {...form.getInputProps('note')}
+          />
+        </Stack>
+      </Section>
+      <Section title="Thanh toán">
+        <ChoiceCards
+          label="Thanh toán"
+          value={paymentMethod}
+          onChange={(value) => form.setFieldValue('paymentMethod', value)}
+          choices={[
+            {
+              value: 'CASH',
+              label: 'Tiền mặt',
+              description: 'Trả khi nhận nước',
+              icon: <IconCash {...ICON} />,
+            },
+            {
+              value: 'BANK_TRANSFER',
+              label: 'Chuyển khoản',
+              description: hasBankAccount ? 'Quét mã QR sau khi đặt' : 'Chi nhánh này chưa nhận chuyển khoản',
+              icon: <IconQrcode {...ICON} />,
+              isDisabled: !hasBankAccount,
+            },
+          ]}
+        />
+      </Section>
     </Stack>
   );
 }

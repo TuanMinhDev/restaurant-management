@@ -18,10 +18,14 @@ export const orderItemSchema = z.object({
   note: optionalText(255),
 });
 
+const orderItemsSchema = z.array(orderItemSchema).min(1, 'Đơn chưa có món').max(50);
+
+export const branchOfferSchema = z.object({ items: orderItemsSchema });
+
 export const orderFields = {
   clientRequestId: z.uuid(),
   branchId: idSchema,
-  items: z.array(orderItemSchema).min(1, 'Đơn chưa có món').max(50),
+  items: orderItemsSchema,
   expectedTotal: z.number().int().min(0),
 };
 

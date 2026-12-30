@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Container, Grid, Paper, Stack, Text, Title } from '@mantine/core';
+import { Button, Container, Grid, Paper, Stack, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { type CurrentUser, type PublicBranch, checkoutFormSchema, getDeliveryFee } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
@@ -24,7 +24,6 @@ import { useBenefits } from '@/features/promotions/hooks/use-benefits';
 import { useMyLoyalty } from '@/features/promotions/hooks/use-promotions';
 import { useCartStore } from '@/stores/cart.store';
 import { orderApi } from '../api/order.api';
-import { useChangeBranch } from '../hooks/use-change-branch';
 import { usePlaceOrder } from '../hooks/use-place-order';
 import { CheckoutFields, type CheckoutFormValues, canReceiveTransfer } from './checkout-fields';
 
@@ -56,10 +55,6 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
     },
   });
 
-  const changeBranch = useChangeBranch(branch.id, (next) => {
-    if (!canReceiveTransfer(next)) form.setFieldValue('paymentMethod', 'CASH');
-  });
-
   const isDelivery = form.values.type === 'DELIVERY';
   const isBelowMinimum = isDelivery && cart.subtotal < branch.minDeliverySubtotal;
   const deliveryFee = isDelivery ? getDeliveryFee(branch, cart.subtotal) : 0;
@@ -75,6 +70,7 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
   const submit = form.onSubmit((values) =>
     placeOrder.mutate({
       ...values,
+      paymentMethod: canReceiveTransfer(branch) ? values.paymentMethod : 'CASH',
       branchId: branch.id,
       items: toOrderItems(cart.lines),
       voucherCode: benefits.voucherCode,
@@ -87,12 +83,7 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
     <form onSubmit={submit} noValidate>
       <Grid gap="lg">
         <Grid.Col span={{ base: 12, md: 7 }}>
-          <CheckoutFields
-            form={form}
-            branch={branch}
-            isChangingBranch={changeBranch.isPending || placeOrder.isPending}
-            onBranchChange={changeBranch.mutate}
-          />
+          <CheckoutFields form={form} branch={branch} lines={cart.lines} isLocked={placeOrder.isPending} />
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 5 }}>
           <Paper p="md">
@@ -100,12 +91,7 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
               <Title order={2} fz={18}>
                 Đơn của bạn
               </Title>
-              <CartLineList lines={cart.lines} onQuantityChange={cart.setQuantity} />
-              {cart.hasProblem && (
-                <Text size="sm" c="red.8">
-                  {branch.name} không bán đủ các món này. Bỏ những món báo đỏ hoặc chọn chi nhánh khác.
-                </Text>
-              )}
+              <CartLineList lines={cart.lines} onQuantityChange={cart.setQuantity} onNoteChange={cart.setNote} />
               <VoucherField benefits={benefits} />
               <MyVoucherPicker benefits={benefits} />
               <PointsField benefits={benefits} balance={loyalty?.points ?? 0} />
@@ -118,7 +104,7 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
                 type="submit"
                 size="md"
                 loading={placeOrder.isPending}
-                disabled={cart.hasProblem || isClosed || isBelowMinimum || benefits.isBlocked || changeBranch.isPending}
+                disabled={cart.hasProblem || isClosed || isBelowMinimum || benefits.isBlocked}
               >
                 {isClosed ? 'Chi nhánh chưa nhận đơn' : 'Đặt hàng'}
               </Button>

@@ -9,7 +9,7 @@ export function useCart() {
   const branchId = branch?.id ?? null;
   const menuQuery = useBranchMenu(branchId);
   const items = useCartStore(selectBranchItems(branchId));
-  const { setQuantity, clear } = useCartStore.getState();
+  const { setQuantity, setNote, clear } = useCartStore.getState();
   const cart = useMemo(() => resolveCart(items, menuQuery.data ?? []), [items, menuQuery.data]);
 
   return {
@@ -19,6 +19,7 @@ export function useCart() {
     menuQuery,
     isReady: isReady && (branchId === null || menuQuery.isSuccess),
     setQuantity: (key: string, quantity: number) => branchId !== null && setQuantity(branchId, key, quantity),
+    setNote: (key: string, note: string | null) => branchId !== null && setNote(branchId, key, note),
     clear: () => branchId !== null && clear(branchId),
   };
 }

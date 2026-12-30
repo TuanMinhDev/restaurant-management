@@ -21,7 +21,7 @@ import classes from './menu-view.module.css';
 const HEADER_HEIGHT = 60;
 
 export function MenuView() {
-  const { query, branches, branch } = useOrderingBranch();
+  const { query, branch } = useOrderingBranch();
   const menuQuery = useBranchMenu(branch?.id ?? null);
   const addItem = useCartStore((state) => state.addItem);
   const { lines } = useCart();
@@ -32,7 +32,7 @@ export function MenuView() {
 
   return (
     <>
-      <BranchBanner branch={branch} branches={branches} />
+      <BranchBanner branch={branch} />
       {menuQuery.data && <HomeHighlights menu={menuQuery.data} branch={branch} quantities={quantities} />}
       <Container size="xl" className={classes.layout}>
         <QueryState query={menuQuery}>

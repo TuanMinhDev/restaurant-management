@@ -9,13 +9,11 @@ import {
 import { IconShoppingBagPlus } from '@tabler/icons-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
-import type { CartItem } from '@/features/cart/lib/cart-items';
+import { type CartItem, ITEM_NOTE_MAX_LENGTH } from '@/features/cart/lib/cart-items';
 import { flyToCart } from '@/features/cart/lib/fly-to-cart';
 import { OptionGroupField } from './option-group-field';
 import classes from './product-detail.module.css';
 import { ProductImage } from './product-image';
-
-const NOTE_MAX_LENGTH = 255;
 
 interface ProductDetailProps {
   product: MenuItem;
@@ -90,7 +88,7 @@ export function ProductDetail({ product, isPage, action, onAdd, onAdded }: Produ
           placeholder="Ví dụ: để riêng sữa"
           autosize
           minRows={2}
-          maxLength={NOTE_MAX_LENGTH}
+          maxLength={ITEM_NOTE_MAX_LENGTH}
           value={note}
           onChange={(event) => setNote(event.currentTarget.value)}
         />

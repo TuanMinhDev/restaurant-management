@@ -3,14 +3,16 @@ import { formatCurrency } from '@restaurant/shared';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { ProductImage } from '@/features/menu/components/product-image';
 import type { CartLine } from '../lib/cart-items';
+import { CartLineNote } from './cart-line-note';
 import classes from './cart-line-list.module.css';
 
 interface CartLineListProps {
   lines: CartLine[];
   onQuantityChange: (key: string, quantity: number) => void;
+  onNoteChange: (key: string, note: string | null) => void;
 }
 
-export function CartLineList({ lines, onQuantityChange }: CartLineListProps) {
+export function CartLineList({ lines, onQuantityChange, onNoteChange }: CartLineListProps) {
   return (
     <Stack gap={0}>
       {lines.map((line) => (
@@ -32,11 +34,6 @@ export function CartLineList({ lines, onQuantityChange }: CartLineListProps) {
                 {line.optionNames.join(', ')}
               </Text>
             )}
-            {line.note && (
-              <Text size="xs" c="dimmed">
-                Ghi chú: {line.note}
-              </Text>
-            )}
             {line.problem && (
               <Text size="xs" c="red.8" fw={600}>
                 {line.problem}
@@ -49,6 +46,11 @@ export function CartLineList({ lines, onQuantityChange }: CartLineListProps) {
                 onChange={(quantity) => onQuantityChange(line.key, quantity)}
               />
             </Box>
+            <CartLineNote
+              productName={line.productName}
+              note={line.note}
+              onChange={(note) => onNoteChange(line.key, note)}
+            />
           </Box>
         </Box>
       ))}

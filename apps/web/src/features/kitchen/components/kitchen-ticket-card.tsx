@@ -37,7 +37,7 @@ export function KitchenTicketCard({ ticket, branchId, now }: KitchenTicketCardPr
       </Group>
       {ticket.note && (
         <Text size="sm" fw={600} c="red.8" px="md" pb="sm">
-          {ticket.note}
+          Cả đơn: {ticket.note}
         </Text>
       )}
       {ticket.items.map((item) => (

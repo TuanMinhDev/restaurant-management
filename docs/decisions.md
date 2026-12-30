@@ -157,4 +157,13 @@
 ## Chọn chi nhánh ở trang đặt hàng (30/12/2026)
 
 - Khách đổi được chi nhánh ngay ở trang đặt hàng, cho cả đến lấy và giao tận nơi. Chi nhánh đang đóng hoặc tạm ngừng nhận đơn thì không chọn được.
+- Trang chỉ hiện chi nhánh đang chọn. Bấm Đổi thì mở bảng chọn có ô tìm kiếm và bộ lọc còn đủ món. Chi nhánh còn đủ món xếp trước, thiếu món xếp sau, chưa nhận đơn xếp cuối.
+- Chi nhánh đang chọn hết món hoặc chưa nhận đơn thì trang gợi ý một chi nhánh còn đủ món kèm tạm tính. Việc còn hay hết dùng chung cách kiểm tra với lúc tạo đơn, dựa vào nút Hết món của nhân viên, chưa tính theo tồn kho nguyên liệu.
+- Đổi chi nhánh ở trang chủ và trang Cửa hàng cũng mang giỏ hàng theo.
 - Đổi chi nhánh thì giỏ hàng đi theo và tính lại theo giá của chi nhánh mới. Giỏ có sẵn ở chi nhánh kia được đổi chỗ, không bị mất. Món chi nhánh mới không bán thì báo đỏ và phải bỏ ra mới đặt được.
+
+## Ghi chú theo món và ghi chú cả đơn (30/12/2026)
+
+- Mỗi món trong giỏ có ghi chú riêng, thêm và sửa được ngay trong giỏ, ở trang đặt hàng và ở màn tạo đơn của nhân viên. Cả đơn có một ghi chú chung.
+- Cùng một món nhưng ghi chú khác nhau thì nằm ở hai dòng. Sửa cho giống nhau thì hai dòng gộp lại.
+- Màn pha chế và hóa đơn in hiện cả hai loại ghi chú, tem cốc chỉ in ghi chú của món.

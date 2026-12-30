@@ -13,7 +13,7 @@ function getFields(order: OrderDetail): [string, string | null][] {
     ['Địa chỉ giao', order.deliveryAddress],
     ['Thanh toán', PAYMENT_METHOD_LABELS[order.paymentMethod]],
     ['Đặt lúc', formatDateTime(order.createdAt)],
-    ['Ghi chú', order.note],
+    ['Ghi chú cả đơn', order.note],
     ['Lý do hủy', order.cancelReason],
   ];
 }
