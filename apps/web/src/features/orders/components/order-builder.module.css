@@ -11,8 +11,14 @@
   gap: 24px;
   align-items: start;
 
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
+  }
+
   @media (min-width: $mantine-breakpoint-lg) {
     grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
   }
 }
 
@@ -26,11 +32,11 @@
   border-radius: 22px;
   box-shadow: var(--app-shadow);
 
-  @media (min-width: $mantine-breakpoint-lg) {
+  @media (min-width: $mantine-breakpoint-sm) {
     position: sticky;
   }
 
-  @media (max-width: $mantine-breakpoint-lg) {
+  @media (max-width: $mantine-breakpoint-sm) {
     max-height: none !important;
     margin-bottom: 72px;
   }
@@ -67,7 +73,7 @@
   box-shadow: 0 12px 28px rgb(10 120 173 / 40%);
   animation: lift 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
-  @media (min-width: $mantine-breakpoint-lg) {
+  @media (min-width: $mantine-breakpoint-sm) {
     display: none;
   }
 }

@@ -4,4 +4,9 @@
   gap: var(--mantine-spacing-sm);
   align-items: start;
   padding-bottom: var(--mantine-spacing-sm);
+
+  @media (min-width: $mantine-breakpoint-md) and (max-width: $mantine-breakpoint-lg) {
+    grid-template-columns: repeat(7, minmax(112px, 1fr));
+    gap: 8px;
+  }
 }

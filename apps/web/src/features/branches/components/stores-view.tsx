@@ -48,7 +48,7 @@ function StoreCard({ branch, onOrder }: { branch: PublicBranch; onOrder: () => v
         </li>
       </ul>
       <Group gap="sm" mt="auto">
-        <Button flex={1} onClick={onOrder}>
+        <Button flex={1} px="sm" onClick={onOrder}>
           Đặt nước ở đây
         </Button>
         <Button
@@ -58,6 +58,7 @@ function StoreCard({ branch, onOrder }: { branch: PublicBranch; onOrder: () => v
           rel="noreferrer"
           variant="light"
           flex={1}
+          px="sm"
         >
           Chỉ đường
         </Button>

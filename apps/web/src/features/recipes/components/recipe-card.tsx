@@ -7,11 +7,11 @@ const LOW_MARGIN_PERCENT = 50;
 
 function Figure({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <Group justify="space-between" wrap="nowrap">
-      <Text size="sm" c="dimmed">
+    <Group justify="space-between" wrap="nowrap" gap="xs">
+      <Text size="sm" c="dimmed" className={classes.figure}>
         {label}
       </Text>
-      <Text size="sm" fw={600} c={color}>
+      <Text size="sm" fw={600} c={color} className={classes.figure}>
         {value}
       </Text>
     </Group>
@@ -31,7 +31,7 @@ export function RecipeCard({ recipe, onSelect }: RecipeCardProps) {
       <Box className={classes.photo}>
         <ProductImage imageUrl={imageUrl} />
       </Box>
-      <Box p="md">
+      <Box className={classes.body}>
         <Text fw={600} mb={6}>
           {productName}
         </Text>

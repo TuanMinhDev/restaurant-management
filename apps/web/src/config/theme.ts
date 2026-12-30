@@ -80,7 +80,7 @@ export const theme = createTheme({
     SegmentedControl: SegmentedControl.extend({ defaultProps: { radius: 'xl' } }),
     Badge: Badge.extend({
       defaultProps: { variant: 'light' },
-      styles: { root: { minWidth: 'max-content' }, label: { textTransform: 'none' } },
+      styles: { root: { minWidth: 'max-content' }, label: { fontSize: 12, textTransform: 'none' } },
     }),
     Modal: Modal.extend({
       defaultProps: { centered: true, radius: 'lg', closeButtonProps: { 'aria-label': 'Đóng' } },

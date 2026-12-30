@@ -7,6 +7,7 @@ export const authRouter = Router();
 
 authRouter.post('/login', ...authRateLimit, controller.login);
 authRouter.post('/register', ...authRateLimit, controller.register);
+authRouter.post('/refresh', controller.refresh);
 authRouter.post('/logout', controller.logout);
 authRouter.get('/me', controller.getMe);
 authRouter.put('/me', requireAuth, controller.updateProfile);

@@ -16,12 +16,17 @@ export const PHONES = {
   storekeeper: '0900000007',
 };
 
+const NEVER = new Date('2099-01-01T00:00:00Z');
+
 export const app = createApp();
 export type Agent = ReturnType<typeof supertest.agent>;
 
 export async function loginAs(phone: string, password = DEMO_PASSWORD): Promise<Agent> {
   const agent = supertest.agent(app);
-  await agent.post('/api/auth/login').send({ phone, password }).expect(204);
+  const response = await agent.post('/api/auth/login').send({ phone, password }).expect(204);
+  const cookies = response.headers['set-cookie'] as unknown as string[];
+  agent.jar.setCookies(cookies.map((cookie) => cookie.replace(/; (Max-Age|Expires)=[^;]+/g, '')));
+  await prisma.session.updateMany({ where: { user: { phone } }, data: { accessExpiresAt: NEVER } });
   return agent;
 }
 

@@ -1,8 +1,8 @@
 import { Box, Group, Pagination, Paper, Table, Text } from '@mantine/core';
-import { useMediaQuery } from '@mantine/hooks';
 import type { Paginated } from '@restaurant/shared';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
+import { useFitsTable } from '@/hooks/use-fits-table';
 import classes from './data-table.module.css';
 import { EmptyState } from './empty-state';
 import { QueryState } from './query-state';
@@ -23,14 +23,12 @@ interface TableBodyProps<T> {
   onRowClick?: (row: T) => void;
 }
 
-const MOBILE_QUERY = '(max-width: 47.99em)';
-
-function MobileRows<T>({ rows, columns, getRowId, onRowClick }: Omit<TableBodyProps<T>, 'emptyText' | 'minWidth'>) {
+function CardRows<T>({ rows, columns, getRowId, onRowClick }: Omit<TableBodyProps<T>, 'emptyText' | 'minWidth'>) {
   const [titleColumn, ...details] = columns;
   return rows.map((row) => (
     <Box
       key={getRowId(row)}
-      className={classes.mobileRow}
+      className={classes.cardRow}
       data-clickable={onRowClick ? true : undefined}
       onClick={onRowClick && (() => onRowClick(row))}
     >
@@ -41,7 +39,7 @@ function MobileRows<T>({ rows, columns, getRowId, onRowClick }: Omit<TableBodyPr
         const content = render(row);
         if (content === null || content === undefined || content === false || content === '') return null;
         return (
-          <Box key={header} className={header ? classes.mobileCell : classes.mobileActions}>
+          <Box key={header} className={header ? classes.cardCell : classes.cardActions}>
             {header && (
               <Text size="xs" c="dimmed">
                 {header}
@@ -56,38 +54,43 @@ function MobileRows<T>({ rows, columns, getRowId, onRowClick }: Omit<TableBodyPr
 }
 
 export function DataRows<T>({ rows, columns, getRowId, emptyText, minWidth = 720, onRowClick }: TableBodyProps<T>) {
-  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const { ref, isCards, isCompact } = useFitsTable(minWidth);
   if (rows.length === 0) return <EmptyState title={emptyText} />;
-  if (isMobile) return <MobileRows rows={rows} columns={columns} getRowId={getRowId} onRowClick={onRowClick} />;
   return (
-    <Table.ScrollContainer minWidth={minWidth}>
-      <Table verticalSpacing="sm" horizontalSpacing="md" highlightOnHover>
-        <Table.Thead>
-          <Table.Tr>
-            {columns.map(({ header, align, width }) => (
-              <Table.Th key={header} ta={align} w={width} className={classes.header}>
-                {header}
-              </Table.Th>
-            ))}
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {rows.map((row) => (
-            <Table.Tr
-              key={getRowId(row)}
-              className={onRowClick && classes.clickable}
-              onClick={onRowClick && (() => onRowClick(row))}
-            >
-              {columns.map(({ header, render, align }) => (
-                <Table.Td key={header} ta={align}>
-                  {render(row)}
-                </Table.Td>
+    <div ref={ref} className={classes.frame}>
+      {isCards ? (
+        <div className={classes.cards}>
+          <CardRows rows={rows} columns={columns} getRowId={getRowId} onRowClick={onRowClick} />
+        </div>
+      ) : (
+        <Table verticalSpacing="sm" horizontalSpacing={isCompact ? 'xs' : 'md'} highlightOnHover>
+          <Table.Thead>
+            <Table.Tr>
+              {columns.map(({ header, align, width }) => (
+                <Table.Th key={header} ta={align} w={width} className={classes.header}>
+                  {header}
+                </Table.Th>
               ))}
             </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
-    </Table.ScrollContainer>
+          </Table.Thead>
+          <Table.Tbody>
+            {rows.map((row) => (
+              <Table.Tr
+                key={getRowId(row)}
+                className={onRowClick && classes.clickable}
+                onClick={onRowClick && (() => onRowClick(row))}
+              >
+                {columns.map(({ header, render, align }) => (
+                  <Table.Td key={header} ta={align}>
+                    {render(row)}
+                  </Table.Td>
+                ))}
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      )}
+    </div>
   );
 }
 

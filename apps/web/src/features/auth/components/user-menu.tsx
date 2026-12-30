@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Menu, Text } from '@mantine/core';
+import { Box, Button, Menu, Text } from '@mantine/core';
 import type { CurrentUser } from '@restaurant/shared';
 import {
   IconArmchair,
@@ -26,8 +26,17 @@ export function UserMenu({ user }: { user: CurrentUser }) {
   return (
     <Menu position="bottom-end" width={210}>
       <Menu.Target>
-        <Button variant="subtle" color="dark" px="xs" rightSection={<IconChevronDown size={14} />}>
-          <Text inherit truncate lh={1.6} maw={{ base: 84, xs: 220 }}>
+        <Button
+          variant="subtle"
+          color="dark"
+          px="xs"
+          aria-label={`Tài khoản ${user.fullName}`}
+          rightSection={<IconChevronDown size={14} />}
+        >
+          <Box hiddenFrom="xs" display="flex">
+            <IconUser size={20} />
+          </Box>
+          <Text inherit truncate lh={1.6} maw={220} visibleFrom="xs">
             {user.fullName}
           </Text>
         </Button>

@@ -32,7 +32,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <AppShell.Header className={classes.header}>
         <Group h="100%" px={{ base: 'md', md: 'xl' }} justify="space-between" wrap="nowrap">
           <Group gap="sm" wrap="nowrap">
-            <Burger opened={isOpen} onClick={toggle} hiddenFrom="md" size="sm" aria-label="Mở menu" />
+            <Burger opened={isOpen} onClick={toggle} hiddenFrom="md" size="md" aria-label="Mở menu" />
             <Box hiddenFrom="md">
               <BrandLink href={ROUTES.dashboard} isCompact />
             </Box>
@@ -48,7 +48,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <AppShell.Navbar p="sm" className={classes.navbar}>
         <Group justify="space-between" px="xs" pt={4} pb="lg">
           <BrandLink href={ROUTES.dashboard} />
-          <Burger opened onClick={close} hiddenFrom="md" size="sm" aria-label="Đóng menu" />
+          <Burger opened onClick={close} hiddenFrom="md" size="md" aria-label="Đóng menu" />
         </Group>
         <AppShell.Section grow component={ScrollArea} type="scroll">
           {user &&

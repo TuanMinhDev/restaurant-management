@@ -1,10 +1,28 @@
 .banner {
-  padding-bottom: 190px;
+  --picture-height: clamp(190px, 40vw, 320px);
+
+  position: relative;
+  padding-bottom: var(--picture-height);
   color: var(--mantine-color-brand-9);
-  background: #cdeefb var(--hero-image, none) right bottom / auto 200px no-repeat;
+  background: #cdeefb;
+
+  &::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--picture-height) + 10px);
+    content: '';
+    background:
+      linear-gradient(#cdeefb, rgb(205 238 251 / 0%) 30%),
+      var(--hero-image, none) right bottom / cover no-repeat;
+  }
 
   @media (min-width: $mantine-breakpoint-md) {
     padding-bottom: 0;
+
+    &::after {
+      display: none;
+    }
+
     background:
       linear-gradient(90deg, rgb(255 255 255 / 82%) 30%, rgb(255 255 255 / 0%) 62%),
       var(--hero-image, none) right center / cover no-repeat;
@@ -12,6 +30,8 @@
 }
 
 .content {
+  position: relative;
+  z-index: 1;
   display: grid;
 
   @media (min-width: $mantine-breakpoint-md) {

@@ -1,4 +1,5 @@
 import type { ApiErrorBody } from '@restaurant/shared';
+import { refreshSession } from './refresh-session';
 
 const FALLBACK_ERROR: ApiErrorBody = { code: 'NETWORK_ERROR', message: 'Không kết nối được máy chủ, hãy thử lại' };
 
@@ -27,7 +28,9 @@ function buildUrl(path: string, params?: QueryParams) {
   return `/api${path}${query ? `?${query}` : ''}`;
 }
 
-async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
+const PUBLIC_AUTH_URLS = ['/api/auth/login', '/api/auth/register', '/api/auth/logout'];
+
+async function request<T>(method: string, url: string, body?: unknown, canRefresh = true): Promise<T> {
   const isFormData = body instanceof FormData;
   let response: Response;
   try {
@@ -38,6 +41,10 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
     });
   } catch {
     throw new ApiError(0, FALLBACK_ERROR);
+  }
+  if (response.status === 401 && canRefresh && !PUBLIC_AUTH_URLS.includes(url)) {
+    const canRetry = (await refreshSession()) || url === '/api/auth/me';
+    if (canRetry) return request<T>(method, url, body, false);
   }
   if (!response.ok) {
     const error = (await response.json().catch(() => FALLBACK_ERROR)) as ApiErrorBody;

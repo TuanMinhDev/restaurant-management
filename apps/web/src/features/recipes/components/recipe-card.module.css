@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 16px;
 }
 
@@ -12,6 +12,12 @@
   box-shadow: var(--app-shadow);
   transition: box-shadow 180ms ease;
 
+  @media (max-width: $mantine-breakpoint-xs) {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+  }
+
   @mixin hover {
     box-shadow: 0 12px 28px rgb(20 40 60 / 14%);
   }
@@ -20,4 +26,16 @@
 .photo {
   aspect-ratio: 1 / 1;
   overflow: hidden;
+}
+
+.body {
+  padding: 16px;
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    padding: 12px;
+  }
+}
+
+.figure {
+  white-space: nowrap;
 }

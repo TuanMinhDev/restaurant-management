@@ -167,3 +167,16 @@
 - Mỗi món trong giỏ có ghi chú riêng, thêm và sửa được ngay trong giỏ, ở trang đặt hàng và ở màn tạo đơn của nhân viên. Cả đơn có một ghi chú chung.
 - Cùng một món nhưng ghi chú khác nhau thì nằm ở hai dòng. Sửa cho giống nhau thì hai dòng gộp lại.
 - Màn pha chế và hóa đơn in hiện cả hai loại ghi chú, tem cốc chỉ in ghi chú của món.
+
+## Access token và refresh token (30/12/2026)
+
+- Đăng nhập tạo hai token: access token sống 15 phút, refresh token sống 7 ngày. Mỗi lần gia hạn thì 7 ngày được tính lại, nên chỉ ai không vào app 7 ngày liền mới phải đăng nhập lại.
+- Hai token nằm trong cookie HttpOnly, mã JavaScript trên trang không đọc được. Cơ sở dữ liệu chỉ lưu bản băm SHA-256.
+- Mỗi lần gia hạn đổi cả hai token. Refresh token cũ bị dùng lại sau 30 giây thì phiên đó bị hủy, vì có thể token đã bị lộ.
+- Access token vẫn được kiểm tra trong cơ sở dữ liệu, nên khóa tài khoản hoặc đổi quyền có hiệu lực ngay, không phải chờ hết 15 phút.
+
+## Hiển thị trên điện thoại, iPad và máy tính (30/12/2026)
+
+- Bảng không đủ chỗ thì tự chuyển thành thẻ một hoặc hai cột, dựa vào bề rộng thật của bảng. Riêng lịch xếp ca 7 ngày vẫn vuốt ngang trên điện thoại và iPad dọc.
+- Trên màn cảm ứng, ô nhập dùng chữ 16px để iPhone không tự phóng to trang, nút chính cao tối thiểu 38px.
+- Nút lưu của form dài luôn nằm ở đáy hộp thoại. Màn tạo đơn có đơn hàng nằm cạnh thực đơn từ iPad dọc trở lên.

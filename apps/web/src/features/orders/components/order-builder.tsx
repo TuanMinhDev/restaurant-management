@@ -54,7 +54,7 @@ export function OrderBuilder({ menu, stickyTop, children }: OrderBuilderProps) {
             {!isEmpty && <Badge key={cart.itemCount}>{cart.itemCount} món</Badge>}
           </Group>
           {!isEmpty && (
-            <Button variant="subtle" color="red" size="compact-sm" onClick={clear}>
+            <Button variant="subtle" color="red" size="compact-sm" style={{ flex: 'none' }} onClick={clear}>
               Xóa hết
             </Button>
           )}

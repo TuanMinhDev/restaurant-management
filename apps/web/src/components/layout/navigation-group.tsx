@@ -20,7 +20,7 @@ export function NavigationGroup({ label, items, pathname, onNavigate }: Navigati
         className={classes.group}
         w="100%"
         px="sm"
-        py={6}
+        py={10}
         aria-expanded={isExpanded}
         onClick={() => setIsOpen(!isExpanded)}
       >

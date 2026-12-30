@@ -23,7 +23,7 @@ export function OrderCard({ order }: { order: OrderSummary }) {
         ))}
       </span>
       <span className={classes.body}>
-        <Group component="span" gap="xs" wrap="nowrap" justify="space-between">
+        <Group component="span" gap="4px 8px" justify="space-between">
           <Text component="span" fw={700}>
             Đơn {order.code}
           </Text>

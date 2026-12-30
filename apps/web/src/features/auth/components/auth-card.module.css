@@ -26,12 +26,14 @@
 }
 
 .slogan {
-  padding: 28px 24px 16px;
+  max-width: 190px;
+  padding: 20px 0 16px 24px;
   color: var(--mantine-color-brand-9);
-  font-size: 34px;
+  font-size: 27px;
   line-height: 1.15;
 
   @media (min-width: $mantine-breakpoint-md) {
+    max-width: none;
     padding: 56px 56px 0;
     font-size: clamp(40px, 4.8vw, 72px);
   }

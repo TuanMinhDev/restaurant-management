@@ -38,7 +38,7 @@
   justify-content: center;
   height: 60px;
   color: var(--mantine-color-gray-7);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 
@@ -87,7 +87,7 @@
 
 .footerLink {
   display: block;
-  padding-block: 5px;
+  padding-block: 8px;
   color: var(--mantine-color-gray-7);
   font-size: 14px;
   text-decoration: none;

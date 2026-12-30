@@ -1,0 +1,8 @@
+.card {
+  container-type: inline-size;
+}
+
+.value {
+  overflow-wrap: anywhere;
+  font-size: clamp(15px, 13cqi, 26px);
+}

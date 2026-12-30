@@ -3,11 +3,12 @@ import type { RequestHandler } from 'express';
 import { forbidden, unauthorized } from '../lib/app-error';
 import { can } from '../lib/auth-context';
 import { normalizeIp } from '../lib/network';
-import { SESSION_COOKIE, resolveSession } from '../modules/auth/session.service';
+import { readAccessToken } from '../modules/auth/auth-cookies';
+import { resolveSession } from '../modules/auth/session.service';
 
 export const authenticate: RequestHandler = async (req, _res, next) => {
-  const token: unknown = req.cookies[SESSION_COOKIE];
-  if (typeof token === 'string' && token) {
+  const token = readAccessToken(req);
+  if (token) {
     req.auth = (await resolveSession(token, req.ip ? normalizeIp(req.ip) : null)) ?? undefined;
   }
   next();

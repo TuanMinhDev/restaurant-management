@@ -116,6 +116,7 @@
 }
 
 .dot {
+  position: relative;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -126,6 +127,12 @@
   transition:
     width 200ms ease,
     background 200ms ease;
+
+  &::after {
+    position: absolute;
+    inset: -14px -4px;
+    content: '';
+  }
 
   &[aria-current='true'] {
     width: 26px;

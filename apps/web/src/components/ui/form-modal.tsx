@@ -1,5 +1,6 @@
 import { Button, Group, Modal, type ModalProps, Stack } from '@mantine/core';
 import type { FormEventHandler, ReactNode } from 'react';
+import classes from './form-modal.module.css';
 
 interface FormModalProps extends Pick<ModalProps, 'size'> {
   title: string;
@@ -26,7 +27,7 @@ export function FormModal({
       <form onSubmit={onSubmit} noValidate>
         <Stack>
           {children}
-          <Group justify="flex-end" mt="xs">
+          <Group justify="flex-end" mt="xs" className={classes.footer}>
             <Button variant="default" onClick={onClose}>
               Đóng
             </Button>

@@ -1,5 +1,6 @@
 import { Group, Paper, Text, ThemeIcon } from '@mantine/core';
 import type { ReactNode } from 'react';
+import classes from './stat-card.module.css';
 
 interface StatCardProps {
   label: string;
@@ -11,7 +12,7 @@ interface StatCardProps {
 
 export function StatCard({ label, value, description, icon, color = 'brand' }: StatCardProps) {
   return (
-    <Paper p="md">
+    <Paper p="md" className={classes.card}>
       <Group justify="space-between" align="flex-start" wrap="nowrap" gap="xs">
         <Text size="sm" c="dimmed">
           {label}
@@ -22,7 +23,7 @@ export function StatCard({ label, value, description, icon, color = 'brand' }: S
           </ThemeIcon>
         )}
       </Group>
-      <Text ff="heading" fz={{ base: 19, sm: 26 }} fw={700} lh={1.2} mt={4}>
+      <Text className={classes.value} ff="heading" fw={700} lh={1.2} mt={4}>
         {value}
       </Text>
       {description && (

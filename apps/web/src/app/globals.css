@@ -24,3 +24,29 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+input {
+  text-overflow: ellipsis;
+}
+
+@media (pointer: coarse) {
+  body input:not([type='checkbox']):not([type='radio']),
+  body textarea:not([hidden]) {
+    font-size: 16px;
+  }
+
+  body .mantine-Button-root,
+  body .mantine-ActionIcon-root:not(.mantine-Input-section *) {
+    min-height: 38px;
+  }
+
+  body .mantine-ActionIcon-root:not(.mantine-Input-section *) {
+    min-width: 38px;
+  }
+
+  body .mantine-Modal-close,
+  body .mantine-Drawer-close {
+    width: 40px;
+    height: 40px;
+  }
+}

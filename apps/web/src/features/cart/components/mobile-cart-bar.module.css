@@ -35,7 +35,7 @@
     &[data-pinned] {
       display: block;
       inset: auto 24px 12px auto;
-      width: 380px;
+      width: 300px;
     }
   }
 }
