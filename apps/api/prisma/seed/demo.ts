@@ -1,6 +1,7 @@
 import { ROLES } from '@restaurant/shared';
 import type { DbClient } from '../../src/config/database';
 import { hashPassword } from '../../src/lib/password';
+import { findMenuPhotoUrl } from '../photos/menu-photos';
 import { menuData, optionGroups } from './menu-data';
 
 const branches = [
@@ -43,6 +44,7 @@ async function seedMenu(db: DbClient) {
       await db.product.create({
         data: {
           ...product,
+          imageUrl: findMenuPhotoUrl(product.name),
           categoryId: category.id,
           sortOrder: productIndex,
           optionGroups: {

@@ -27,7 +27,7 @@ export function ServingCalculator({ recipe }: { recipe: RecipeDetail }) {
       <Grid.Col span={{ base: 12, md: 4 }}>
         <Stack>
           <Box className={classes.photo}>
-            <ProductImage name={recipe.productName} imageUrl={recipe.imageUrl} />
+            <ProductImage imageUrl={recipe.imageUrl} />
           </Box>
           <Group justify="space-between">
             <Text fw={600} size="sm">

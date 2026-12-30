@@ -23,16 +23,16 @@ const leaf: MantineColorsTuple = [
 ];
 
 const brand: MantineColorsTuple = [
-  '#edf9f1',
-  '#d8f1e0',
-  '#b0e2c1',
-  '#84d09f',
-  '#5abd7e',
-  '#35a862',
-  '#1a8548',
-  '#146c3a',
-  '#0f552e',
-  '#0a3d21',
+  '#e8f5fc',
+  '#cfe9f7',
+  '#a2d4ee',
+  '#70bde3',
+  '#45a8d8',
+  '#2195cb',
+  '#0a78ad',
+  '#08628e',
+  '#064c6f',
+  '#043650',
 ];
 
 const guava: MantineColorsTuple = [
@@ -65,7 +65,7 @@ export const theme = createTheme({
   primaryColor: 'brand',
   primaryShade: 6,
   colors: { brand, guava, leaf, turmeric },
-  black: '#1c2a21',
+  black: '#17283a',
   fontFamily: 'var(--font-be-vietnam), system-ui, sans-serif',
   headings: { fontFamily: 'var(--font-be-vietnam), system-ui, sans-serif', fontWeight: '700' },
   radius: { sm: '8px', md: '12px', lg: '20px', xl: '32px' },

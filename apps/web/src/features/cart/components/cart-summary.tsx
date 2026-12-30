@@ -1,9 +1,9 @@
 'use client';
 
-import { Box, Button, Stack, Text } from '@mantine/core';
+import { Button, Stack, Text } from '@mantine/core';
 import Link from 'next/link';
+import { Mascot } from '@/components/brand/mascot';
 import { EmptyState } from '@/components/ui/empty-state';
-import { ProductImage } from '@/features/menu/components/product-image';
 import { SummaryRow } from '@/components/ui/summary-row';
 import { StampHint } from '@/features/promotions/components/stamp-hint';
 import { ROUTES } from '@/config/routes';
@@ -20,15 +20,7 @@ export function CartSummary({ onCheckout }: { onCheckout?: () => void }) {
       <EmptyState
         title="Giỏ hàng trống"
         description="Chọn món trong thực đơn để thêm vào đây."
-        picture={
-          <Box
-            w={120}
-            h={120}
-            style={{ overflow: 'hidden', borderRadius: '50%', background: 'var(--app-photo-background)' }}
-          >
-            <ProductImage name="Trà đào" imageUrl={null} />
-          </Box>
-        }
+        picture={<Mascot size={110} />}
       />
     );
   }

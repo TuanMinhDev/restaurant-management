@@ -56,6 +56,12 @@ export function ProductFormModal({ product, onClose }: ProductFormModalProps) {
     onSuccess: onClose,
   });
   const categoryId = form.values.categoryId;
+  const savedUrl = product?.imageUrl ?? null;
+  const close = () => {
+    const { imageUrl } = form.getValues();
+    if (imageUrl && imageUrl !== savedUrl) void menuApi.releaseImage(imageUrl);
+    onClose();
+  };
 
   return (
     <FormModal
@@ -63,7 +69,7 @@ export function ProductFormModal({ product, onClose }: ProductFormModalProps) {
       size="lg"
       isSubmitting={save.isPending}
       onSubmit={form.onSubmit((values) => save.mutate(values))}
-      onClose={onClose}
+      onClose={close}
     >
       <Grid>
         <Grid.Col span={HALF}>
@@ -84,6 +90,7 @@ export function ProductFormModal({ product, onClose }: ProductFormModalProps) {
         <Grid.Col span={12}>
           <ImageUploadField
             value={form.values.imageUrl ?? null}
+            savedUrl={savedUrl}
             onChange={(url) => form.setFieldValue('imageUrl', url)}
           />
         </Grid.Col>

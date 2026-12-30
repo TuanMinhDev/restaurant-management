@@ -18,6 +18,7 @@ const ACTION_LABELS: Record<string, string> = {
   'category.delete': 'Xóa danh mục',
   'product.create': 'Thêm món',
   'product.update': 'Sửa món',
+  'product.delete': 'Xóa món',
   'product.branch_price': 'Đổi giá tại chi nhánh',
   'product.available': 'Báo còn món',
   'product.sold_out': 'Báo hết món',

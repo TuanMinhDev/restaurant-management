@@ -32,6 +32,10 @@ export const optionGroupSchema = z
     message: 'Số tối đa vượt quá số lựa chọn',
   });
 
+const IMAGE_URL_PATTERN = /^https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[\w\-/]+\.(jpg|png|webp)$/;
+
+export const releaseImageSchema = z.object({ url: z.string().regex(IMAGE_URL_PATTERN, 'Ảnh không hợp lệ') });
+
 export const productSchema = z
   .object({
     categoryId: idSchema,
@@ -39,7 +43,7 @@ export const productSchema = z
     description: optionalText(500),
     imageUrl: z
       .string()
-      .regex(/^https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/[\w\-/]+\.(jpg|png|webp)$/, 'Ảnh không hợp lệ')
+      .regex(IMAGE_URL_PATTERN, 'Ảnh không hợp lệ')
       .nullish()
       .transform((value) => value ?? null),
     basePrice: moneySchema,

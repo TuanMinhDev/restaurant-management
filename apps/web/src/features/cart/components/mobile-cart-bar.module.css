@@ -31,6 +31,12 @@
 
   @media (min-width: $mantine-breakpoint-md) {
     display: none;
+
+    &[data-pinned] {
+      display: block;
+      inset: auto 24px 12px auto;
+      width: 380px;
+    }
   }
 }
 
@@ -44,7 +50,7 @@
   font-weight: 600;
   background: var(--mantine-color-brand-6);
   border-radius: 999px;
-  box-shadow: 0 12px 28px rgb(26 133 72 / 40%);
+  box-shadow: 0 12px 28px rgb(10 120 173 / 40%);
 
   &:active {
     transform: scale(0.98);

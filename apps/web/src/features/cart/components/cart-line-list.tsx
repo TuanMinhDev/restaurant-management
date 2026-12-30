@@ -16,7 +16,7 @@ export function CartLineList({ lines, onQuantityChange }: CartLineListProps) {
       {lines.map((line) => (
         <Box key={line.key} className={classes.line}>
           <span className={classes.thumbnail}>
-            <ProductImage name={line.productName} imageUrl={line.imageUrl} />
+            <ProductImage imageUrl={line.imageUrl} />
           </span>
           <Box className={classes.detail}>
             <Group justify="space-between" align="flex-start" wrap="nowrap" gap="sm">

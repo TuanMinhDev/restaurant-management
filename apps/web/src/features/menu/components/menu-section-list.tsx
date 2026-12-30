@@ -17,6 +17,7 @@ interface MenuSectionListProps {
   quantities: Record<number, number>;
   isCompact?: boolean;
   hasQuickAdd?: boolean;
+  getProductHref?: (product: MenuItem) => string;
   onAdd: (item: Omit<CartItem, 'key'>) => void;
 }
 
@@ -50,7 +51,15 @@ function getDefaultOptionIds({ optionGroups }: MenuItem) {
   return isComplete ? defaults.flatMap(({ options }) => options.map(({ id }) => id)) : null;
 }
 
-export function MenuSectionList({ menu, stickyTop, quantities, isCompact, hasQuickAdd, onAdd }: MenuSectionListProps) {
+export function MenuSectionList({
+  menu,
+  stickyTop,
+  quantities,
+  isCompact,
+  hasQuickAdd,
+  getProductHref,
+  onAdd,
+}: MenuSectionListProps) {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
@@ -87,7 +96,7 @@ export function MenuSectionList({ menu, stickyTop, quantities, isCompact, hasQui
             >
               {products[0] && (
                 <span className={classes.thumbnail}>
-                  <ProductImage name={products[0].name} imageUrl={products[0].imageUrl} />
+                  <ProductImage imageUrl={products[0].imageUrl} />
                 </span>
               )}
               {name}
@@ -117,6 +126,7 @@ export function MenuSectionList({ menu, stickyTop, quantities, isCompact, hasQui
                 product={product}
                 index={index}
                 quantity={quantities[product.id] ?? 0}
+                href={getProductHref?.(product)}
                 onOpen={setSelected}
                 onQuickAdd={quickAdd}
               />

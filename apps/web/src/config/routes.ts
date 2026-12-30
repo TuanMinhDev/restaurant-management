@@ -1,5 +1,6 @@
 export const ROUTES = {
   home: '/',
+  product: (id: number) => `/products/${id}`,
   login: '/login',
   register: '/register',
   checkout: '/checkout',

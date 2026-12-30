@@ -27,7 +27,7 @@ export function flyToCart(source: Element | null) {
     borderRadius: '50%',
     zIndex: '1000',
     pointerEvents: 'none',
-    boxShadow: '0 10px 24px rgb(20 50 30 / 28%)',
+    boxShadow: '0 10px 24px rgb(20 40 60 / 28%)',
   });
   document.body.append(ghost);
   const flight = ghost.animate(

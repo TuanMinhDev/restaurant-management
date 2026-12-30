@@ -1,11 +1,11 @@
 body {
-  --app-background: #f5f8f4;
-  --app-surface-muted: #f3f7f2;
-  --app-shadow: 0 1px 2px rgb(20 50 30 / 4%), 0 8px 24px rgb(20 50 30 / 5%);
-  --app-photo-background: #e9f1e8;
+  --app-background: #f4f8fb;
+  --app-surface-muted: #f1f6fa;
+  --app-shadow: 0 1px 2px rgb(20 40 60 / 4%), 0 8px 24px rgb(20 40 60 / 5%);
+  --app-photo-background: #e6f0f6;
   background: var(--app-background);
-  color: #1c2a21;
-  --mantine-color-default-border: #e2e9e0;
+  color: #17283a;
+  --mantine-color-default-border: #dfe7ee;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }

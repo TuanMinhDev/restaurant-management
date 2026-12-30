@@ -29,7 +29,7 @@ export function RecipeCard({ recipe, onSelect }: RecipeCardProps) {
   return (
     <UnstyledButton className={classes.card} onClick={onSelect}>
       <Box className={classes.photo}>
-        <ProductImage name={productName} imageUrl={imageUrl} />
+        <ProductImage imageUrl={imageUrl} />
       </Box>
       <Box p="md">
         <Text fw={600} mb={6}>

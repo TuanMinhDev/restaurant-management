@@ -4,6 +4,7 @@ import { Box, Container, Group, Paper, ThemeIcon, Title } from '@mantine/core';
 import { IconShoppingBag } from '@tabler/icons-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { QueryState } from '@/components/ui/query-state';
+import { ROUTES } from '@/config/routes';
 import { useOrderingBranch } from '@/features/branches/hooks/use-branches';
 import { CartSummary } from '@/features/cart/components/cart-summary';
 import { useCart } from '@/features/cart/hooks/use-cart';
@@ -38,6 +39,7 @@ export function MenuView() {
               menu={menu}
               stickyTop={HEADER_HEIGHT}
               quantities={quantities}
+              getProductHref={({ id }) => ROUTES.product(id)}
               onAdd={(item) => addItem(branch.id, item)}
             />
           )}

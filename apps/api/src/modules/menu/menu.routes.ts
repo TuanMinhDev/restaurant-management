@@ -15,6 +15,7 @@ menuRouter.delete('/categories/:id', canManage, controller.deleteCategory);
 menuRouter.get('/products', canView, controller.listProducts);
 menuRouter.post('/products', canManage, controller.createProduct);
 menuRouter.put('/products/:id', canManage, controller.updateProduct);
+menuRouter.delete('/products/:id', canManage, controller.deleteProduct);
 menuRouter.get('/products/:id/price-history', canView, controller.listPriceChanges);
 
 menuRouter.get('/branches/:branchId', controller.getMenu);

@@ -1,4 +1,6 @@
-const PHOTOS: [keyword: string, photo: string][] = [
+import { getMenuPhotoUrl } from '../../src/lib/cloudinary';
+
+const MENU_PHOTOS: [keyword: string, photo: string][] = [
   ['đường đen', 'brown-sugar-milk'],
   ['ô long', 'oolong-milk-tea'],
   ['matcha đá xay', 'matcha-frappe'],
@@ -24,10 +26,12 @@ const PHOTOS: [keyword: string, photo: string][] = [
   ['croissant', 'croissant'],
 ];
 
-export const getPhotoUrl = (photo: string) => `/menu/${photo}.webp`;
+const MENU_PHOTO_NAMES = [...new Set(MENU_PHOTOS.map(([, photo]) => photo))];
 
-export function getProductPhoto(name: string) {
-  const text = name.toLowerCase();
-  const match = PHOTOS.find(([keyword]) => text.includes(keyword));
-  return match ? getPhotoUrl(match[1]) : null;
+export function findMenuPhotoUrl(productName: string) {
+  const text = productName.toLowerCase();
+  const match = MENU_PHOTOS.find(([keyword]) => text.includes(keyword));
+  return match ? getMenuPhotoUrl(match[1]) : null;
 }
+
+export const isMenuPhotoUrl = (url: string) => MENU_PHOTO_NAMES.some((photo) => url === getMenuPhotoUrl(photo));

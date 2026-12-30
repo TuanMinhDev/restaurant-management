@@ -30,10 +30,12 @@ export const menuApi = {
   listProducts: (query: ProductQuery) => http.get<Paginated<Product>>('/menu/products', query),
   createProduct: (input: ProductInput) => http.post<Product>('/menu/products', input),
   updateProduct: (id: number, input: ProductInput) => http.put<Product>(`/menu/products/${id}`, input),
+  deleteProduct: (id: number) => http.delete(`/menu/products/${id}`),
   listPriceHistory: (id: number) => http.get<PriceChange[]>(`/menu/products/${id}/price-history`),
   uploadImage: (file: File) => {
     const body = new FormData();
     body.append('file', file);
     return http.post<{ url: string }>('/uploads/images', body);
   },
+  releaseImage: (url: string) => http.post('/uploads/images/release', { url }),
 };

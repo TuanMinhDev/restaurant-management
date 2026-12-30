@@ -120,3 +120,22 @@
 
 - Hệ số làm thêm, thang thưởng KPI, tỷ lệ tích điểm và mức hạng khách.
 - Ngưỡng cảnh báo bất thường và số đơn một người phục vụ được mỗi giờ.
+
+## Đổi tên thành Tiệm Trà (29/12/2026)
+
+- Tên thương hiệu đổi từ Tiệm Nước sang Tiệm Trà. Tên hiện ở một chỗ duy nhất: `apps/web/src/config/brand.ts`.
+- Ảnh món mẫu được dán tem logo Tiệm Trà lên thân cốc. Đây là ảnh ghép từ ảnh giấy phép tự do, không phải ảnh chụp sản phẩm của quán.
+- Mỗi món có trang chi tiết riêng tại `/products/<id>`. Bấm vào ảnh món ở trang đặt nước sẽ mở trang này, dấu cộng vẫn mở chọn nhanh.
+
+## Bộ nhận diện riêng (30/12/2026)
+
+- Nhân vật của quán là cô bé hai búi tóc, có mầm trà trên đầu, mặc tạp dề xanh. Dùng cho logo, icon app, hình in trên cốc và các màn hình trống.
+- Ảnh món là hình dựng 3D cốc giấy của quán (in nhân vật, chữ Tiệm Trà, dải sóng xanh ở đáy) đặt trên cùng một phong cảnh đồi trà. Mọi món dùng chung một khung hình.
+- Toàn bộ hình là tự làm, không dùng hình của thương hiệu khác. Riêng hai ảnh bánh là ảnh giấy phép tự do, có ghi nguồn ở trang Nguồn ảnh.
+
+## Đổi sang xanh nước biển và đưa ảnh món vào kho ảnh (30/12/2026)
+
+- Màu chủ đạo đổi từ xanh lá sang xanh nước biển `#0a78ad`. Cốc, ống hút, tạp dề nhân vật và nền ảnh (cảnh biển) đổi theo. Màu xanh lá chỉ còn ở trạng thái "thành công" và ở mầm trà trên đầu nhân vật.
+- Ảnh món không còn nằm trong mã nguồn web. Ảnh món mẫu nằm ở thư mục `drink-shop/menu` và ảnh bìa ở `drink-shop/brand/hero` trong kho ảnh Cloudinary, mã nguồn chỉ còn icon của app. Lệnh `npm run db:photos` gắn ảnh mẫu vào món chưa có ảnh riêng. Ảnh trong `drink-shop/brand` không xóa được từ app. Món không có ảnh thì hiện biểu tượng cốc.
+- Đổi ảnh hoặc bỏ ảnh của món thì ảnh cũ bị xóa khỏi kho, trừ khi còn món khác dùng. Tải ảnh lên rồi đóng form không lưu thì ảnh đó cũng được dọn.
+- Thêm chức năng xóa món: chỉ xóa được món chưa có đơn hàng và chưa có công thức, ảnh trong kho bị xóa theo. Món đã bán thì chuyển sang Đang ẩn.

@@ -1,14 +1,13 @@
 .banner {
   padding-bottom: 190px;
   color: var(--mantine-color-brand-9);
-  background: #dee5d3 url('/hero.webp') right bottom / auto 200px no-repeat;
+  background: #cdeefb var(--hero-image, none) right bottom / auto 200px no-repeat;
 
   @media (min-width: $mantine-breakpoint-md) {
     padding-bottom: 0;
     background:
-      linear-gradient(90deg, #eef3e9 calc(100% - 940px), rgb(238 243 233 / 0%) calc(100% - 560px)),
-      url('/hero.webp') right center / auto 100% no-repeat;
-    background-color: #eef3e9;
+      linear-gradient(90deg, rgb(255 255 255 / 82%) 30%, rgb(255 255 255 / 0%) 62%),
+      var(--hero-image, none) right center / cover no-repeat;
   }
 }
 
@@ -45,7 +44,7 @@
   max-width: 580px;
   margin-top: 24px;
   padding: 16px;
-  box-shadow: 0 12px 32px rgb(20 50 30 / 12%);
+  box-shadow: 0 12px 32px rgb(20 40 60 / 12%);
   color: var(--mantine-color-black);
 }
 

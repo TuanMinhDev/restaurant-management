@@ -9,11 +9,16 @@ const PREVIEW_SIZE = 72;
 
 interface ImageUploadFieldProps {
   value: string | null;
+  savedUrl: string | null;
   onChange: (url: string | null) => void;
 }
 
-export function ImageUploadField({ value, onChange }: ImageUploadFieldProps) {
-  const upload = useApiMutation({ mutationFn: menuApi.uploadImage, onSuccess: ({ url }) => onChange(url) });
+export function ImageUploadField({ value, savedUrl, onChange }: ImageUploadFieldProps) {
+  const replace = (url: string | null) => {
+    if (value && value !== savedUrl) void menuApi.releaseImage(value);
+    onChange(url);
+  };
+  const upload = useApiMutation({ mutationFn: menuApi.uploadImage, onSuccess: ({ url }) => replace(url) });
   return (
     <Group>
       {value && (
@@ -34,12 +39,12 @@ export function ImageUploadField({ value, onChange }: ImageUploadFieldProps) {
         )}
       </FileButton>
       {value ? (
-        <Button variant="subtle" color="red" onClick={() => onChange(null)}>
+        <Button variant="subtle" color="red" onClick={() => replace(null)}>
           Bỏ ảnh
         </Button>
       ) : (
         <Text size="xs" c="dimmed">
-          JPG, PNG hoặc WebP, tối đa 3 MB
+          JPG, PNG hoặc WebP, tối đa 3 MB. Ảnh được lưu vào kho ảnh của quán
         </Text>
       )}
     </Group>

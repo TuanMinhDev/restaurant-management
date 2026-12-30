@@ -5,8 +5,9 @@ import './globals.css';
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import type { Metadata, Viewport } from 'next';
 import { Be_Vietnam_Pro, Paytone_One } from 'next/font/google';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { BRAND } from '@/config/brand';
+import { getBrandImageUrl } from '@/lib/cloudinary';
 import { AppProviders } from '@/providers/app-providers';
 
 const beVietnam = Be_Vietnam_Pro({
@@ -29,12 +30,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const heroUrl = getBrandImageUrl('hero');
+  const heroStyle = heroUrl ? ({ '--hero-image': `url(${heroUrl})` } as CSSProperties) : undefined;
   return (
     <html lang="vi" {...mantineHtmlProps} className={`${beVietnam.variable} ${paytone.variable}`}>
       <head>
         <ColorSchemeScript forceColorScheme="light" />
       </head>
-      <body>
+      <body style={heroStyle}>
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

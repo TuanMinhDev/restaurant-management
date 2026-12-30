@@ -8,13 +8,13 @@ import { useCart } from '../hooks/use-cart';
 import { CartSummary } from './cart-summary';
 import classes from './mobile-cart-bar.module.css';
 
-export function MobileCartBar() {
+export function MobileCartBar({ isPinned }: { isPinned?: boolean }) {
   const { itemCount, subtotal } = useCart();
   const [isOpen, { open, close }] = useDisclosure();
   return (
     <>
       {itemCount > 0 && (
-        <div className={classes.bar}>
+        <div className={classes.bar} data-pinned={isPinned || undefined}>
           <UnstyledButton className={classes.button} onClick={open} aria-label={`Xem giỏ hàng (${itemCount} món)`}>
             <span className={classes.icon} data-cart-target>
               <IconShoppingBag size={20} />

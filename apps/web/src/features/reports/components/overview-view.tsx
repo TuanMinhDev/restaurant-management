@@ -23,7 +23,7 @@ const productColumns: Column<Overview['topProducts'][number]>[] = [
     render: ({ productName, imageUrl }) => (
       <Group gap="sm" wrap="nowrap">
         <Box w={40} h={40} style={{ flexShrink: 0, overflow: 'hidden', borderRadius: 10 }}>
-          <ProductImage name={productName} imageUrl={imageUrl} />
+          <ProductImage imageUrl={imageUrl} />
         </Box>
         {productName}
       </Group>

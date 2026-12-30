@@ -1,11 +1,7 @@
 'use client';
 
-import { Anchor, Box, Container, Group, List, ListItem, Text, Title } from '@mantine/core';
-import Image from 'next/image';
+import { Anchor, Container, List, ListItem, Text, Title } from '@mantine/core';
 import { PHOTO_CREDITS } from '../lib/photo-credits';
-import { getPhotoUrl } from '../lib/product-photo';
-
-const THUMBNAIL_SIZE = 56;
 
 export function PhotoCreditsView() {
   return (
@@ -14,23 +10,19 @@ export function PhotoCreditsView() {
         Nguồn ảnh
       </Title>
       <Text mt="xs" mb="lg">
-        Ảnh đã được tách nền, chỉnh sáng và ghép lên cùng một mặt bàn. Các ảnh ghi CC BY-SA, kể cả bản đã chỉnh, được
-        chia sẻ lại theo cùng giấy phép.
+        Hình cốc nước, nhân vật và phong cảnh là hình Tiệm Trà tự vẽ. Riêng ảnh bánh dưới đây là ảnh có giấy phép tự do,
+        đã được tách nền và ghép vào cùng khung hình; ảnh ghi CC BY-SA, kể cả bản đã chỉnh, được chia sẻ lại theo cùng
+        giấy phép.
       </Text>
       <List listStyleType="none" spacing="md">
         {PHOTO_CREDITS.map(({ photo, title, author, license, url }) => (
           <ListItem key={photo}>
-            <Group wrap="nowrap" align="center">
-              <Image src={getPhotoUrl(photo)} alt="" width={THUMBNAIL_SIZE} height={THUMBNAIL_SIZE} unoptimized />
-              <Box>
-                <Anchor href={url} target="_blank" rel="noreferrer" size="sm" fw={600}>
-                  {title}
-                </Anchor>
-                <Text size="xs" c="dimmed">
-                  {author}, {license}
-                </Text>
-              </Box>
-            </Group>
+            <Anchor href={url} target="_blank" rel="noreferrer" size="sm" fw={600}>
+              {title}
+            </Anchor>
+            <Text size="xs" c="dimmed">
+              {author}, {license}
+            </Text>
           </ListItem>
         ))}
       </List>

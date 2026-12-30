@@ -1,11 +1,15 @@
-import { Badge, Box, Button, Group, Select } from '@mantine/core';
+import { ActionIcon, Badge, Box, Button, Group, Select } from '@mantine/core';
 import { PRODUCT_LABEL_NAMES, type Product, formatCurrency } from '@restaurant/shared';
-import { IconPlus } from '@tabler/icons-react';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
 import { useState } from 'react';
+import { openConfirmModal } from '@/components/ui/confirm-modal';
 import { type Column, DataTable } from '@/components/ui/data-table';
 import { SearchInput } from '@/components/ui/search-input';
+import { useApiMutation } from '@/hooks/use-api-mutation';
 import { useListParams } from '@/hooks/use-list-params';
 import { FilterBar } from '@/components/ui/filter-bar';
+import { menuApi } from '../api/menu.api';
+import { menuKeys } from '../api/menu.keys';
 import { useCategories, useProducts } from '../hooks/use-menu';
 import { PriceHistoryModal } from './price-history-modal';
 import { ProductFormModal } from './product-form-modal';
@@ -25,6 +29,11 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
   const { data: categories = [] } = useCategories();
   const [editing, setEditing] = useState<Product | 'new' | null>(null);
   const [historyOf, setHistoryOf] = useState<Product | null>(null);
+  const remove = useApiMutation({
+    mutationFn: menuApi.deleteProduct,
+    invalidateKeys: [menuKeys.all],
+    successMessage: 'Đã xóa món và ảnh của món',
+  });
 
   const columns: Column<Product>[] = [
     {
@@ -32,7 +41,7 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
       render: ({ name, imageUrl }) => (
         <Group gap="sm" wrap="nowrap">
           <Box w={44} h={44} className={classes.thumbnail}>
-            <ProductImage name={name} imageUrl={imageUrl} />
+            <ProductImage imageUrl={imageUrl} />
           </Box>
           {name}
         </Group>
@@ -57,16 +66,37 @@ export function ProductPanel({ canManage }: { canManage: boolean }) {
       header: '',
       align: 'right',
       render: (product) => (
-        <Button
-          size="compact-sm"
-          variant="subtle"
-          onClick={(event) => {
-            event.stopPropagation();
-            setHistoryOf(product);
-          }}
-        >
-          Lịch sử giá
-        </Button>
+        <Group gap={4} justify="flex-end" wrap="nowrap">
+          <Button
+            size="compact-sm"
+            variant="subtle"
+            onClick={(event) => {
+              event.stopPropagation();
+              setHistoryOf(product);
+            }}
+          >
+            Lịch sử giá
+          </Button>
+          {canManage && (
+            <ActionIcon
+              variant="subtle"
+              color="red"
+              aria-label={`Xóa món ${product.name}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                openConfirmModal({
+                  title: 'Xóa món',
+                  message: `Xóa món "${product.name}"? Ảnh của món trong kho ảnh cũng bị xóa. Món đã có đơn hoặc công thức thì không xóa được.`,
+                  confirmLabel: 'Xóa',
+                  isDanger: true,
+                  onConfirm: () => remove.mutate(product.id),
+                });
+              }}
+            >
+              <IconTrash size={16} />
+            </ActionIcon>
+          )}
+        </Group>
       ),
     },
   ];

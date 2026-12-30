@@ -1,5 +1,6 @@
 import { Stack, Text } from '@mantine/core';
 import type { ReactNode } from 'react';
+import { Mascot } from '@/components/brand/mascot';
 
 interface EmptyStateProps {
   title: string;
@@ -8,7 +9,7 @@ interface EmptyStateProps {
   picture?: ReactNode;
 }
 
-export function EmptyState({ title, description, action, picture }: EmptyStateProps) {
+export function EmptyState({ title, description, action, picture = <Mascot size={88} /> }: EmptyStateProps) {
   return (
     <Stack align="center" gap="xs" py={48} px="md" ta="center">
       {picture}

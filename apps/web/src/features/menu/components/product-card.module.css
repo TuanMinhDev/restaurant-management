@@ -32,7 +32,7 @@
   animation-delay: var(--delay, 0ms);
 
   @mixin hover {
-    box-shadow: 0 16px 34px rgb(20 50 30 / 15%);
+    box-shadow: 0 16px 34px rgb(20 40 60 / 15%);
     transform: translateY(-4px);
 
     .picture {
@@ -103,7 +103,7 @@
   position: absolute;
   right: 10px;
   bottom: 10px;
-  box-shadow: 0 6px 14px rgb(26 133 72 / 35%);
+  box-shadow: 0 6px 14px rgb(10 120 173 / 35%);
   transition: transform 160ms ease;
 
   @mixin hover {

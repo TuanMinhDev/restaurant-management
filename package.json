@@ -18,6 +18,7 @@
     "db:migrate": "prisma migrate deploy --config apps/api/prisma.config.ts && prisma generate --config apps/api/prisma.config.ts",
     "db:migrate:dev": "PRISMA_TARGET=local prisma migrate dev --config apps/api/prisma.config.ts",
     "db:seed": "tsx --tsconfig apps/api/tsconfig.json --env-file=.env apps/api/prisma/seed/index.ts",
+    "db:photos": "tsx --tsconfig apps/api/tsconfig.json --env-file=.env apps/api/prisma/photos/index.ts",
     "db:seed:history": "tsx --tsconfig apps/api/tsconfig.json --env-file=.env apps/api/prisma/history/index.ts"
   },
   "dependencies": {

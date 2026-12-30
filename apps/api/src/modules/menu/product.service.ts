@@ -1,11 +1,12 @@
 import type { PriceChange, productQuerySchema, productSchema } from '@restaurant/shared';
 import type { z } from 'zod';
 import { type DbClient, prisma } from '../../config/database';
-import { invalidField, notFound } from '../../lib/app-error';
+import { conflict, invalidField, notFound } from '../../lib/app-error';
 import type { AuthContext } from '../../lib/auth-context';
 import { toPageArgs, toPaginated } from '../../lib/pagination';
 import { signalMenuChanged } from '../sync/signal.service';
 import { recordAudit } from '../audit/audit.service';
+import { releaseImage } from '../uploads/image.service';
 import { productInclude, toProduct } from './menu.mapper';
 
 type ProductInput = z.output<typeof productSchema>;
@@ -65,7 +66,7 @@ export async function createProduct(auth: AuthContext, { optionGroups, ...input 
 }
 
 export async function updateProduct(auth: AuthContext, id: number, { optionGroups, ...input }: ProductInput) {
-  const product = await prisma.$transaction(async (tx) => {
+  const { before, after } = await prisma.$transaction(async (tx) => {
     const record = await tx.product.findUnique({ where: { id }, include: productInclude });
     if (!record) throw notFound('Không tìm thấy món');
     await assertCategoryExists(tx, input.categoryId);
@@ -86,10 +87,31 @@ export async function updateProduct(auth: AuthContext, id: number, { optionGroup
       });
     }
     await recordAudit(tx, auth, { action: 'product.update', entity: 'product', entityId: id, before, after });
-    return after;
+    return { before, after };
   });
+  if (before.imageUrl !== after.imageUrl) await releaseImage(before.imageUrl);
   await signalMenuChanged();
-  return product;
+  return after;
+}
+
+export async function deleteProduct(auth: AuthContext, id: number) {
+  const before = await prisma.$transaction(async (tx) => {
+    const record = await tx.product.findUnique({
+      where: { id },
+      include: { ...productInclude, _count: { select: { orderItems: true, recipes: true } } },
+    });
+    if (!record) throw notFound('Không tìm thấy món');
+    if (record._count.orderItems || record._count.recipes) {
+      throw conflict('Món đã có đơn hàng hoặc công thức nên không xóa được, hãy chuyển sang Đang ẩn', 'PRODUCT_IN_USE');
+    }
+    const removed = toProduct(record);
+    await tx.priceHistory.deleteMany({ where: { productId: id } });
+    await tx.product.delete({ where: { id } });
+    await recordAudit(tx, auth, { action: 'product.delete', entity: 'product', entityId: id, before: removed });
+    return removed;
+  });
+  await releaseImage(before.imageUrl);
+  await signalMenuChanged();
 }
 
 export async function listPriceChanges(auth: AuthContext, productId: number): Promise<PriceChange[]> {

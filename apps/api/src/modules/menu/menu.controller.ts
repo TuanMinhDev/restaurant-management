@@ -72,6 +72,10 @@ export const updateProduct = defineHandler({ params: idParamSchema, body: produc
   productService.updateProduct(auth, params.id, body),
 );
 
+export const deleteProduct = defineHandler({ params: idParamSchema }, ({ auth, params }) =>
+  productService.deleteProduct(auth, params.id),
+);
+
 export const listPriceChanges = defineHandler({ params: idParamSchema }, ({ auth, params }) =>
   productService.listPriceChanges(auth, params.id),
 );

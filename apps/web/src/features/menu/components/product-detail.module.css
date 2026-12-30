@@ -1,0 +1,80 @@
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+}
+
+.layout {
+  display: grid;
+  gap: 20px;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  &[data-page] {
+    @media (min-width: $mantine-breakpoint-sm) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .photo {
+      top: 84px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .footer {
+      position: static;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--app-photo-background);
+  border-radius: 22px;
+
+  img {
+    animation: reveal 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    position: sticky;
+    top: 0;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  margin-bottom: calc(var(--mantine-spacing-md) * -1);
+  padding-block: var(--mantine-spacing-md);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0%), #fff 22%);
+}
+
+.amount {
+  display: inline-block;
+  margin-left: 0.35em;
+  animation: tick 220ms ease both;
+}

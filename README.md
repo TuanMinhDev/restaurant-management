@@ -1,6 +1,6 @@
-# Tiệm Nước
+# Tiệm Trà
 
-Hệ thống đặt đồ uống giao tận nơi, bán tại quầy và quản lý chuỗi cửa hàng nước. Đặc tả đầy đủ: [docs/business-specification.md](docs/business-specification.md). Phạm vi đã làm và các quyết định: [docs/decisions.md](docs/decisions.md).
+Hệ thống đặt đồ uống giao tận nơi, bán tại quầy và quản lý chuỗi tiệm trà. Đặc tả đầy đủ: [docs/business-specification.md](docs/business-specification.md). Phạm vi đã làm và các quyết định: [docs/decisions.md](docs/decisions.md).
 
 ## Chạy lần đầu
 
@@ -32,7 +32,7 @@ Web và API cùng chạy ở http://localhost:3100. MySQL trên máy: cổng 330
 
 ## Ảnh món
 
-Ảnh lưu trên Cloudinary. Vào Dashboard của Cloudinary, mục API Keys, chép dòng `CLOUDINARY_URL` vào `.env` rồi chạy lại. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món dùng hình vẽ có sẵn.
+Ảnh lưu trên Cloudinary. Vào Dashboard của Cloudinary, mục API Keys, chép dòng `CLOUDINARY_URL` vào `.env` rồi chạy lại. Khi chưa điền, nút tải ảnh báo chưa cấu hình và món chưa có ảnh hiện biểu tượng cốc. Ảnh bìa trang chủ nằm ở `drink-shop/brand/hero`, ảnh món mẫu ở `drink-shop/menu` trong kho ảnh; `npm run db:photos` gắn ảnh mẫu vào các món chưa có ảnh riêng.
 
 ## Tài khoản mẫu
 
