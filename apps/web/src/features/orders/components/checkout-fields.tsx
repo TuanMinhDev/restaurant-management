@@ -2,6 +2,7 @@ import { Paper, Radio, SegmentedControl, Select, Stack, Text, TextInput, Textare
 import type { UseFormReturnType } from '@mantine/form';
 import { type PublicBranch, formatCurrency } from '@restaurant/shared';
 import { useAddresses } from '@/features/account/hooks/use-addresses';
+import { BranchPicker } from './branch-picker';
 
 export type CheckoutFormValues = {
   type: 'PICKUP' | 'DELIVERY';
@@ -15,6 +16,8 @@ export type CheckoutFormValues = {
 interface CheckoutFieldsProps {
   form: UseFormReturnType<CheckoutFormValues>;
   branch: PublicBranch;
+  isChangingBranch: boolean;
+  onBranchChange: (branch: PublicBranch) => void;
 }
 
 function SavedAddressSelect({ form }: Pick<CheckoutFieldsProps, 'form'>) {
@@ -38,8 +41,12 @@ function SavedAddressSelect({ form }: Pick<CheckoutFieldsProps, 'form'>) {
   );
 }
 
-export function CheckoutFields({ form, branch }: CheckoutFieldsProps) {
-  const hasBankAccount = Boolean(branch.bankName && branch.bankAccountNumber && branch.bankAccountName);
+export const canReceiveTransfer = ({ bankName, bankAccountNumber, bankAccountName }: PublicBranch) =>
+  Boolean(bankName && bankAccountNumber && bankAccountName);
+
+export function CheckoutFields({ form, branch, isChangingBranch, onBranchChange }: CheckoutFieldsProps) {
+  const hasBankAccount = canReceiveTransfer(branch);
+  const isPickup = form.values.type === 'PICKUP';
   return (
     <Stack>
       <Paper p="md">
@@ -53,16 +60,12 @@ export function CheckoutFields({ form, branch }: CheckoutFieldsProps) {
             ]}
             {...form.getInputProps('type')}
           />
-          {form.values.type === 'PICKUP' ? (
-            <Text size="sm">
-              Nhận nước tại {branch.name}, {branch.address}
-            </Text>
-          ) : (
+          <BranchPicker value={branch} isPickup={isPickup} isChanging={isChangingBranch} onChange={onBranchChange} />
+          {!isPickup && (
             <>
               <Text size="sm" c="dimmed">
                 Phí giao {formatCurrency(branch.deliveryFee)}
                 {branch.freeDeliverySubtotal !== null && `, miễn phí từ ${formatCurrency(branch.freeDeliverySubtotal)}`}
-                {branch.deliveryArea && `. Khu vực giao: ${branch.deliveryArea}`}
               </Text>
               <SavedAddressSelect form={form} />
               <TextInput

@@ -10,6 +10,7 @@ interface CartState {
   fulfilment: Fulfilment;
   itemsByBranch: Record<number, CartItem[]>;
   selectBranch: (branchId: number) => void;
+  moveToBranch: (fromId: number, toId: number) => void;
   setFulfilment: (fulfilment: Fulfilment) => void;
   addItem: (branchId: number, item: Omit<CartItem, 'key'>) => void;
   setQuantity: (branchId: number, key: string, quantity: number) => void;
@@ -31,6 +32,15 @@ export const useCartStore = create<CartState>()(
         fulfilment: 'DELIVERY',
         itemsByBranch: {},
         selectBranch: (branchId) => set({ branchId }),
+        moveToBranch: (fromId, toId) =>
+          set(({ itemsByBranch }) => ({
+            branchId: toId,
+            itemsByBranch: {
+              ...itemsByBranch,
+              [toId]: itemsByBranch[fromId] ?? EMPTY,
+              [fromId]: itemsByBranch[toId] ?? EMPTY,
+            },
+          })),
         setFulfilment: (fulfilment) => set({ fulfilment }),
         addItem: (branchId, item) => updateItems(branchId, (items) => addCartItem(items, item)),
         setQuantity: (branchId, key, quantity) =>

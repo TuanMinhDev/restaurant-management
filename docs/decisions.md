@@ -153,3 +153,8 @@
 - Mã QR theo chuẩn VietQR được tạo ngay trong app từ ngân hàng, số tài khoản của chi nhánh, số tiền và mã đơn. Không gọi dịch vụ tạo ảnh QR bên ngoài nên số tài khoản không rời khỏi hệ thống.
 - Mã ngân hàng lấy theo tên trong danh sách `BANKS`. Tên ngân hàng không có trong danh sách thì không hiện QR, khách vẫn thấy số tài khoản để tự nhập.
 - Hệ thống chưa tự biết tiền đã về. Nhân viên vẫn phải kiểm tra tài khoản rồi bấm xác nhận.
+
+## Chọn chi nhánh ở trang đặt hàng (30/12/2026)
+
+- Khách đổi được chi nhánh ngay ở trang đặt hàng, cho cả đến lấy và giao tận nơi. Chi nhánh đang đóng hoặc tạm ngừng nhận đơn thì không chọn được.
+- Đổi chi nhánh thì giỏ hàng đi theo và tính lại theo giá của chi nhánh mới. Giỏ có sẵn ở chi nhánh kia được đổi chỗ, không bị mất. Món chi nhánh mới không bán thì báo đỏ và phải bỏ ra mới đặt được.

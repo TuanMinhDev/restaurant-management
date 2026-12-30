@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Container, Grid, Paper, Stack, Title } from '@mantine/core';
+import { Button, Container, Grid, Paper, Stack, Text, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { type CurrentUser, type PublicBranch, checkoutFormSchema, getDeliveryFee } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
@@ -24,8 +24,9 @@ import { useBenefits } from '@/features/promotions/hooks/use-benefits';
 import { useMyLoyalty } from '@/features/promotions/hooks/use-promotions';
 import { useCartStore } from '@/stores/cart.store';
 import { orderApi } from '../api/order.api';
+import { useChangeBranch } from '../hooks/use-change-branch';
 import { usePlaceOrder } from '../hooks/use-place-order';
-import { CheckoutFields, type CheckoutFormValues } from './checkout-fields';
+import { CheckoutFields, type CheckoutFormValues, canReceiveTransfer } from './checkout-fields';
 
 interface CheckoutFormProps {
   user: CurrentUser;
@@ -55,6 +56,10 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
     },
   });
 
+  const changeBranch = useChangeBranch(branch.id, (next) => {
+    if (!canReceiveTransfer(next)) form.setFieldValue('paymentMethod', 'CASH');
+  });
+
   const isDelivery = form.values.type === 'DELIVERY';
   const isBelowMinimum = isDelivery && cart.subtotal < branch.minDeliverySubtotal;
   const deliveryFee = isDelivery ? getDeliveryFee(branch, cart.subtotal) : 0;
@@ -82,7 +87,12 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
     <form onSubmit={submit} noValidate>
       <Grid gap="lg">
         <Grid.Col span={{ base: 12, md: 7 }}>
-          <CheckoutFields form={form} branch={branch} />
+          <CheckoutFields
+            form={form}
+            branch={branch}
+            isChangingBranch={changeBranch.isPending || placeOrder.isPending}
+            onBranchChange={changeBranch.mutate}
+          />
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 5 }}>
           <Paper p="md">
@@ -91,6 +101,11 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
                 Đơn của bạn
               </Title>
               <CartLineList lines={cart.lines} onQuantityChange={cart.setQuantity} />
+              {cart.hasProblem && (
+                <Text size="sm" c="red.8">
+                  {branch.name} không bán đủ các món này. Bỏ những món báo đỏ hoặc chọn chi nhánh khác.
+                </Text>
+              )}
               <VoucherField benefits={benefits} />
               <MyVoucherPicker benefits={benefits} />
               <PointsField benefits={benefits} balance={loyalty?.points ?? 0} />
@@ -103,7 +118,7 @@ function CheckoutForm({ user, branch, cart }: CheckoutFormProps) {
                 type="submit"
                 size="md"
                 loading={placeOrder.isPending}
-                disabled={cart.hasProblem || isClosed || isBelowMinimum || benefits.isBlocked}
+                disabled={cart.hasProblem || isClosed || isBelowMinimum || benefits.isBlocked || changeBranch.isPending}
               >
                 {isClosed ? 'Chi nhánh chưa nhận đơn' : 'Đặt hàng'}
               </Button>
@@ -121,7 +136,7 @@ export function CheckoutView() {
   const isLoading = !user || !cart.isReady;
   return (
     <Container size="lg" py="xl">
-      <PageHeader title="Đặt hàng" description={cart.branch?.name} />
+      <PageHeader title="Đặt hàng" />
       {isLoading ? (
         <QueryState query={{ ...cart.menuQuery, data: undefined }}>{() => null}</QueryState>
       ) : cart.branch && cart.lines.length > 0 ? (
