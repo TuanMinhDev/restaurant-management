@@ -147,3 +147,9 @@
 - Món yêu thích lưu ở bảng `favorite_products`, mỗi khách tối đa 100 món. Xóa món hoặc tài khoản thì dòng yêu thích tự mất.
 - Thêm trang Cửa hàng, Về Tiệm Trà, Hỗ trợ, Chính sách. Nội dung chính sách là bản viết sẵn theo cách hệ thống đang chạy, chủ quán cần đọc lại trước khi dùng thật.
 - Trên điện thoại có thanh tab ở đáy; trang thanh toán và trang chi tiết món ẩn thanh này để nhường chỗ cho nút đặt hàng.
+
+## Mã QR chuyển khoản (30/12/2026)
+
+- Mã QR theo chuẩn VietQR được tạo ngay trong app từ ngân hàng, số tài khoản của chi nhánh, số tiền và mã đơn. Không gọi dịch vụ tạo ảnh QR bên ngoài nên số tài khoản không rời khỏi hệ thống.
+- Mã ngân hàng lấy theo tên trong danh sách `BANKS`. Tên ngân hàng không có trong danh sách thì không hiện QR, khách vẫn thấy số tài khoản để tự nhập.
+- Hệ thống chưa tự biết tiền đã về. Nhân viên vẫn phải kiểm tra tài khoản rồi bấm xác nhận.

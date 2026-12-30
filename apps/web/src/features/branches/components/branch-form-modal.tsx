@@ -1,6 +1,6 @@
-import { Grid, Select, TextInput } from '@mantine/core';
+import { Autocomplete, Grid, Select, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
-import { type Branch, type BranchInput, branchSchema } from '@restaurant/shared';
+import { BANKS, type Branch, type BranchInput, branchSchema, findBank } from '@restaurant/shared';
 import { zod4Resolver } from 'mantine-form-zod-resolver';
 import { FormModal } from '@/components/ui/form-modal';
 import { MoneyInput } from '@/components/ui/money-input';
@@ -8,6 +8,8 @@ import { useFormMutation } from '@/hooks/use-form-mutation';
 import { TimeInput } from '@/components/ui/time-input';
 import { branchApi } from '../api/branch.api';
 import { branchKeys } from '../api/branch.keys';
+
+const BANK_NAMES = BANKS.map(({ name }) => name);
 
 const EMPTY_BRANCH: BranchInput = {
   code: '',
@@ -122,9 +124,14 @@ export function BranchFormModal({ branch, onClose }: BranchFormModalProps) {
           />
         </Grid.Col>
         <Grid.Col span={12}>
-          <TextInput
+          <Autocomplete
             label="Ngân hàng nhận chuyển khoản"
-            description="Bỏ trống nếu chi nhánh chưa nhận chuyển khoản"
+            description={
+              form.values.bankName && !findBank(form.values.bankName)
+                ? 'Ngân hàng này chưa có trong danh sách nên khách chỉ thấy số tài khoản, không có mã QR'
+                : 'Chọn trong danh sách để khách quét mã QR. Bỏ trống nếu chi nhánh chưa nhận chuyển khoản'
+            }
+            data={BANK_NAMES}
             {...form.getInputProps('bankName')}
           />
         </Grid.Col>

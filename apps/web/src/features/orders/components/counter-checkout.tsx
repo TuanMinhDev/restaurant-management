@@ -8,6 +8,7 @@ import {
   getDeliveryFee,
 } from '@restaurant/shared';
 import { useState } from 'react';
+import { BRAND } from '@/config/brand';
 import { PaymentMethodControl } from '@/components/ui/payment-method-control';
 import { SummaryRow } from '@/components/ui/summary-row';
 import { usePermissions } from '@/features/auth/hooks/use-auth';
@@ -23,6 +24,7 @@ import { CashTenderField } from './cash-tender-field';
 import { type CounterCustomer, CounterCustomerFields } from './counter-customer-fields';
 import { DeliveryPartnerControl } from './delivery-partner-control';
 import type { CompletedSale } from './order-created-modal';
+import { TransferQr } from './transfer-qr';
 
 type Service = 'IN_STORE' | 'TAKEAWAY' | 'DELIVERY';
 
@@ -53,6 +55,10 @@ export function CounterCheckout({ branch, cart, onCreated }: CounterCheckoutProp
 
   const isDelivery = service === 'DELIVERY';
   const isCash = paymentMethod === 'CASH';
+  const bankAccount =
+    branch.bankName && branch.bankAccountNumber && branch.bankAccountName
+      ? { bankName: branch.bankName, accountNumber: branch.bankAccountNumber, accountName: branch.bankAccountName }
+      : null;
   const type = isDelivery ? 'DELIVERY' : 'COUNTER';
   const deliveryFee = isDelivery ? getDeliveryFee(branch, cart.subtotal) : 0;
   const benefits = useBenefits({
@@ -144,6 +150,14 @@ export function CounterCheckout({ branch, cart, onCreated }: CounterCheckoutProp
           <CashSessionNotice branchId={branch.id} />
           <CashTenderField total={total} value={tendered} onChange={setTendered} />
         </>
+      )}
+      {!isCash && bankAccount && total > 0 && (
+        <TransferQr
+          bankAccount={bankAccount}
+          amount={total}
+          content={`${BRAND.name} ${branch.code}`}
+          note="Đưa mã này cho khách quét, kiểm tra tiền đã về rồi mới tạo đơn."
+        />
       )}
       {isDelivery && <DeliveryGoal rules={branch} subtotal={cart.subtotal} />}
       {isDelivery && <SummaryRow label="Phí giao hàng" amount={deliveryFee} />}

@@ -5,6 +5,7 @@ import { FormModal } from '@/components/ui/form-modal';
 import { PaymentMethodControl } from '@/components/ui/payment-method-control';
 import { CashSessionNotice } from '@/features/cashier/components/cash-session-notice';
 import { useConfirmPayment } from '../hooks/use-order-actions';
+import { TransferQr } from './transfer-qr';
 
 interface PaymentFormValues {
   method: PaymentMethod;
@@ -12,7 +13,8 @@ interface PaymentFormValues {
 }
 
 interface PaymentModalProps {
-  order: Pick<OrderDetail, 'id' | 'code' | 'total' | 'paymentMethod' | 'branch'>;
+  order: Pick<OrderDetail, 'id' | 'code' | 'total' | 'paymentMethod' | 'branch'> &
+    Partial<Pick<OrderDetail, 'bankAccount'>>;
   onClose: () => void;
 }
 
@@ -32,6 +34,14 @@ export function PaymentModal({ order, onClose }: PaymentModalProps) {
       </Text>
       <PaymentMethodControl {...form.getInputProps('method')} />
       {form.values.method === 'CASH' && <CashSessionNotice branchId={order.branch.id} />}
+      {form.values.method === 'BANK_TRANSFER' && order.bankAccount && (
+        <TransferQr
+          bankAccount={order.bankAccount}
+          amount={order.total}
+          content={order.code}
+          note="Đưa mã này cho khách quét, kiểm tra tiền đã về rồi mới bấm Đã nhận đủ tiền."
+        />
+      )}
       {form.values.method === 'BANK_TRANSFER' && (
         <TextInput label="Mã giao dịch" description="Không bắt buộc" {...form.getInputProps('reference')} />
       )}
