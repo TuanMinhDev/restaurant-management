@@ -1,6 +1,6 @@
 import { Box, Group, Title, UnstyledButton } from '@mantine/core';
 import { type MenuCategory, type MenuItem, getDefaultOptions } from '@restaurant/shared';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SearchInput } from '@/components/ui/search-input';
 import { flyToCart } from '@/features/cart/lib/fly-to-cart';
@@ -18,6 +18,7 @@ interface MenuSectionListProps {
   isCompact?: boolean;
   hasQuickAdd?: boolean;
   getProductHref?: (product: MenuItem) => string;
+  renderAction?: (product: MenuItem) => ReactNode;
   onAdd: (item: Omit<CartItem, 'key'>) => void;
 }
 
@@ -58,6 +59,7 @@ export function MenuSectionList({
   isCompact,
   hasQuickAdd,
   getProductHref,
+  renderAction,
   onAdd,
 }: MenuSectionListProps) {
   const [search, setSearch] = useState('');
@@ -127,6 +129,7 @@ export function MenuSectionList({
                 index={index}
                 quantity={quantities[product.id] ?? 0}
                 href={getProductHref?.(product)}
+                action={renderAction?.(product)}
                 onOpen={setSelected}
                 onQuickAdd={quickAdd}
               />

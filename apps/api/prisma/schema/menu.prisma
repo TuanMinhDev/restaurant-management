@@ -42,6 +42,7 @@ model Product {
   orderItems    OrderItem[]
   priceHistory  PriceHistory[]
   recipes       Recipe[]
+  favorites     FavoriteProduct[]
 
   @@index([categoryId, status, sortOrder])
   @@map("products")

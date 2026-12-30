@@ -10,9 +10,11 @@ import { CartSummary } from '@/features/cart/components/cart-summary';
 import { useCart } from '@/features/cart/hooks/use-cart';
 import { countByProduct } from '@/features/cart/lib/cart-items';
 import { MobileCartBar } from '@/features/cart/components/mobile-cart-bar';
+import { FavoriteButton } from '@/features/favorites/components/favorite-button';
 import { useCartStore } from '@/stores/cart.store';
 import { useBranchMenu } from '../hooks/use-menu';
 import { BranchBanner } from './branch-banner';
+import { HomeHighlights } from './home-highlights';
 import { MenuSectionList } from './menu-section-list';
 import classes from './menu-view.module.css';
 
@@ -31,6 +33,7 @@ export function MenuView() {
   return (
     <>
       <BranchBanner branch={branch} branches={branches} />
+      {menuQuery.data && <HomeHighlights menu={menuQuery.data} branch={branch} quantities={quantities} />}
       <Container size="xl" className={classes.layout}>
         <QueryState query={menuQuery}>
           {(menu) => (
@@ -40,6 +43,7 @@ export function MenuView() {
               stickyTop={HEADER_HEIGHT}
               quantities={quantities}
               getProductHref={({ id }) => ROUTES.product(id)}
+              renderAction={({ id, name }) => <FavoriteButton productId={id} productName={name} />}
               onAdd={(item) => addItem(branch.id, item)}
             />
           )}

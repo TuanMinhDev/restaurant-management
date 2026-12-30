@@ -7,3 +7,31 @@
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--mantine-color-default-border);
 }
+
+.nav {
+  display: none;
+  gap: 4px;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    display: flex;
+  }
+}
+
+.link {
+  padding: 8px 14px;
+  color: var(--mantine-color-gray-8);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 160ms ease;
+
+  @mixin hover {
+    background: var(--mantine-color-gray-1);
+  }
+
+  &[data-active] {
+    color: var(--mantine-color-brand-8);
+    background: var(--mantine-color-brand-1);
+  }
+}

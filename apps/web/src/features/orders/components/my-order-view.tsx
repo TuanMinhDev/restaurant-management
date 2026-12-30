@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, Button, Container, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Alert, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { type OrderDetail, isCancellableByCustomer, isOrderClosed } from '@restaurant/shared';
 import { QueryState } from '@/components/ui/query-state';
@@ -81,8 +81,8 @@ function MyOrder({ order }: { order: OrderDetail }) {
 export function MyOrderView({ orderId }: { orderId: number }) {
   const query = useOrder(orderId);
   return (
-    <Container size="sm" py="xl">
+    <>
       <QueryState query={query}>{(order) => <MyOrder order={order} />}</QueryState>
-    </Container>
+    </>
   );
 }

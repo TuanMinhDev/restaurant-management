@@ -1,0 +1,104 @@
+.shell {
+  --tab-bar-height: 0px;
+
+  &:has(.tabBar) {
+    --tab-bar-height: calc(60px + env(safe-area-inset-bottom));
+
+    @media (min-width: $mantine-breakpoint-md) {
+      --tab-bar-height: 0px;
+    }
+  }
+}
+
+.main {
+  min-height: 70dvh;
+}
+
+.tabBar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 99;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--mantine-color-default-border);
+
+  @media (min-width: $mantine-breakpoint-md) {
+    display: none;
+  }
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  color: var(--mantine-color-gray-7);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &[data-active] {
+    color: var(--mantine-color-brand-7);
+  }
+}
+
+.tabIcon {
+  display: grid;
+  width: 44px;
+  height: 28px;
+  place-items: center;
+  border-radius: 999px;
+  transition: background 160ms ease;
+
+  [data-active] > & {
+    background: var(--mantine-color-brand-1);
+  }
+}
+
+.footer {
+  margin-top: 56px;
+  padding: 40px 0 calc(32px + var(--tab-bar-height));
+  background: #fff;
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.footerGrid {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+}
+
+.footerBrand {
+  grid-column: 1 / -1;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-column: auto;
+  }
+}
+
+.footerLink {
+  display: block;
+  padding-block: 5px;
+  color: var(--mantine-color-gray-7);
+  font-size: 14px;
+  text-decoration: none;
+
+  @mixin hover {
+    color: var(--mantine-color-brand-7);
+  }
+}
+
+.footerNote {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mantine-color-default-border);
+}

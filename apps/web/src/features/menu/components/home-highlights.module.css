@@ -1,0 +1,67 @@
+.highlights {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.perks {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.perk {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 20px;
+}
+
+.perkText {
+  display: none;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: block;
+  }
+}
+
+.perkIcon {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--mantine-color-brand-7);
+  background: var(--mantine-color-brand-1);
+  border-radius: 14px;
+}
+
+.rail {
+  display: flex;
+  gap: 16px;
+  margin-inline: -16px;
+  padding: 6px 16px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.railItem {
+  flex: 0 0 190px;
+  scroll-snap-align: start;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-basis: 230px;
+  }
+}

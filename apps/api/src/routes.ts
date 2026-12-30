@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { addressRouter } from './modules/addresses/address.routes';
+import { favoriteRouter } from './modules/favorites/favorite.routes';
 import { auditRouter } from './modules/audit/audit.routes';
 import { authRouter } from './modules/auth/auth.routes';
 import { branchRouter } from './modules/branches/branch.routes';
@@ -48,6 +49,7 @@ apiRouter.use('/roles', roleRouter);
 apiRouter.use('/branches', branchRouter);
 apiRouter.use('/menu', menuRouter);
 apiRouter.use('/addresses', addressRouter);
+apiRouter.use('/favorites', favoriteRouter);
 apiRouter.use('/orders', orderRouter);
 apiRouter.use('/payments', paymentRouter);
 apiRouter.use('/kitchen', kitchenRouter);

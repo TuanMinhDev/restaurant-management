@@ -4,6 +4,7 @@ import { ActionIcon, Box, Button, Group, Indicator, Popover, ScrollArea, Text, U
 import { useDisclosure } from '@mantine/hooks';
 import type { AppNotification } from '@restaurant/shared';
 import { IconBell } from '@tabler/icons-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { EmptyState } from '@/components/ui/empty-state';
 import { formatDateTime } from '@/lib/format-date';
@@ -12,7 +13,12 @@ import classes from './notification-menu.module.css';
 
 const MAX_BADGE_COUNT = 99;
 
-export function NotificationMenu({ getOrderUrl }: { getOrderUrl: (orderId: number) => string }) {
+interface NotificationMenuProps {
+  getOrderUrl: (orderId: number) => string;
+  allUrl?: string;
+}
+
+export function NotificationMenu({ getOrderUrl, allUrl }: NotificationMenuProps) {
   const router = useRouter();
   const [isOpen, { toggle, close }] = useDisclosure();
   const { data } = useNotifications();
@@ -81,6 +87,11 @@ export function NotificationMenu({ getOrderUrl }: { getOrderUrl: (orderId: numbe
             <EmptyState title="Chưa có thông báo" />
           )}
         </ScrollArea.Autosize>
+        {allUrl && (
+          <Button component={Link} href={allUrl} variant="subtle" fullWidth radius={0} onClick={close}>
+            Xem tất cả thông báo
+          </Button>
+        )}
       </Popover.Dropdown>
     </Popover>
   );

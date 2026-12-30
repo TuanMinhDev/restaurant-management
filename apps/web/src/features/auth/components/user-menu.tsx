@@ -6,6 +6,7 @@ import {
   IconArmchair,
   IconChevronDown,
   IconGift,
+  IconHeart,
   IconLayoutDashboard,
   IconLogout,
   IconReceipt,
@@ -45,6 +46,9 @@ export function UserMenu({ user }: { user: CurrentUser }) {
         </Menu.Item>
         <Menu.Item component={Link} href={ROUTES.rewards} leftSection={<IconGift size={ICON_SIZE} />}>
           Điểm và ưu đãi
+        </Menu.Item>
+        <Menu.Item component={Link} href={ROUTES.favorites} leftSection={<IconHeart size={ICON_SIZE} />}>
+          Món yêu thích
         </Menu.Item>
         <Menu.Item component={Link} href={ROUTES.account} leftSection={<IconUser size={ICON_SIZE} />}>
           Tài khoản

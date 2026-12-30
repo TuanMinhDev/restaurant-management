@@ -139,3 +139,11 @@
 - Ảnh món không còn nằm trong mã nguồn web. Ảnh món mẫu nằm ở thư mục `drink-shop/menu` và ảnh bìa ở `drink-shop/brand/hero` trong kho ảnh Cloudinary, mã nguồn chỉ còn icon của app. Lệnh `npm run db:photos` gắn ảnh mẫu vào món chưa có ảnh riêng. Ảnh trong `drink-shop/brand` không xóa được từ app. Món không có ảnh thì hiện biểu tượng cốc.
 - Đổi ảnh hoặc bỏ ảnh của món thì ảnh cũ bị xóa khỏi kho, trừ khi còn món khác dùng. Tải ảnh lên rồi đóng form không lưu thì ảnh đó cũng được dọn.
 - Thêm chức năng xóa món: chỉ xóa được món chưa có đơn hàng và chưa có công thức, ảnh trong kho bị xóa theo. Món đã bán thì chuyển sang Đang ẩn.
+
+## Làm đầy phần khách hàng (30/12/2026)
+
+- Trang chủ có băng chuyền ưu đãi (thẻ tích cốc, quà sinh nhật, phí giao của chi nhánh đang chọn), dải tiện ích và dải món có nhãn. Nội dung băng chuyền lấy từ quy tắc ưu đãi trong mã, chưa có màn hình cho quản lý tự tạo banner.
+- Các trang cần đăng nhập của khách nằm chung một khu tài khoản có thanh bên: thông tin cá nhân, đơn của tôi, điểm và ưu đãi, món yêu thích, thông báo, đặt bàn.
+- Món yêu thích lưu ở bảng `favorite_products`, mỗi khách tối đa 100 món. Xóa món hoặc tài khoản thì dòng yêu thích tự mất.
+- Thêm trang Cửa hàng, Về Tiệm Trà, Hỗ trợ, Chính sách. Nội dung chính sách là bản viết sẵn theo cách hệ thống đang chạy, chủ quán cần đọc lại trước khi dùng thật.
+- Trên điện thoại có thanh tab ở đáy; trang thanh toán và trang chi tiết món ẩn thanh này để nhường chỗ cho nút đặt hàng.

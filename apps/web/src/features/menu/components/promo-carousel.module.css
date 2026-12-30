@@ -1,0 +1,134 @@
+.carousel {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  border-radius: 28px;
+  box-shadow: 0 16px 36px rgb(20 40 60 / 14%);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slide {
+  position: relative;
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 210px;
+  padding: 24px 22px 40px;
+  overflow: hidden;
+  color: #fff;
+  scroll-snap-align: start;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    min-height: 260px;
+    padding: 36px 56px 44px;
+  }
+
+  &::before {
+    position: absolute;
+    inset: auto -8% -62% auto;
+    width: 62%;
+    aspect-ratio: 1 / 1;
+    content: '';
+    background: rgb(255 255 255 / 12%);
+    border-radius: 50%;
+  }
+
+  &[data-tone='sea'] {
+    background: linear-gradient(120deg, #0a78ad, #2ea3d6 60%, #7bcdee);
+  }
+
+  &[data-tone='sun'] {
+    color: #4a2b05;
+    background: linear-gradient(120deg, #ffd166, #ffb347 60%, #ff9a6b);
+  }
+
+  &[data-tone='night'] {
+    background: linear-gradient(120deg, #0b2a44, #14507c 60%, #1f7fb5);
+  }
+}
+
+.copy {
+  position: relative;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgb(255 255 255 / 22%);
+  border-radius: 999px;
+}
+
+.title {
+  margin-top: 10px;
+  font-size: clamp(22px, 3.4vw, 40px);
+  line-height: 1.15;
+}
+
+.text {
+  max-width: 460px;
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.92;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    font-size: 16px;
+  }
+}
+
+.action {
+  color: var(--mantine-color-brand-8);
+}
+
+.picture {
+  position: relative;
+  width: 104px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--app-photo-background);
+  border: 5px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 18px 34px rgb(10 30 50 / 28%);
+  transform: rotate(5deg);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    width: 200px;
+    border-radius: 40px;
+  }
+}
+
+.dots {
+  position: absolute;
+  inset: auto 0 14px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(255 255 255 / 55%);
+  border: 0;
+  border-radius: 999px;
+  transition:
+    width 200ms ease,
+    background 200ms ease;
+
+  &[aria-current='true'] {
+    width: 26px;
+    background: #fff;
+  }
+}

@@ -7,7 +7,7 @@ import {
   getDefaultOptions,
 } from '@restaurant/shared';
 import { IconShoppingBagPlus } from '@tabler/icons-react';
-import { useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import type { CartItem } from '@/features/cart/lib/cart-items';
 import { flyToCart } from '@/features/cart/lib/fly-to-cart';
@@ -20,6 +20,7 @@ const NOTE_MAX_LENGTH = 255;
 interface ProductDetailProps {
   product: MenuItem;
   isPage?: boolean;
+  action?: ReactNode;
   onAdd: (item: Omit<CartItem, 'key'>) => void;
   onAdded?: () => void;
 }
@@ -27,7 +28,7 @@ interface ProductDetailProps {
 const getDefaultSelection = ({ optionGroups }: MenuItem): Record<number, number[]> =>
   Object.fromEntries(optionGroups.map((group) => [group.id, getDefaultOptions(group).map(({ id }) => id)]));
 
-export function ProductDetail({ product, isPage, onAdd, onAdded }: ProductDetailProps) {
+export function ProductDetail({ product, isPage, action, onAdd, onAdded }: ProductDetailProps) {
   const [selection, setSelection] = useState(() => getDefaultSelection(product));
   const [quantity, setQuantity] = useState(1);
   const [note, setNote] = useState('');
@@ -53,6 +54,7 @@ export function ProductDetail({ product, isPage, onAdd, onAdded }: ProductDetail
     <div className={classes.layout} data-page={isPage || undefined}>
       <Box ref={photoRef} className={classes.photo}>
         <ProductImage imageUrl={product.imageUrl} size={isPage ? 800 : undefined} />
+        {action && <div className={classes.action}>{action}</div>}
       </Box>
       <div className={classes.detail}>
         <div>

@@ -1,0 +1,87 @@
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 22px;
+  box-shadow: var(--app-shadow);
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 16px 18px;
+  }
+
+  @mixin hover {
+    box-shadow: 0 14px 30px rgb(20 40 60 / 13%);
+    transform: translateY(-2px);
+
+    .arrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.pictures {
+  display: flex;
+  padding-left: 14px;
+}
+
+.picture {
+  width: 64px;
+  height: 64px;
+  margin-left: -14px;
+  overflow: hidden;
+  background: var(--app-photo-background);
+  border: 3px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgb(20 40 60 / 12%);
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.body {
+  min-width: 0;
+}
+
+.total {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px dashed var(--mantine-color-default-border);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    flex-direction: column;
+    grid-column: auto;
+    gap: 2px;
+    align-items: flex-end;
+    padding: 0 0 0 16px;
+    border-top: 0;
+    border-left: 1px dashed var(--mantine-color-default-border);
+  }
+}
+
+.arrow {
+  display: none;
+  margin-top: 4px;
+  color: var(--mantine-color-brand-6);
+  transition: transform 160ms ease;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    display: block;
+  }
+}

@@ -2,7 +2,7 @@ import { ActionIcon, Badge, Box, Text, UnstyledButton } from '@mantine/core';
 import { type MenuItem, PRODUCT_LABEL_NAMES, formatCurrency } from '@restaurant/shared';
 import { IconPlus } from '@tabler/icons-react';
 import Link from 'next/link';
-import { type CSSProperties, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 import classes from './product-card.module.css';
 import { ProductImage } from './product-image';
 
@@ -14,11 +14,12 @@ interface ProductCardProps {
   index: number;
   quantity: number;
   href?: string;
+  action?: ReactNode;
   onOpen: (product: MenuItem) => void;
   onQuickAdd: (product: MenuItem, source: HTMLElement) => void;
 }
 
-export function ProductCard({ product, index, quantity, href, onOpen, onQuickAdd }: ProductCardProps) {
+export function ProductCard({ product, index, quantity, href, action, onOpen, onQuickAdd }: ProductCardProps) {
   const { name, description, price, label, imageUrl, isAvailable } = product;
   const cardRef = useRef<HTMLElement>(null);
   const surface = {
@@ -62,6 +63,7 @@ export function ProductCard({ product, index, quantity, href, onOpen, onQuickAdd
       ref={cardRef}
       className={classes.card}
       data-selected={quantity > 0 || undefined}
+      data-action={Boolean(action) || undefined}
       data-unavailable={!isAvailable || undefined}
       style={{ '--delay': `${Math.min(index, STAGGER_LIMIT) * STAGGER_MS}ms` } as CSSProperties}
     >
@@ -85,6 +87,7 @@ export function ProductCard({ product, index, quantity, href, onOpen, onQuickAdd
           <IconPlus size={20} />
         </ActionIcon>
       )}
+      {action && <div className={classes.action}>{action}</div>}
       {quantity > 0 && (
         <span key={quantity} className={classes.count} aria-label={`Đã chọn ${quantity}`}>
           {quantity}

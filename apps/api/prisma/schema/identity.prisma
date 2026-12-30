@@ -17,6 +17,7 @@ model User {
   branches      BranchMember[]
   sessions      Session[]
   addresses     CustomerAddress[]
+  favorites     FavoriteProduct[]
   notifications Notification[]
   orders        Order[]           @relation("CustomerOrders")
   createdOrders Order[]           @relation("CreatedOrders")

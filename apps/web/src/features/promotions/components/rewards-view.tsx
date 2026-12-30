@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, Anchor, Container, Group, Progress, Stack, Text } from '@mantine/core';
+import { Alert, Anchor, Group, Progress, Stack, Text } from '@mantine/core';
 import { IconCake } from '@tabler/icons-react';
 import Link from 'next/link';
 import { ROUTES } from '@/config/routes';
@@ -46,7 +46,7 @@ export function RewardsView() {
   const vouchers = useMyVouchers();
   const { data: user } = useCurrentUser();
   return (
-    <Container size="sm" py="xl">
+    <>
       <PageHeader title="Điểm và ưu đãi" />
       <QueryState query={loyalty}>
         {(summary) => (
@@ -98,6 +98,6 @@ export function RewardsView() {
           </Stack>
         )}
       </QueryState>
-    </Container>
+    </>
   );
 }

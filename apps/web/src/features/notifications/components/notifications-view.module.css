@@ -1,0 +1,50 @@
+.list {
+  padding: 6px;
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+
+  & + & {
+    margin-top: 2px;
+  }
+
+  @mixin hover {
+    background: var(--mantine-color-gray-0);
+  }
+
+  &[data-unread] {
+    background: var(--mantine-color-brand-0);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--mantine-color-brand-7);
+  background: var(--mantine-color-brand-1);
+  border-radius: 50%;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  background: var(--mantine-color-guava-6);
+  border-radius: 50%;
+}

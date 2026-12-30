@@ -1,0 +1,103 @@
+.hero {
+  color: var(--mantine-color-brand-9);
+  background: linear-gradient(120deg, #e3f4fc, #c7e8f8);
+}
+
+.heroContent {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 28px;
+
+  & > svg {
+    display: none;
+
+    @media (min-width: $mantine-breakpoint-sm) {
+      display: block;
+    }
+  }
+}
+
+.body {
+  display: grid;
+  gap: 24px;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 22px;
+  box-shadow: var(--app-shadow);
+}
+
+.cardIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  place-items: center;
+  color: var(--mantine-color-brand-7);
+  background: var(--mantine-color-brand-1);
+  border-radius: 16px;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  & li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    counter-increment: step;
+
+    &::before {
+      display: grid;
+      flex: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      content: counter(step);
+      background: var(--mantine-color-brand-6);
+      border-radius: 50%;
+    }
+  }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--mantine-color-brand-6), var(--mantine-color-brand-8));
+  border-radius: 24px;
+}
+
+.policy {
+  scroll-margin-top: 84px;
+
+  & ul {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding-left: 20px;
+    line-height: 1.55;
+  }
+}

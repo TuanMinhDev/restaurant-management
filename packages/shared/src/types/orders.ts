@@ -42,6 +42,7 @@ export interface OrderSummary {
   total: number;
   itemCount: number;
   itemsPreview: string;
+  imageUrls: string[];
   branch: Reference;
   createdAt: string;
 }

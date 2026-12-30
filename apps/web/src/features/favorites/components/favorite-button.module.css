@@ -1,0 +1,26 @@
+@keyframes beat {
+  0% {
+    transform: scale(0.6);
+  }
+
+  60% {
+    transform: scale(1.25);
+  }
+}
+
+.button {
+  color: var(--mantine-color-gray-6);
+  box-shadow: 0 4px 12px rgb(20 40 60 / 16%);
+
+  &[data-active] {
+    color: var(--mantine-color-guava-6);
+  }
+
+  @mixin hover {
+    color: var(--mantine-color-guava-6);
+  }
+}
+
+.icon {
+  animation: beat 300ms ease both;
+}

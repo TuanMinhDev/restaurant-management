@@ -1,0 +1,26 @@
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter {
+  flex: none;
+  padding: 8px 16px;
+  color: var(--mantine-color-gray-8);
+  font-size: 14px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 999px;
+  transition: background 160ms ease;
+
+  &[data-active] {
+    color: #fff;
+    background: var(--mantine-color-brand-6);
+    border-color: var(--mantine-color-brand-6);
+  }
+}

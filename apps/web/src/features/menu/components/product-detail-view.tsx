@@ -11,6 +11,7 @@ import { useOrderingBranch } from '@/features/branches/hooks/use-branches';
 import { MobileCartBar } from '@/features/cart/components/mobile-cart-bar';
 import { useCart } from '@/features/cart/hooks/use-cart';
 import { countByProduct } from '@/features/cart/lib/cart-items';
+import { FavoriteButton } from '@/features/favorites/components/favorite-button';
 import { useCartStore } from '@/stores/cart.store';
 import { useBranchMenu } from '../hooks/use-menu';
 import { ProductCard } from './product-card';
@@ -58,7 +59,13 @@ export function ProductDetailView({ productId }: { productId: number }) {
                 <Text c="dimmed">/ {category.name}</Text>
               </Group>
               <Paper p={{ base: 'md', sm: 'xl' }} className={classes.panel}>
-                <ProductDetail key={product.id} product={product} isPage onAdd={(item) => addItem(branch.id, item)} />
+                <ProductDetail
+                  key={product.id}
+                  product={product}
+                  isPage
+                  action={<FavoriteButton productId={product.id} productName={product.name} size={44} />}
+                  onAdd={(item) => addItem(branch.id, item)}
+                />
               </Paper>
               {related.length > 0 && (
                 <section>
@@ -73,6 +80,7 @@ export function ProductDetailView({ productId }: { productId: number }) {
                         index={index}
                         quantity={quantities[item.id] ?? 0}
                         href={ROUTES.product(item.id)}
+                        action={<FavoriteButton productId={item.id} productName={item.name} />}
                         onOpen={() => undefined}
                         onQuickAdd={({ id }) => router.push(ROUTES.product(id))}
                       />

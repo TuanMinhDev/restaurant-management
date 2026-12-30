@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Container, Group, Paper, Select, Stack, Text } from '@mantine/core';
+import { Button, Group, Paper, Select, Stack, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import {
   ACTIVE_RESERVATION_STATUSES,
@@ -114,7 +114,7 @@ export function MyReservationView() {
   const query = useMyReservations();
   if (!user) return null;
   return (
-    <Container size="sm" py="xl">
+    <>
       <PageHeader title="Đặt bàn" />
       <Stack>
         <ReservationRequestForm user={user} />
@@ -128,6 +128,6 @@ export function MyReservationView() {
           }
         </QueryState>
       </Stack>
-    </Container>
+    </>
   );
 }
